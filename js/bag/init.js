@@ -111,7 +111,7 @@ export async function initBag({ controller } = {}) {
       });
       const item = el("article", { className: "bag-line" }, [
         media,
-        el("div", {}, [
+        el("div", { className: "bag-line-body" }, [
           el("h3", { text: line.name }),
           el("p", { text: "Talla por confirmar · Disponibilidad por confirmar" }),
           el("p", { text: `${formatCop(line.unitPrice)} documental / unidad` }),
@@ -238,12 +238,12 @@ export async function initBag({ controller } = {}) {
     });
   }
 
-  function addProduct(productId) {
+  function addProduct(productId, trigger) {
     if (!productId) return;
     if (catalogFailed) return;
     if (!products.some((item) => item.id === productId)) return;
     store.add(productId, 1);
-    openDrawer(document.activeElement);
+    openDrawer(trigger);
   }
 
   function bindAdds() {
@@ -251,18 +251,19 @@ export async function initBag({ controller } = {}) {
       const button = event.target.closest("[data-add-to-bag]");
       if (!button) return;
       event.preventDefault();
-      addProduct(button.getAttribute("data-product-id"));
+      addProduct(button.getAttribute("data-product-id"), button);
     });
     document.querySelector("[data-add-scene-to-bag]")?.addEventListener("click", (event) => {
       event.preventDefault();
+      const trigger = event.currentTarget;
       const state = controller?.getState?.();
       if (!state) return;
       const scene = state.scenes?.[state.confirmedScene] || state.scene;
       if (document.querySelector(".hero")?.classList.contains("is-transitioning")) {
-        addProduct(state.scenes?.[state.confirmedScene]?.productId);
+        addProduct(state.scenes?.[state.confirmedScene]?.productId, trigger);
         return;
       }
-      addProduct(scene?.productId);
+      addProduct(scene?.productId, trigger);
     });
   }
 

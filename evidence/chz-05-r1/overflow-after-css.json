@@ -1,0 +1,80 @@
+{
+  "phase": "after-css",
+  "page": {
+    "360x800": {
+      "innerWidth": 360,
+      "docScrollWidth": 360,
+      "docClientWidth": 360,
+      "docOverflowX": false,
+      "drawerOpen": false,
+      "drawerScrollWidth": 0,
+      "drawerClientWidth": 0,
+      "drawerOverflow": false,
+      "lineScrollWidth": 312,
+      "lineClientWidth": 312,
+      "lineOverflow": false,
+      "sideRight": 336,
+      "lines": 3
+    },
+    "390x844": {
+      "innerWidth": 390,
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "docOverflowX": false,
+      "drawerOpen": false,
+      "drawerScrollWidth": 0,
+      "drawerClientWidth": 0,
+      "drawerOverflow": false,
+      "lineScrollWidth": 342,
+      "lineClientWidth": 342,
+      "lineOverflow": false,
+      "sideRight": 366,
+      "lines": 3
+    },
+    "430x932": {
+      "innerWidth": 430,
+      "docScrollWidth": 430,
+      "docClientWidth": 430,
+      "docOverflowX": false,
+      "drawerOpen": false,
+      "drawerScrollWidth": 0,
+      "drawerClientWidth": 0,
+      "drawerOverflow": false,
+      "lineScrollWidth": 382,
+      "lineClientWidth": 382,
+      "lineOverflow": false,
+      "sideRight": 406,
+      "lines": 3
+    }
+  },
+  "drawerMobile": {
+    "innerWidth": 360,
+    "docScrollWidth": 360,
+    "docClientWidth": 360,
+    "docOverflowX": false,
+    "drawerOpen": true,
+    "drawerScrollWidth": 360,
+    "drawerClientWidth": 360,
+    "drawerOverflow": false,
+    "lineScrollWidth": 312,
+    "lineClientWidth": 312,
+    "lineOverflow": false,
+    "sideRight": 336,
+    "lines": 3
+  },
+  "drawerDesktop": {
+    "innerWidth": 1440,
+    "docScrollWidth": 1425,
+    "docClientWidth": 1425,
+    "docOverflowX": false,
+    "drawerOpen": true,
+    "drawerScrollWidth": 433,
+    "drawerClientWidth": 433,
+    "drawerOverflow": false,
+    "lineScrollWidth": 385,
+    "lineClientWidth": 385,
+    "lineOverflow": false,
+    "sideRight": 1386,
+    "lines": 3
+  }
+}

@@ -15,7 +15,7 @@
 | `CHZ-02` | Portada cinematográfica | Cursor | `feat/chz-02-cinematic-hero` | 4 escenas, `data/scenes.json` | `AUTHORIZE_CHZ_02_CINEMATIC_HERO_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` |
 | `CHZ-03` | Motion Engine 1.0 | Cursor | `feat/chz-03-native-motion-engine` | `js/motion/*`, transiciones, parallax, gestos, reveal | `AUTHORIZE_CHZ_03_NATIVE_MOTION_ENGINE_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` (`CHZ-03-R1` `RATIFIED_PASS`) |
 | `CHZ-04` | Catálogo y fichas | Cursor | `feat/chz-04-commercial-catalog` | 22 HTML + `products.json` | `AUTHORIZE_CHZ_04_COMMERCIAL_CATALOG_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` |
-| `CHZ-05` | Bolsa y WhatsApp | Cursor | `feat/chz-05-shopping-bag-whatsapp` | Bolsa local, wa.me deshabilitado | `AUTHORIZE_CHZ_05_SHOPPING_BAG_AND_WHATSAPP_IMPLEMENTATION` | `IMPLEMENTED_AWAITING_AUDIT` |
+| `CHZ-05` | Bolsa y WhatsApp | Cursor | `feat/chz-05-shopping-bag-whatsapp` | Bolsa local, wa.me deshabilitado | `AUTHORIZE_CHZ_05_SHOPPING_BAG_AND_WHATSAPP_IMPLEMENTATION` | `FAIL_REMEDIATION_REQUIRED` → `CHZ-05-R1` `IMPLEMENTED_AWAITING_AUDIT` |
 | `CHZ-06` | SEO y optimización | Cursor | `feat/chz-06-seo` | legales, sitemap, JSON-LD | Pendiente | `PLANNED` |
 | `CHZ-07` | Pruebas integrales y seguridad | Antigravity + Cursor | `feat/chz-07-qa` | QA A01–A12, WCAG | Pendiente | `PLANNED` |
 | `CHZ-08` | Publicación | Humano + Cursor | `feat/chz-08-release` | HTTPS, GO/NO-GO | `AUTHORIZE_CHZ_PRODUCTION_DEPLOY` | `PLANNED` |

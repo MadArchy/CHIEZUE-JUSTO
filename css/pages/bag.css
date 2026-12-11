@@ -14,7 +14,9 @@
 }
 
 .bag-drawer {
-  width: min(28rem, 100vw);
+  width: min(28rem, 100%);
+  max-width: 100%;
+  min-width: 0;
   max-height: 100vh;
   margin: 0 0 0 auto;
   padding: var(--space-24);
@@ -28,10 +30,7 @@
   background: rgba(33, 27, 30, 0.55);
 }
 
-.bag-drawer-head,
-.bag-line,
-.bag-qty,
-.bag-line-side {
+.bag-drawer-head {
   display: flex;
   gap: var(--space-16);
   align-items: flex-start;
@@ -39,18 +38,50 @@
 }
 
 .bag-line {
+  display: grid;
+  grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr);
+  grid-template-areas:
+    "media body"
+    "side side";
+  column-gap: var(--space-16);
+  row-gap: var(--space-16);
+  align-items: start;
+  min-width: 0;
   padding: var(--space-16) 0;
   border-bottom: var(--border-hairline);
+  container-type: inline-size;
 }
 
-.bag-line img {
+.bag-line > img {
+  grid-area: media;
   width: 72px;
+  max-width: 100%;
   height: auto;
+}
+
+.bag-line-body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.bag-line h3,
+.bag-line p,
+.bag-line-side .price-launch {
+  overflow-wrap: anywhere;
 }
 
 .bag-line h3 {
   margin: 0 0 6px;
   font-size: 1.15rem;
+}
+
+.bag-qty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  align-items: center;
+  min-width: 0;
+  margin-top: var(--space-8);
 }
 
 .bag-qty button,
@@ -64,13 +95,37 @@
 
 .bag-qty input {
   width: 3.5rem;
+  max-width: 100%;
   text-align: center;
+}
+
+.bag-line-side {
+  grid-area: side;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+@container (min-width: 34rem) {
+  .bag-line {
+    grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr) auto;
+    grid-template-areas: "media body side";
+  }
+
+  .bag-line-side {
+    flex-direction: column;
+    align-items: flex-end;
+  }
 }
 
 .bag-subtotal,
 .quote-preview {
   margin-top: var(--space-24);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .quote-preview {
@@ -81,8 +136,14 @@
 
 .bag-page {
   max-width: var(--page-max);
+  min-width: 0;
   margin: 0 auto;
   padding: var(--space-64) var(--gutter) var(--space-96);
+}
+
+.bag-page [data-bag-page-list],
+[data-bag-drawer-list] {
+  min-width: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

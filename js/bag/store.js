@@ -54,7 +54,7 @@ export function createBagStore({ storage, maxQuantity = MAX_LINE_QUANTITY } = {}
       if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.items)) return emptyState();
       const items = [];
       for (const item of parsed.items) {
-        if (!item || typeof item.productId !== "string" || !item.productId) continue;
+        if (!item || typeof item.productId !== "string" || !item.productId || /[<>]/.test(item.productId)) continue;
         if (item.variantId != null) continue;
         if (item.size != null && item.size !== "") continue;
         const quantity = normalizeQuantity(item.quantity);

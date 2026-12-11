@@ -1,11 +1,12 @@
 # Estado del Proyecto — CHIEZUE
 
 **Última actualización:** 2026-12-11  
-**Fase actual:** `CHZ-05` — bolsa de consulta y flujo de cotización  
+**Fase actual:** `CHZ-05-R1` — remediación responsive de bolsa poblada  
 **Estado `CHZ-03`:** `TECHNICALLY_ACCEPTED`  
 **Estado `CHZ-03-R1`:** `RATIFIED_PASS`  
 **Estado `CHZ-04`:** `TECHNICALLY_ACCEPTED`  
-**Estado `CHZ-05`:** `IMPLEMENTED_AWAITING_AUDIT`  
+**Estado `CHZ-05`:** `FAIL_REMEDIATION_REQUIRED` *(auditoría; núcleo comercial ratificado)*  
+**Estado `CHZ-05-R1`:** `IMPLEMENTED_AWAITING_AUDIT`  
 **CATALOG:** `22_PRODUCTS_RATIFIED`  
 **PRODUCT_PAGES:** `22_RATIFIED`  
 **SHOPPING_BAG:** `RUNTIME_VERIFIED`  
@@ -13,7 +14,7 @@
 **BAG_VALIDATION:** `PASS`  
 **CATALOG_VALIDATION:** `PASS`  
 **MOTION_ENGINE_REGRESSION:** `PASS`  
-**BROWSER_QA:** `PASS`  
+**BROWSER_QA:** `PASS` *(overflow medido con bolsa poblada en `evidence/chz-05-r1/`)*  
 **WHATSAPP_ADAPTER:** `IMPLEMENTED`  
 **WHATSAPP_LIVE_CHANNEL:** `DISABLED_PENDING_CONFIGURATION`  
 **VISUAL_APPROVAL:** `PENDING_HUMAN_REVIEW`  
@@ -26,7 +27,8 @@
 **SHA CHZ-03-R1 ratificado:** `b11eba732f6c08cc5e48ff400e3565065ec22e47`  
 **SHA CHZ-04 aceptado:** `f2513631bc62aa0cfe47c5844f134b0422725598`  
 **SHA documental auditoría CHZ-04:** `a614b8401d28730223a86424a00cec329a835f21`  
-**SHA implementación CHZ-05:** `0e348e2637b24b049ba739ed663f557a0c9cd9ca`
+**SHA implementación CHZ-05:** `0e348e2637b24b049ba739ed663f557a0c9cd9ca`  
+**SHA documental auditoría CHZ-05:** `7535b9592ba0de8a66117d4dabd608cc5d023266`
 
 ---
 
@@ -36,7 +38,8 @@
 |---|---|
 | `CHZ-03-R1` | `RATIFIED_PASS` |
 | `CHZ-04` | `TECHNICALLY_ACCEPTED` |
-| `CHZ-05` | `IMPLEMENTED_AWAITING_AUDIT` |
+| `CHZ-05` | `FAIL_REMEDIATION_REQUIRED` → remediación `CHZ-05-R1` |
+| `CHZ-05-R1` | `IMPLEMENTED_AWAITING_AUDIT` |
 | `CHZ-06` | `BLOCKED_PENDING_AUTHORIZATION` |
 
 ---
@@ -49,7 +52,12 @@
 - [`CHZ-05-IMPLEMENTATION-REPORT.md`](CHZ-05-IMPLEMENTATION-REPORT.md)
 - [`CHZ-05-ACCEPTANCE-MATRIX.md`](CHZ-05-ACCEPTANCE-MATRIX.md)
 - [`CHZ-05-INHERITED-FINDINGS.md`](CHZ-05-INHERITED-FINDINGS.md)
-- Evidencia: `evidence/chz-05/` (histórica CHZ-04 conservada en `evidence/chz-04/`)
+- [`CHZ-05-AUDIT-REPORT.md`](CHZ-05-AUDIT-REPORT.md)
+- [`CHZ-05-FINAL-ACCEPTANCE.md`](CHZ-05-FINAL-ACCEPTANCE.md)
+- [`CHZ-05-R1-REPORT.md`](CHZ-05-R1-REPORT.md)
+- [`CHZ-05-R1-FINDINGS.md`](CHZ-05-R1-FINDINGS.md)
+- Evidencia histórica: `evidence/chz-05/`
+- Evidencia R1: `evidence/chz-05-r1/`
 
 ---
 
@@ -67,4 +75,4 @@
 
 ## 4. Siguiente acción
 
-Auditoría Antigravity del SHA de `feat(chz-05): implement local shopping bag and quotation workflow`. No merge, no push, no CHZ-06, no publicación.
+Auditoría Antigravity de `CHZ-05-R1` (overflow de bolsa poblada). No merge, no push, no CHZ-06, no publicación.

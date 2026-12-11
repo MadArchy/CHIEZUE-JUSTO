@@ -85,12 +85,14 @@ check("wa digits", validateWhatsAppNumber("573001112233") === true);
 const synthetic = buildWhatsAppUrl({ whatsappEnabled: true, whatsappConfirmed: true, whatsappNumber: "573001112233" }, "hola <script>");
 check("wa encoded", synthetic.includes("text=hola%20%3Cscript%3E"));
 check("empty quote wa", buildWhatsAppUrl({ whatsappEnabled: true, whatsappConfirmed: true, whatsappNumber: "573001112233" }, "") === null);
+check("blank quote wa", buildWhatsAppUrl({ whatsappEnabled: true, whatsappConfirmed: true, whatsappNumber: "573001112233" }, "   ") === null);
 
 const htmlInject = createBagStore({ storage: new MemoryStorage({
   [BAG_STORAGE_KEY]: JSON.stringify({ version: 1, items: [{ productId: "<img src=x onerror=alert(1)>", quantity: 1 }] }),
 }) });
 const injected = hydrateLines(htmlInject.getState().items, products);
 check("html id rejected as product", injected.lines.length === 0);
+check("html storage rejected", htmlInject.count() === 0);
 check("html add rejected", empty.add("<img src=x onerror=alert(1)>", 1).ok === false);
 
 const pricedStorage = new MemoryStorage({

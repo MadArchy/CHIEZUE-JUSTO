@@ -12,7 +12,7 @@ export function isWhatsAppEnabled(config) {
 
 export function buildWhatsAppUrl(config, message) {
   if (!isWhatsAppEnabled(config)) return null;
-  if (!message) return null;
+  if (typeof message !== "string" || !message.trim()) return null;
   return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 

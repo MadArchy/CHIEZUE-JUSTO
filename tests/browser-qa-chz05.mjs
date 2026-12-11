@@ -5,7 +5,9 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = path.join(root, "evidence", "chz-05");
+const outDir = process.env.CHIEZUE_EVIDENCE_DIR
+  ? path.resolve(process.env.CHIEZUE_EVIDENCE_DIR)
+  : path.join(root, "evidence", "chz-05-r1");
 const baseURL = process.env.CHIEZUE_URL || "http://127.0.0.1:4173";
 const chromePath = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const port = Number(process.env.CHROME_DEBUG_PORT || 9228);
@@ -184,6 +186,49 @@ try {
   })()`);
   const copyStatus = copyResult === "Solicitud copiada." ? "PASS" : "NOT VERIFIABLE";
 
+  await evalPage(cdp, `(()=>{
+    const raw=JSON.parse(localStorage.getItem("chiezue:bag:v1")||'{"version":1,"items":[]}');
+    ["peces-corriente-de-montana-dorados","candongas-espiral-de-agua-grande"].forEach((id)=>{
+      if(!raw.items.some((item)=>item.productId===id)) {
+        raw.items.push({productId:id,quantity:20,variantId:null,size:null});
+      }
+    });
+    localStorage.setItem("chiezue:bag:v1", JSON.stringify(raw));
+  })()`);
+  await cdp.send("Page.reload");
+  await wait(1000);
+
+  const overflow = [];
+  for (const [w, h] of [[360, 800], [390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 768 });
+    await wait(180);
+    overflow.push(await evalPage(cdp, `({w:innerWidth,h:innerHeight,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,overflowX:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,lines:document.querySelectorAll("[data-bag-page-list] .bag-line").length,lineOverflow:document.querySelector("[data-bag-page-list] .bag-line")?document.querySelector("[data-bag-page-list] .bag-line").scrollWidth>document.querySelector("[data-bag-page-list] .bag-line").clientWidth+1:null})`));
+  }
+  shot = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  fs.writeFileSync(path.join(outDir, "bag-page-populated-1920.png"), Buffer.from(shot.data, "base64"));
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 360, height: 800, deviceScaleFactor: 1, mobile: true });
+  await wait(200);
+  shot = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  fs.writeFileSync(path.join(outDir, "bag-page-populated-360.png"), Buffer.from(shot.data, "base64"));
+
+  await evalPage(cdp, `document.querySelector("[data-bag-link]").click()`);
+  await wait(300);
+  const drawerMobile = await evalPage(cdp, `(()=>{const d=document.querySelector("[data-bag-drawer]"); const line=d.querySelector(".bag-line"); return {open:Boolean(d.open),scrollWidth:d.scrollWidth,clientWidth:d.clientWidth,overflowX:d.scrollWidth>d.clientWidth+1,lineOverflow:line?line.scrollWidth>line.clientWidth+1:null,innerWidth};})()`);
+  shot = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  fs.writeFileSync(path.join(outDir, "bag-drawer-populated-360.png"), Buffer.from(shot.data, "base64"));
+  await evalPage(cdp, `document.querySelector("[data-bag-close]")?.click()`);
+  await wait(200);
+
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await wait(200);
+  await evalPage(cdp, `document.querySelector("[data-bag-link]").click()`);
+  await wait(300);
+  const drawerDesktop = await evalPage(cdp, `(()=>{const d=document.querySelector("[data-bag-drawer]"); const line=d.querySelector(".bag-line"); return {open:Boolean(d.open),scrollWidth:d.scrollWidth,clientWidth:d.clientWidth,overflowX:d.scrollWidth>d.clientWidth+1,lineOverflow:line?line.scrollWidth>line.clientWidth+1:null,innerWidth};})()`);
+  shot = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
+  fs.writeFileSync(path.join(outDir, "bag-drawer-populated-1440.png"), Buffer.from(shot.data, "base64"));
+  await evalPage(cdp, `document.querySelector("[data-bag-close]")?.click()`);
+  await wait(200);
+
   await evalPage(cdp, `document.querySelector("[data-bag-clear]").click()`);
   await wait(200);
   const cleared = await evalPage(cdp, `document.querySelectorAll("[data-bag-page-list] .bag-line").length`);
@@ -191,13 +236,6 @@ try {
   await cdp.send("Page.reload");
   await wait(800);
   const persistedEmpty = await evalPage(cdp, `document.querySelectorAll("[data-bag-page-list] .bag-line").length`);
-
-  const overflow = [];
-  for (const [w, h] of [[360, 800], [390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
-    await cdp.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 768 });
-    await wait(120);
-    overflow.push(await evalPage(cdp, `({w:innerWidth,overflowX:document.documentElement.scrollWidth>document.documentElement.clientWidth+1})`));
-  }
 
   await cdp.send("Page.navigate", { url: `${baseURL}/index.html` });
   await wait(1600);
@@ -209,13 +247,15 @@ try {
 
   const failed = cdp.events.filter((e) => e.method === "Network.loadingFailed" && !e.params?.canceled);
   const consoleErrors = cdp.events
-    .filter((e) => e.method === "Runtime.exceptionThrown")
-    .map((e) => e.params?.exceptionDetails?.text);
+    .filter((e) => e.method === "Runtime.exceptionThrown" || (e.method === "Log.entryAdded" && e.params?.entry?.level === "error"))
+    .map((e) => e.params?.exceptionDetails?.text || e.params?.entry?.text);
 
-  const status = empty.copyDisabled && afterCatalogAdd.open && afterEsc.open === false && pageState.lines === 2 && pageState.waDisabled === "true" && productViewport >= 1280 && cleared === 0 && persistedEmpty === 0 && motion.status === "ready" && reduced.reduced && overflow.every((item) => !item.overflowX) && consoleErrors.length === 0 && tabSync.changed === true ? "PASS" : "FAIL";
+  const overflowOk = overflow.every((item) => !item.overflowX && item.lines >= 3 && item.lineOverflow === false);
+  const drawerOk = drawerMobile.overflowX === false && drawerDesktop.overflowX === false && drawerMobile.lineOverflow === false && drawerDesktop.lineOverflow === false;
+  const status = empty.copyDisabled && afterCatalogAdd.open && afterEsc.open === false && pageState.lines === 2 && pageState.waDisabled === "true" && productViewport >= 1280 && cleared === 0 && persistedEmpty === 0 && motion.status === "ready" && reduced.reduced && overflowOk && drawerOk && consoleErrors.length === 0 && tabSync.changed === true ? "PASS" : "FAIL";
 
   const browser = {
-    empty, afterCatalogAdd, afterEsc, menuVsBag, pageState, productViewport, inc, copy, copyResult, copyStatus, tabSync, cleared, persistedEmpty, overflow, motion, reduced, consoleErrors, failed: failed.length, status,
+    empty, afterCatalogAdd, afterEsc, menuVsBag, pageState, productViewport, inc, copy, copyResult, copyStatus, tabSync, cleared, persistedEmpty, overflow, drawerMobile, drawerDesktop, motion, reduced, consoleErrors, failed: failed.length, status,
     viewports: {
       "bag-empty-desktop.png": "1440x900",
       "bag-drawer-desktop.png": "1440x900",

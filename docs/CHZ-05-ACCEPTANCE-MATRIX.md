@@ -32,7 +32,7 @@
 | B23 | Pruebas negativas | PASS | `negative-tests-results.json` |
 | B24 | Regresión catálogo | PASS | `catalog-regression/` + validadores |
 | B25 | Regresión Motion Engine | PASS | `motion-regression/` `BROWSER_QA_CHZ03 PASS` |
-| B26 | Responsive | PASS | 7 viewports, overflow X 0 |
+| B26 | Responsive | PASS | R1: bolsa poblada 360–1920 y drawer 360/1440 sin overflow (`evidence/chz-05-r1/`) |
 | B27 | Navegación y foco | PASS | overlays no simultáneos; Escape |
 | B28 | Hallazgos F04 | PASS | `CHZ-05-INHERITED-FINDINGS.md` |
 | B29 | noindex | PASS | `bolsa.html` y fichas |
