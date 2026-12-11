@@ -1,0 +1,170 @@
+{
+  "recordedAt": "2026-12-11T23:17:29.987Z",
+  "syntax": [
+    {
+      "file": "js/packaging/public-package.js",
+      "exitCode": 0
+    },
+    {
+      "file": "js/seo/publication-guard.js",
+      "exitCode": 0
+    },
+    {
+      "file": "tests/validate-public-package.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "tests/validate-publication-readiness.negative.mjs",
+      "exitCode": 0
+    }
+  ],
+  "staticResults": [
+    {
+      "script": "tests/check-stack.mjs",
+      "exitCode": 0,
+      "summary": [
+        "OK. Aplicación sin rastros de frameworks prohibidos."
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/check-markup.mjs",
+      "exitCode": 0,
+      "summary": [
+        "OK. Marcado, tokens y contratos de CHZ-01 verificados."
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-catalog.mjs",
+      "exitCode": 0,
+      "summary": [
+        "CATALOG_VALIDATION PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-catalog.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-bag.mjs",
+      "exitCode": 0,
+      "summary": [
+        "BAG_VALIDATION PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-seo.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SEO_VALIDATION PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-seo.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SEO_NEGATIVE PASS (20 detections)"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-security.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SECURITY PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-publication-readiness.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "PUBLICATION_NEGATIVE PASS (18)"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/validate-public-package.mjs",
+      "exitCode": 0,
+      "summary": [
+        "PUBLIC_PACKAGE PASS files=91 fingerprint=a63ea3763e4bdd2f4390b2503c9a1f2bd5e89cb0d61c744604251f560eb09c07"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "script": "tests/check-publication-readiness.mjs --json",
+      "exitCode": 0,
+      "summary": [
+        "PUBLICATION_READINESS BLOCKED",
+        "blocks 10"
+      ]
+    }
+  ],
+  "browserResults": [
+    {
+      "label": "browser-qa-chz03",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ03 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz04",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ04 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz05",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ05 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz06",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ06 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz07",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ07 PASS"
+      ]
+    }
+  ]
+}

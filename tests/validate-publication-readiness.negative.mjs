@@ -156,6 +156,8 @@ function stripPlaceholders(dir) {
 }
 
 stripPlaceholders(tmp);
+fs.mkdirSync(path.join(tmp, "assets", "images", "productos"), { recursive: true });
+fs.writeFileSync(path.join(tmp, "assets", "images", "productos", "x.jpg"), "synthetic-image");
 const synProducts = products.map((p) => ({
   ...p,
   imageStatus: "official",
@@ -191,6 +193,24 @@ const synthetic = evaluatePublicationReadiness({
   candidateFingerprint: synFp,
 });
 record("configuración sintética READY aislada", synthetic.PUBLICATION_READINESS_STATUS === "READY");
+record("whatsapp inválido", evaluatePublicationReadiness({
+  root: tmp,
+  siteRaw: synSite,
+  commerce: { ...synCommerce, whatsappNumber: "57 300-abc" },
+  products: synProducts,
+  visualApproval: true,
+  chz07Complete: true,
+  qaComplete: true,
+}).blocks.includes("WHATSAPP_INVALID_NUMBER"));
+record("fotografía oficial declarada inexistente", evaluatePublicationReadiness({
+  root: tmp,
+  siteRaw: synSite,
+  commerce: synCommerce,
+  products: products.map((p) => ({ ...p, imageStatus: "official", images: [{ status: "official", src: "assets/images/productos/no-existe.jpg" }] })),
+  visualApproval: true,
+  chz07Complete: true,
+  qaComplete: true,
+}).blocks.includes("OFFICIAL_PHOTOGRAPHY_MISSING"));
 
 const publishReject = buildPublicPackage({
   root,
@@ -214,6 +234,8 @@ const required = [
   "placeholder presentado como fotografía oficial",
   "configuración legal incompleta",
   "configuración sintética READY aislada",
+  "whatsapp inválido",
+  "fotografía oficial declarada inexistente",
   "publish rechaza proyecto real BLOCKED",
   "proyecto real permanece BLOCKED",
 ];

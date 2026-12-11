@@ -60,9 +60,15 @@ export function evaluatePublicationReadiness({
   if (!commerce?.whatsappConfirmed || !commerce?.whatsappEnabled || !commerce?.whatsappNumber) {
     blocks.push("WHATSAPP");
   }
+  if (commerce?.whatsappNumber && !/^\d{10,15}$/.test(String(commerce.whatsappNumber).trim())) {
+    blocks.push("WHATSAPP_INVALID_NUMBER");
+  }
   if (commerce?.whatsappEnabled && !commerce?.whatsappConfirmed) blocks.push("WHATSAPP_INCONSISTENT");
   if ((products || []).some((p) => p.imageStatus === "placeholder" || (p.images || []).some((img) => img.status === "placeholder"))) {
     blocks.push("OFFICIAL_PHOTOGRAPHY");
+  }
+  if ((products || []).some((p) => (p.images || []).some((img) => img.status === "official" && (!img.src || !fs.existsSync(path.join(root, img.src)))))) {
+    blocks.push("OFFICIAL_PHOTOGRAPHY_MISSING");
   }
   if (config.defaultSocialImage && String(config.defaultSocialImage).includes("placeholder")) {
     blocks.push("PLACEHOLDER_SOCIAL_IMAGE");

@@ -15,7 +15,24 @@ export const DENY_PREFIXES = [
 ];
 
 export const DENY_FILES = [".env", ".env.local", ".env.production"];
-export const DENY_EXT = new Set([".md", ".pdf", ".mp4", ".log", ".map"]);
+export const DENY_EXT = new Set([".md", ".pdf", ".mp4", ".log", ".map", ".bak", ".tmp", ".dat"]);
+export const ALLOW_EXT = new Set([
+  ".html",
+  ".css",
+  ".js",
+  ".json",
+  ".txt",
+  ".xml",
+  ".svg",
+  ".webp",
+  ".avif",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".ico",
+  ".woff2",
+  ".woff",
+]);
 
 export function sha256(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
@@ -26,7 +43,8 @@ export function isDeniedRel(rel) {
   if (norm.split("/").some((part) => part === ".." || part === ".")) return true;
   if (DENY_FILES.includes(path.posix.basename(norm))) return true;
   if (DENY_PREFIXES.some((prefix) => norm === prefix || norm.startsWith(`${prefix}/`))) return true;
-  if (DENY_EXT.has(path.posix.extname(norm))) return true;
+  const ext = path.posix.extname(norm).toLowerCase();
+  if (!ext || DENY_EXT.has(ext) || !ALLOW_EXT.has(ext)) return true;
   return false;
 }
 
@@ -52,7 +70,7 @@ export function resolveSafe(root, dest, rel) {
   return { from, to, st };
 }
 
-export function collectRuntimeFiles(root) {
+export function collectRuntimeFiles(root, { mode = "qa" } = {}) {
   const files = [];
   const add = (rel) => {
     const norm = rel.replaceAll("\\", "/");
@@ -61,7 +79,9 @@ export function collectRuntimeFiles(root) {
     if (!fs.existsSync(full)) return;
     files.push(norm);
   };
-  ["index.html", "joyeria.html", "colecciones.html", "bolsa.html", "404.html", "robots.txt"].forEach(add);
+  const baseFiles = ["index.html", "joyeria.html", "colecciones.html", "bolsa.html", "404.html", "robots.txt"];
+  if (mode === "publish") baseFiles.push("sitemap.xml");
+  baseFiles.forEach(add);
   walk(path.join(root, "productos"), "productos", add);
   walk(path.join(root, "css"), "css", add);
   walk(path.join(root, "js"), "js", (rel) => {
@@ -94,7 +114,7 @@ export function buildPublicPackage({ root, dest, mode = "qa", readiness }) {
     }
   }
   fs.mkdirSync(dest, { recursive: true });
-  const files = collectRuntimeFiles(root);
+  const files = collectRuntimeFiles(root, { mode });
   const manifest = [];
   for (const rel of files) {
     const { from, to, st } = resolveSafe(root, dest, rel);

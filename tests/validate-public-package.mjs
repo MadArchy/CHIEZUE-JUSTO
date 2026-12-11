@@ -55,11 +55,14 @@ check("reject outside", outside);
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "chiezue-pkg-"));
 fs.writeFileSync(path.join(root, ".env.synthetic-chz07"), "SECRET=not-for-reports");
+fs.writeFileSync(path.join(root, "assets", "unexpected.bak"), "backup-not-for-package");
 try {
   const withSecret = buildPublicPackage({ root, dest: path.join(tmp, "pkg"), mode: "qa" });
   check("secret env excluded", !withSecret.files.some((f) => f.file.includes(".env")));
+  check("unexpected bak excluded by allowlist", !withSecret.files.some((f) => f.file.endsWith(".bak")));
 } finally {
   fs.unlinkSync(path.join(root, ".env.synthetic-chz07"));
+  fs.unlinkSync(path.join(root, "assets", "unexpected.bak"));
 }
 
 let symlinkRejected = "NOT RUN";
