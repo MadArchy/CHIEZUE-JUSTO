@@ -1,0 +1,12 @@
+{
+  "brandName": "CHIEZUE",
+  "channel": "whatsapp",
+  "whatsappNumber": null,
+  "whatsappConfirmed": false,
+  "whatsappEnabled": false,
+  "language": "es-CO",
+  "currency": "COP",
+  "maxLineQuantity": 20,
+  "priceBasis": "launchPrice",
+  "priceDisclaimer": "Los importes son documentales en COP. La vigencia de la tarifa de lanzamiento no está confirmada. La selección no reserva inventario ni constituye una compra."
+}

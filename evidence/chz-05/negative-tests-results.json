@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "cases": [
+    "corrupt JSON",
+    "negative quantity",
+    "excess quantity",
+    "missing product",
+    "manipulated stored price",
+    "incompatible currency",
+    "unknown variant",
+    "unknown size",
+    "HTML injection id",
+    "WhatsApp disabled",
+    "WhatsApp invalid number",
+    "empty quote WhatsApp",
+    "catalog empty",
+    "storage throw",
+    "decimal/NaN/Infinity quantity"
+  ],
+  "errors": []
+}

@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/pages/catalog.css" />
+    <link rel="stylesheet" href="css/pages/bag.css" />
   </head>
-  <body>
+  <body data-asset-prefix="">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
     <header class="site-header">
@@ -32,7 +33,7 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <a class="bag-link" href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
+          <a class="bag-link" href="bolsa.html" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
           <button class="nav-toggle" type="button" data-nav-toggle aria-controls="navegacion-principal" aria-expanded="false" aria-label="Abrir menú">
             <span class="nav-toggle-bars" aria-hidden="true"></span>
           </button>
@@ -62,6 +63,7 @@
           <p class="price-launch" data-price-cop="417568">$ 417.568</p>
           <p class="price-regular" data-price-cop="469177">$ 469.177</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-flor-de-frailejon">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="anillo-flor-de-niebla" data-slug="anillo-flor-de-niebla" data-name="Anillo flor de niebla" data-family="flores-del-paramo" data-category="anillos" data-category-status="confirmed" data-material="" data-launch="182307" data-regular="204839" data-order="2">
         <a class="product-card-link" href="productos/anillo-flor-de-niebla.html">
@@ -74,6 +76,7 @@
           <p class="price-launch" data-price-cop="182307">$ 182.307</p>
           <p class="price-regular" data-price-cop="204839">$ 204.839</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-flor-de-niebla">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="anillo-petalo-de-alba" data-slug="anillo-petalo-de-alba" data-name="Anillo pétalo de alba" data-family="flores-del-paramo" data-category="anillos" data-category-status="confirmed" data-material="" data-launch="181736" data-regular="204198" data-order="3">
         <a class="product-card-link" href="productos/anillo-petalo-de-alba.html">
@@ -86,6 +89,7 @@
           <p class="price-launch" data-price-cop="181736">$ 181.736</p>
           <p class="price-regular" data-price-cop="204198">$ 204.198</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-petalo-de-alba">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -106,6 +110,7 @@
           <p class="price-launch" data-price-cop="220557">$ 220.557</p>
           <p class="price-regular" data-price-cop="247817">$ 247.817</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="aretes-topitos-flor-de-alba">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="aretes-espiral-de-agua" data-slug="aretes-espiral-de-agua" data-name="Aretes espiral de agua" data-family="jardin-en-las-manos" data-category="aretes" data-category-status="confirmed" data-material="" data-launch="220557" data-regular="247817" data-order="5">
         <a class="product-card-link" href="productos/aretes-espiral-de-agua.html">
@@ -118,6 +123,7 @@
           <p class="price-launch" data-price-cop="220557">$ 220.557</p>
           <p class="price-regular" data-price-cop="247817">$ 247.817</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="aretes-espiral-de-agua">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="candongas-espiral-de-agua-grande" data-slug="candongas-espiral-de-agua-grande" data-name="Candongas espiral de agua grande" data-family="jardin-en-las-manos" data-category="aretes" data-category-status="confirmed" data-material="" data-launch="276157" data-regular="310289" data-order="6">
         <a class="product-card-link" href="productos/candongas-espiral-de-agua-grande.html">
@@ -130,6 +136,7 @@
           <p class="price-launch" data-price-cop="276157">$ 276.157</p>
           <p class="price-regular" data-price-cop="310289">$ 310.289</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="candongas-espiral-de-agua-grande">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -150,6 +157,7 @@
           <p class="price-launch" data-price-cop="352044">$ 352.044</p>
           <p class="price-regular" data-price-cop="395555">$ 395.555</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="peces-corriente-de-montana">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="peces-corriente-de-montana-dorados" data-slug="peces-corriente-de-montana-dorados" data-name="Peces corriente de montaña dorados" data-family="agua-que-renueva" data-category="pendiente" data-category-status="pending_confirmation" data-material="" data-launch="352044" data-regular="395555" data-order="8">
         <a class="product-card-link" href="productos/peces-corriente-de-montana-dorados.html">
@@ -162,6 +170,7 @@
           <p class="price-launch" data-price-cop="352044">$ 352.044</p>
           <p class="price-regular" data-price-cop="395555">$ 395.555</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="peces-corriente-de-montana-dorados">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -182,6 +191,7 @@
           <p class="price-launch" data-price-cop="230674">$ 230.674</p>
           <p class="price-regular" data-price-cop="259185">$ 259.185</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="dije-brisa-del-bosque">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="hojas-monstera-dorada" data-slug="hojas-monstera-dorada" data-name="Hojas monstera dorada" data-family="hojas-que-despiertan" data-category="pendiente" data-category-status="pending_confirmation" data-material="" data-launch="352044" data-regular="395555" data-order="10">
         <a class="product-card-link" href="productos/hojas-monstera-dorada.html">
@@ -194,6 +204,7 @@
           <p class="price-launch" data-price-cop="352044">$ 352.044</p>
           <p class="price-regular" data-price-cop="395555">$ 395.555</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="hojas-monstera-dorada">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="brazalete-jardin-de-plata" data-slug="brazalete-jardin-de-plata" data-name="Brazalete jardín de plata" data-family="hojas-que-despiertan" data-category="brazaletes" data-category-status="confirmed" data-material="" data-launch="619097" data-regular="695615" data-order="11">
         <a class="product-card-link" href="productos/brazalete-jardin-de-plata.html">
@@ -206,6 +217,7 @@
           <p class="price-launch" data-price-cop="619097">$ 619.097</p>
           <p class="price-regular" data-price-cop="695615">$ 695.615</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="brazalete-jardin-de-plata">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -226,6 +238,7 @@
           <p class="price-launch" data-price-cop="421132">$ 421.132</p>
           <p class="price-regular" data-price-cop="473182">$ 473.182</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="dije-sol-de-paramo">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="dije-sol-de-sabana" data-slug="dije-sol-de-sabana" data-name="Dije sol de sabana" data-family="la-luz-del-sol" data-category="dijes" data-category-status="confirmed" data-material="Plata esterlina con baño de rodio dorado y piedra sol." data-launch="421132" data-regular="473182" data-order="13">
         <a class="product-card-link" href="productos/dije-sol-de-sabana.html">
@@ -238,6 +251,7 @@
           <p class="price-launch" data-price-cop="421132">$ 421.132</p>
           <p class="price-regular" data-price-cop="473182">$ 473.182</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="dije-sol-de-sabana">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -258,6 +272,7 @@
           <p class="price-launch" data-price-cop="439337">$ 439.337</p>
           <p class="price-regular" data-price-cop="493637">$ 493.637</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="dije-agata-de-niebla">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="anillo-luna-llena" data-slug="anillo-luna-llena" data-name="Anillo luna llena" data-family="la-luna-que-permanece" data-category="anillos" data-category-status="confirmed" data-material="Plata ley 900 rodinada." data-launch="389642" data-regular="437800" data-order="15">
         <a class="product-card-link" href="productos/anillo-luna-llena.html">
@@ -270,6 +285,7 @@
           <p class="price-launch" data-price-cop="389642">$ 389.642</p>
           <p class="price-regular" data-price-cop="437800">$ 437.800</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-luna-llena">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="anillo-espejo-de-laguna" data-slug="anillo-espejo-de-laguna" data-name="Anillo espejo de laguna" data-family="la-luna-que-permanece" data-category="anillos" data-category-status="confirmed" data-material="Plata ley 900 rodinada con topacio azul." data-launch="406219" data-regular="456426" data-order="16">
         <a class="product-card-link" href="productos/anillo-espejo-de-laguna.html">
@@ -282,6 +298,7 @@
           <p class="price-launch" data-price-cop="406219">$ 406.219</p>
           <p class="price-regular" data-price-cop="456426">$ 456.426</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-espejo-de-laguna">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -302,6 +319,7 @@
           <p class="price-launch" data-price-cop="268369">$ 268.369</p>
           <p class="price-regular" data-price-cop="301539">$ 301.539</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="argolla-corteza-serena">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="argolla-horizonte" data-slug="argolla-horizonte" data-name="Argolla horizonte" data-family="la-forma-del-metal" data-category="argollas" data-category-status="confirmed" data-material="" data-launch="259103" data-regular="291127" data-order="18">
         <a class="product-card-link" href="productos/argolla-horizonte.html">
@@ -314,6 +332,7 @@
           <p class="price-launch" data-price-cop="259103">$ 259.103</p>
           <p class="price-regular" data-price-cop="291127">$ 291.127</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="argolla-horizonte">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="anillo-corteza-y-brillo" data-slug="anillo-corteza-y-brillo" data-name="Anillo corteza y brillo" data-family="la-forma-del-metal" data-category="anillos" data-category-status="confirmed" data-material="" data-launch="181736" data-regular="204198" data-order="19">
         <a class="product-card-link" href="productos/anillo-corteza-y-brillo.html">
@@ -326,6 +345,7 @@
           <p class="price-launch" data-price-cop="181736">$ 181.736</p>
           <p class="price-regular" data-price-cop="204198">$ 204.198</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-corteza-y-brillo">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -346,6 +366,7 @@
           <p class="price-launch" data-price-cop="429785">$ 429.785</p>
           <p class="price-regular" data-price-cop="482905">$ 482.905</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="argolla-sendero-de-piedra">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="argolla-surco-de-agua" data-slug="argolla-surco-de-agua" data-name="Argolla surco de agua" data-family="la-huella-de-las-manos" data-category="argollas" data-category-status="confirmed" data-material="" data-launch="200270" data-regular="225022" data-order="21">
         <a class="product-card-link" href="productos/argolla-surco-de-agua.html">
@@ -358,6 +379,7 @@
           <p class="price-launch" data-price-cop="200270">$ 200.270</p>
           <p class="price-regular" data-price-cop="225022">$ 225.022</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="argolla-surco-de-agua">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="argolla-sendero-dorada" data-slug="argolla-sendero-dorada" data-name="Argolla sendero dorada" data-family="la-huella-de-las-manos" data-category="argollas" data-category-status="confirmed" data-material="" data-launch="429785" data-regular="482905" data-order="22">
         <a class="product-card-link" href="productos/argolla-sendero-dorada.html">
@@ -370,6 +392,7 @@
           <p class="price-launch" data-price-cop="429785">$ 429.785</p>
           <p class="price-regular" data-price-cop="482905">$ 482.905</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="argolla-sendero-dorada">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -389,7 +412,7 @@
           <a href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
           <a href="la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
           <a href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
-          <a href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa de consulta</a>
+          <a href="bolsa.html">Bolsa de consulta</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>

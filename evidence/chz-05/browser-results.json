@@ -1,0 +1,90 @@
+{
+  "empty": {
+    "count": true,
+    "copyDisabled": true,
+    "wa": "true",
+    "viewport": 1440
+  },
+  "afterCatalogAdd": {
+    "count": "1",
+    "open": true,
+    "sub": "Subtotal documental: $ 417.568"
+  },
+  "afterEsc": {
+    "open": false,
+    "focus": false
+  },
+  "menuVsBag": {
+    "navOpen": true,
+    "bagOpen": false
+  },
+  "pageState": {
+    "lines": 2,
+    "sub": "Subtotal documental estimado: $ 807.210",
+    "quote": true,
+    "waDisabled": "true"
+  },
+  "productViewport": 1440,
+  "inc": "3",
+  "copy": true,
+  "copyResult": "No fue posible copiar. Seleccione el texto de la solicitud.",
+  "copyStatus": "NOT VERIFIABLE",
+  "tabSync": {
+    "before": "2",
+    "after": "3",
+    "changed": true
+  },
+  "cleared": 0,
+  "persistedEmpty": 0,
+  "overflow": [
+    {
+      "w": 360,
+      "overflowX": false
+    },
+    {
+      "w": 390,
+      "overflowX": false
+    },
+    {
+      "w": 430,
+      "overflowX": false
+    },
+    {
+      "w": 768,
+      "overflowX": false
+    },
+    {
+      "w": 1024,
+      "overflowX": false
+    },
+    {
+      "w": 1440,
+      "overflowX": false
+    },
+    {
+      "w": 1920,
+      "overflowX": false
+    }
+  ],
+  "motion": {
+    "jsMotion": true,
+    "status": "ready",
+    "attached": "true",
+    "scenes": 1
+  },
+  "reduced": {
+    "status": "ready",
+    "reduced": true
+  },
+  "consoleErrors": [],
+  "failed": 0,
+  "status": "PASS",
+  "viewports": {
+    "bag-empty-desktop.png": "1440x900",
+    "bag-drawer-desktop.png": "1440x900",
+    "bag-drawer-mobile.png": "390x844",
+    "bag-page-desktop.png": "1440x900",
+    "bag-page-mobile.png": "390x844",
+    "product-desktop-corrected.png": "1440x900"
+  }
+}

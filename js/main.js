@@ -1,5 +1,6 @@
 import { createSceneController } from "./scenes/controller.js";
 import { initMotionEngine } from "./motion/engine.js";
+import { initBag } from "./bag/init.js";
 
 const nav = document.querySelector("[data-nav]");
 const toggle = document.querySelector("[data-nav-toggle]");
@@ -52,6 +53,8 @@ function onDocumentClick(event) {
 
 function openNav() {
   if (!nav || !toggle) return;
+  const drawer = document.querySelector("[data-bag-drawer]");
+  if (drawer?.open && typeof drawer.close === "function") drawer.close();
   nav.classList.add("is-open");
   document.body.classList.add("nav-open");
   toggle.setAttribute("aria-expanded", "true");
@@ -158,4 +161,5 @@ if (document.querySelector("[data-scene]")) {
 }
 
 heroScenes.init();
+initBag({ controller: heroScenes });
 window.addEventListener("pagehide", () => motionEngine?.destroy(), { once: true });

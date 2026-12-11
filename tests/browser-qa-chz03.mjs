@@ -5,7 +5,9 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = path.join(root, "evidence", "chz-03-r1");
+const outDir = process.env.CHIEZUE_EVIDENCE_DIR
+  ? path.resolve(process.env.CHIEZUE_EVIDENCE_DIR)
+  : path.join(root, "evidence", "chz-03-r1");
 const baseURL = process.env.CHIEZUE_URL || "http://127.0.0.1:4173";
 const chromePath = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const port = Number(process.env.CHROME_DEBUG_PORT || 9226);
@@ -371,8 +373,13 @@ try {
   const motion = { prevTest, keys, keysOk, rapid10, rapid30, alternate, sameScene, resized, reduced, reveal };
   const browser = { desktop, mobile, overflow, consoleErrors, unexpectedConsole, failedRequests: failed, canceledRequests: canceled, status };
 
-  fs.writeFileSync(path.join(outDir, "initialization-results.json"), JSON.stringify({
-    ...JSON.parse(fs.readFileSync(path.join(outDir, "initialization-results.json"), "utf8")),
+  const initPath = path.join(outDir, "initialization-results.json");
+  let previousInit = {};
+  if (fs.existsSync(initPath)) {
+    previousInit = JSON.parse(fs.readFileSync(initPath, "utf8"));
+  }
+  fs.writeFileSync(initPath, JSON.stringify({
+    ...previousInit,
     runtime: initialization,
   }, null, 2));
   fs.writeFileSync(path.join(outDir, "motion-results.json"), JSON.stringify(motion, null, 2));

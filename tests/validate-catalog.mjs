@@ -88,6 +88,7 @@ for (const product of products) {
     if (!html.includes(`data-price-cop="${product.launchPrice}"`)) errors.push(`${page}: launch price`);
     if (!html.includes(`data-price-cop="${product.regularPrice}"`)) errors.push(`${page}: regular price`);
     if (!html.includes('data-placeholder="true"')) errors.push(`${page}: placeholder`);
+    if (!html.includes('name="robots"') || !html.includes("noindex")) errors.push(`${page}: robots noindex`);
     for (const related of product.relatedProductIds) {
       if (!productIds.has(related)) errors.push(`${product.id}: related ${related}`);
     }
@@ -116,6 +117,16 @@ const joyeria = exists("joyeria.html") ? read("joyeria.html") : "";
 for (const product of products) {
   if (!joyeria.includes(`data-product-id="${product.id}"`)) errors.push(`joyeria missing ${product.id}`);
   if (!joyeria.includes(`data-launch="${product.launchPrice}"`)) errors.push(`joyeria price ${product.id}`);
+  if (!joyeria.includes(`data-regular="${product.regularPrice}"`)) errors.push(`joyeria regular ${product.id}`);
+}
+
+if (!exists("colecciones.html")) errors.push("colecciones.html missing");
+else {
+  const colecciones = read("colecciones.html");
+  if ((colecciones.match(/class="family-block"/g) || []).length !== 8) errors.push("colecciones.html: 8 families");
+  for (const product of products) {
+    if (!colecciones.includes(`data-product-id="${product.id}"`)) errors.push(`colecciones missing ${product.id}`);
+  }
 }
 
 const scenes = scenesDoc.scenes || [];

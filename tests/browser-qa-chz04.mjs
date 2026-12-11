@@ -5,7 +5,9 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = path.join(root, "evidence", "chz-04");
+const outDir = process.env.CHIEZUE_EVIDENCE_DIR
+  ? path.resolve(process.env.CHIEZUE_EVIDENCE_DIR)
+  : path.join(root, "evidence", "chz-04");
 const baseURL = process.env.CHIEZUE_URL || "http://127.0.0.1:4173";
 const chromePath = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const port = Number(process.env.CHROME_DEBUG_PORT || 9227);
@@ -127,6 +129,18 @@ try {
   await evalPage(cdp, `document.querySelector("[data-catalog-sort]").value="price-asc"; document.querySelector("[data-catalog-sort]").dispatchEvent(new Event("change",{bubbles:true}));`);
   const sorted = await evalPage(cdp, `[...document.querySelectorAll("[data-product-card]")].filter(n=>!n.hidden).slice(0,3).map(n=>Number(n.dataset.launch))`);
 
+  await evalPage(cdp, `document.querySelector("[data-catalog-sort]").value="price-desc"; document.querySelector("[data-catalog-sort]").dispatchEvent(new Event("change",{bubbles:true}));`);
+  const sortedDesc = await evalPage(cdp, `[...document.querySelectorAll("[data-product-card]")].filter(n=>!n.hidden).slice(0,3).map(n=>Number(n.dataset.launch))`);
+  await evalPage(cdp, `document.querySelector("[data-catalog-sort]").value="name"; document.querySelector("[data-catalog-sort]").dispatchEvent(new Event("change",{bubbles:true}));`);
+  const sortedName = await evalPage(cdp, `[...document.querySelectorAll("[data-product-card]")].filter(n=>!n.hidden).slice(0,3).map(n=>n.dataset.name)`);
+  await evalPage(cdp, `document.querySelector("[data-catalog-min]").value="400000"; document.querySelector("[data-catalog-max]").value="500000"; document.querySelector("[data-catalog-min]").dispatchEvent(new Event("input",{bubbles:true}));`);
+  const range = await evalPage(cdp, `[...document.querySelectorAll("[data-product-card]")].filter(n=>!n.hidden).map(n=>({name:n.dataset.name,launch:Number(n.dataset.launch)}))`);
+  await evalPage(cdp, `document.querySelector("[data-catalog-search]").value="<img src=x onerror=alert(1)>"; document.querySelector("[data-catalog-search]").dispatchEvent(new Event("input",{bubbles:true}));`);
+  const xss = await evalPage(cdp, `({visible:[...document.querySelectorAll("[data-product-card]")].filter(n=>!n.hidden).length, injected:Boolean(document.querySelector("img[src='x']"))})`);
+  await evalPage(cdp, `history.replaceState({}, "", "?family=flores-del-paramo&utm_source=audit"); document.querySelector("[data-catalog-reset]").click();`);
+  await wait(80);
+  const resetUrl = await evalPage(cdp, `({href:location.href, family:new URL(location.href).searchParams.get("family"), utm:new URL(location.href).searchParams.get("utm_source")})`);
+
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await wait(200);
   shot = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
@@ -134,9 +148,10 @@ try {
 
   const menu = await evalPage(cdp, `(()=>{const t=document.querySelector("[data-nav-toggle]");const nav=document.querySelector("[data-nav]");if(getComputedStyle(t).display==="none") return {skipped:true};t.click();const opened=nav.classList.contains("is-open");document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));const closed=!nav.classList.contains("is-open");const focus=document.activeElement===t;if(!closed) t.click();return {opened,closed,focus};})()`);
 
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await cdp.send("Page.navigate", { url: `${baseURL}/productos/anillo-flor-de-frailejon.html` });
   await wait(800);
-  const product = await evalPage(cdp, `({h1:document.querySelector("h1")?.textContent.trim(),launch:document.querySelector("[data-price-cop='417568']")?true:false,regular:document.querySelector("[data-price-cop='469177']")?true:false,galleryDisabled:document.querySelector("[data-gallery-next]")?.disabled,related:document.querySelectorAll(".related [data-product-card]").length})`);
+  const product = await evalPage(cdp, `({h1:document.querySelector("h1")?.textContent.trim(),launch:document.querySelector("[data-price-cop='417568']")?true:false,regular:document.querySelector("[data-price-cop='469177']")?true:false,galleryDisabled:document.querySelector("[data-gallery-next]")?.disabled,related:document.querySelectorAll(".related [data-product-card]").length,viewport:innerWidth})`);
   shot = await cdp.send("Page.captureScreenshot", { format: "png", fromSurface: true });
   fs.writeFileSync(path.join(outDir, "product-desktop.png"), Buffer.from(shot.data, "base64"));
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
@@ -187,10 +202,15 @@ try {
   const emptyOk = empty.visible === 0 && empty.emptyHidden === false;
   const resetOk = reset === 22;
   const sortOk = sorted[0] <= sorted[1] && sorted[1] <= sorted[2];
+  const sortDescOk = sortedDesc[0] >= sortedDesc[1] && sortedDesc[1] >= sortedDesc[2];
+  const sortNameOk = sortedName.length === 3 && sortedName.slice().sort((a, b) => a.localeCompare(b, "es")).join("|") === sortedName.join("|");
+  const rangeOk = range.length > 0 && range.every((item) => item.launch >= 400000 && item.launch <= 500000);
+  const xssOk = xss.visible === 0 && xss.injected === false;
+  const resetUrlOk = resetUrl.family == null && resetUrl.utm === "audit";
   const overflowFail = overflow.filter((item) => item.overflowX);
-  const status = catalog.cards === 22 && catalog.families === 8 && searchOk && filterOk && emptyOk && resetOk && sortOk && product.launch && missingPages.length === 0 && familiesPage === 8 && hero.href?.includes("anillo-flor-de-frailejon") && overflowFail.length === 0 && consoleErrors.length === 0 && failed.length === 0 ? "PASS" : "FAIL";
+  const status = catalog.cards === 22 && catalog.families === 8 && searchOk && filterOk && emptyOk && resetOk && sortOk && sortDescOk && sortNameOk && rangeOk && xssOk && resetUrlOk && product.launch && product.viewport >= 1280 && missingPages.length === 0 && familiesPage === 8 && hero.href?.includes("anillo-flor-de-frailejon") && overflowFail.length === 0 && consoleErrors.length === 0 && failed.length === 0 ? "PASS" : "FAIL";
 
-  const browser = { catalog, search, filtered, empty, reset, sorted, product, missingPages, familiesPage, hero, overflow, menu, consoleErrors, failed: failed.length, status };
+  const browser = { catalog, search, filtered, empty, reset, sorted, sortedDesc, sortedName, range, xss, resetUrl, product, missingPages, familiesPage, hero, overflow, menu, consoleErrors, failed: failed.length, status };
   fs.writeFileSync(path.join(outDir, "browser-results.json"), JSON.stringify(browser, null, 2));
   cdp.close();
   console.log(`BROWSER_QA_CHZ04 ${status}`);

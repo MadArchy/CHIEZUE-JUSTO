@@ -13,6 +13,8 @@
 4. [`ASSET-MANIFEST.md`](ASSET-MANIFEST.md) — Inventario verificado de activos y datos pendientes.
 5. [`ROADMAP.md`](ROADMAP.md) — Hoja de ruta completa y puertas de autorización.
 6. [`status.md`](status.md) — Estado vivo del proyecto y trazabilidad.
+6b. [`BAG-DATA-SPEC.md`](BAG-DATA-SPEC.md) — Contrato de bolsa local y cotización (`CHZ-05`).
+6c. [`CHZ-05-IMPLEMENTATION-REPORT.md`](CHZ-05-IMPLEMENTATION-REPORT.md) / [`CHZ-05-ACCEPTANCE-MATRIX.md`](CHZ-05-ACCEPTANCE-MATRIX.md) / [`CHZ-05-INHERITED-FINDINGS.md`](CHZ-05-INHERITED-FINDINGS.md).
 7. [`CHZ-00-R1-REPORT.md`](CHZ-00-R1-REPORT.md) — Informe de rectificación arquitectónica (`PASS`).
 8. [`CHZ-01-TICKET.md`](CHZ-01-TICKET.md) — Ticket vigente de implementación para Cursor (pendiente de autorización).
 

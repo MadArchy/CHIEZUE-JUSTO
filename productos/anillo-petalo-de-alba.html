@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/pages/catalog.css" />
+    <link rel="stylesheet" href="../css/pages/bag.css" />
   </head>
-  <body>
+  <body data-asset-prefix="../">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
     <header class="site-header">
@@ -32,7 +33,7 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <a class="bag-link" href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
+          <a class="bag-link" href="../bolsa.html" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
           <button class="nav-toggle" type="button" data-nav-toggle aria-controls="navegacion-principal" aria-expanded="false" aria-label="Abrir menú">
             <span class="nav-toggle-bars" aria-hidden="true"></span>
           </button>
@@ -65,7 +66,7 @@
           </div>
           <p>Disponibilidad: no confirmada. Tallas: sin datos autorizados.</p>
           <div class="hero-actions">
-            <a class="btn" href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa" data-product-id="anillo-petalo-de-alba" data-launch-price="181736" data-variant="" data-size="" data-qty="1">Añadir a consulta</a>
+            <button class="btn" type="button" data-add-to-bag data-product-id="anillo-petalo-de-alba">Añadir a consulta</button>
             <a class="btn btn--ghost" href="../joyeria.html">Volver al catálogo</a>
           </div>
         </div>
@@ -85,6 +86,7 @@
           <p class="price-launch" data-price-cop="417568">$ 417.568</p>
           <p class="price-regular" data-price-cop="469177">$ 469.177</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-flor-de-frailejon">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="anillo-flor-de-niebla" data-slug="anillo-flor-de-niebla" data-name="Anillo flor de niebla" data-family="flores-del-paramo" data-category="anillos" data-category-status="confirmed" data-material="" data-launch="182307" data-regular="204839" data-order="2">
         <a class="product-card-link" href="../productos/anillo-flor-de-niebla.html">
@@ -97,6 +99,7 @@
           <p class="price-launch" data-price-cop="182307">$ 182.307</p>
           <p class="price-regular" data-price-cop="204839">$ 204.839</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-flor-de-niebla">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="anillo-luna-llena" data-slug="anillo-luna-llena" data-name="Anillo luna llena" data-family="la-luna-que-permanece" data-category="anillos" data-category-status="confirmed" data-material="Plata ley 900 rodinada." data-launch="389642" data-regular="437800" data-order="15">
         <a class="product-card-link" href="../productos/anillo-luna-llena.html">
@@ -109,6 +112,7 @@
           <p class="price-launch" data-price-cop="389642">$ 389.642</p>
           <p class="price-regular" data-price-cop="437800">$ 437.800</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="anillo-luna-llena">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -128,7 +132,7 @@
           <a href="../nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
           <a href="../la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
           <a href="../contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
-          <a href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa de consulta</a>
+          <a href="../bolsa.html">Bolsa de consulta</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>

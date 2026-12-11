@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/pages/catalog.css" />
+    <link rel="stylesheet" href="../css/pages/bag.css" />
   </head>
-  <body>
+  <body data-asset-prefix="../">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
     <header class="site-header">
@@ -32,7 +33,7 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <a class="bag-link" href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
+          <a class="bag-link" href="../bolsa.html" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
           <button class="nav-toggle" type="button" data-nav-toggle aria-controls="navegacion-principal" aria-expanded="false" aria-label="Abrir menú">
             <span class="nav-toggle-bars" aria-hidden="true"></span>
           </button>
@@ -65,7 +66,7 @@
           </div>
           <p>Disponibilidad: no confirmada. Tallas: sin datos autorizados.</p>
           <div class="hero-actions">
-            <a class="btn" href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa" data-product-id="dije-sol-de-sabana" data-launch-price="421132" data-variant="" data-size="" data-qty="1">Añadir a consulta</a>
+            <button class="btn" type="button" data-add-to-bag data-product-id="dije-sol-de-sabana">Añadir a consulta</button>
             <a class="btn btn--ghost" href="../joyeria.html">Volver al catálogo</a>
           </div>
         </div>
@@ -85,6 +86,7 @@
           <p class="price-launch" data-price-cop="421132">$ 421.132</p>
           <p class="price-regular" data-price-cop="473182">$ 473.182</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="dije-sol-de-paramo">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="dije-brisa-del-bosque" data-slug="dije-brisa-del-bosque" data-name="Dije brisa del bosque" data-family="hojas-que-despiertan" data-category="dijes" data-category-status="confirmed" data-material="" data-launch="230674" data-regular="259185" data-order="9">
         <a class="product-card-link" href="../productos/dije-brisa-del-bosque.html">
@@ -97,6 +99,7 @@
           <p class="price-launch" data-price-cop="230674">$ 230.674</p>
           <p class="price-regular" data-price-cop="259185">$ 259.185</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="dije-brisa-del-bosque">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="dije-agata-de-niebla" data-slug="dije-agata-de-niebla" data-name="Dije ágata de niebla" data-family="la-luna-que-permanece" data-category="dijes" data-category-status="confirmed" data-material="" data-launch="439337" data-regular="493637" data-order="14">
         <a class="product-card-link" href="../productos/dije-agata-de-niebla.html">
@@ -109,6 +112,7 @@
           <p class="price-launch" data-price-cop="439337">$ 439.337</p>
           <p class="price-regular" data-price-cop="493637">$ 493.637</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="dije-agata-de-niebla">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -128,7 +132,7 @@
           <a href="../nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
           <a href="../la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
           <a href="../contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
-          <a href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa de consulta</a>
+          <a href="../bolsa.html">Bolsa de consulta</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>

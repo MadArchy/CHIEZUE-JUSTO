@@ -15,8 +15,9 @@
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/pages/home.css" />
     <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/pages/bag.css" />
   </head>
-  <body>
+  <body data-asset-prefix="">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
 
@@ -55,7 +56,7 @@
         </nav>
 
         <div class="header-actions">
-          <a class="bag-link" href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
+          <a class="bag-link" href="bolsa.html" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
           <button
             class="nav-toggle"
             type="button"
@@ -130,7 +131,7 @@
             </div>
             <div class="hero-actions">
               <a class="btn" href="productos/anillo-flor-de-frailejon.html" data-scene-product-link>Ver ficha</a>
-              <a class="btn btn--ghost" href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Consultar</a>
+              <button class="btn btn--ghost" type="button" data-add-scene-to-bag>Añadir a consulta</button>
             </div>
             <p class="placeholder-flag">Fotografía oficial pendiente · NO PUBLICABLE</p>
           </aside>
@@ -289,7 +290,7 @@
           <a href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
           <a href="la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
           <a href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
-          <a href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa de consulta</a>
+          <a href="bolsa.html">Bolsa de consulta</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>

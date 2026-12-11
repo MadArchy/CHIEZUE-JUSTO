@@ -1,0 +1,18 @@
+{
+  "catalogValidation": "PASS",
+  "catalogNegative": "PASS",
+  "bagValidation": "PASS",
+  "bagNegative": "PASS",
+  "checkStack": "PASS",
+  "checkMarkup": "PASS",
+  "browserQaChz04": "PASS",
+  "browserQaChz04Evidence": "evidence/chz-05/catalog-regression/",
+  "browserQaChz03": "PASS",
+  "browserQaChz03Evidence": "evidence/chz-05/motion-regression/",
+  "browserQaChz05": "PASS",
+  "historicalEvidencePreserved": [
+    "evidence/chz-04/product-desktop.png",
+    "evidence/chz-03-r1/"
+  ],
+  "notes": "CHZ-04 historical product-desktop.png was not overwritten. Corrected 1440x900 capture is evidence/chz-05/product-desktop-corrected.png."
+}

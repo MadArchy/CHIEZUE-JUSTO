@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/pages/catalog.css" />
+    <link rel="stylesheet" href="../css/pages/bag.css" />
   </head>
-  <body>
+  <body data-asset-prefix="../">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
     <header class="site-header">
@@ -32,7 +33,7 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <a class="bag-link" href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
+          <a class="bag-link" href="../bolsa.html" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
           <button class="nav-toggle" type="button" data-nav-toggle aria-controls="navegacion-principal" aria-expanded="false" aria-label="Abrir menú">
             <span class="nav-toggle-bars" aria-hidden="true"></span>
           </button>
@@ -65,7 +66,7 @@
           </div>
           <p>Disponibilidad: no confirmada. Tallas: sin datos autorizados.</p>
           <div class="hero-actions">
-            <a class="btn" href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa" data-product-id="candongas-espiral-de-agua-grande" data-launch-price="276157" data-variant="" data-size="" data-qty="1">Añadir a consulta</a>
+            <button class="btn" type="button" data-add-to-bag data-product-id="candongas-espiral-de-agua-grande">Añadir a consulta</button>
             <a class="btn btn--ghost" href="../joyeria.html">Volver al catálogo</a>
           </div>
         </div>
@@ -85,6 +86,7 @@
           <p class="price-launch" data-price-cop="220557">$ 220.557</p>
           <p class="price-regular" data-price-cop="247817">$ 247.817</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="aretes-topitos-flor-de-alba">Añadir a consulta</button>
       </article>
 <article class="product-card" data-product-card data-product-id="aretes-espiral-de-agua" data-slug="aretes-espiral-de-agua" data-name="Aretes espiral de agua" data-family="jardin-en-las-manos" data-category="aretes" data-category-status="confirmed" data-material="" data-launch="220557" data-regular="247817" data-order="5">
         <a class="product-card-link" href="../productos/aretes-espiral-de-agua.html">
@@ -97,6 +99,7 @@
           <p class="price-launch" data-price-cop="220557">$ 220.557</p>
           <p class="price-regular" data-price-cop="247817">$ 247.817</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="aretes-espiral-de-agua">Añadir a consulta</button>
       </article>
         </div>
       </section>
@@ -116,7 +119,7 @@
           <a href="../nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
           <a href="../la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
           <a href="../contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
-          <a href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa de consulta</a>
+          <a href="../bolsa.html">Bolsa de consulta</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>

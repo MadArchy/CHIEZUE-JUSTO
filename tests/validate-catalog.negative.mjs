@@ -80,6 +80,23 @@ mutate("escena incorrecta", () => {
   fs.writeFileSync(file, JSON.stringify(data));
 });
 
+mutate("colecciones incompletas", () => {
+  const file = path.join(tmp, "colecciones.html");
+  fs.writeFileSync(file, "<html><body>sin familias</body></html>");
+});
+
+mutate("ficha sin noindex", () => {
+  const file = path.join(tmp, "productos/anillo-flor-de-frailejon.html");
+  const html = fs.readFileSync(file, "utf8").replace('name="robots"', 'name="description"');
+  fs.writeFileSync(file, html);
+});
+
+mutate("joyeria sin data-regular", () => {
+  const file = path.join(tmp, "joyeria.html");
+  const html = fs.readFileSync(file, "utf8").replaceAll("data-regular=", "data-xregular=");
+  fs.writeFileSync(file, html);
+});
+
 const after = run();
 fs.rmSync(tmp, { recursive: true, force: true });
 

@@ -50,7 +50,7 @@ function walk(dir) {
   }
 }
 
-const scanRoots = ["css", "js", "assets", "index.html", "404.html", "joyeria.html", "colecciones.html", "productos"];
+const scanRoots = ["css", "js", "assets", "index.html", "404.html", "joyeria.html", "colecciones.html", "bolsa.html", "productos"];
 for (const entry of scanRoots) {
   const full = path.join(root, entry);
   if (!fs.existsSync(full)) continue;

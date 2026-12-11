@@ -40,7 +40,7 @@ function header(prefix, current) {
           </ul>
         </nav>
         <div class="header-actions">
-          <a class="bag-link" href="${href("bolsa.html")}" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
+          <a class="bag-link" href="${href("bolsa.html")}" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
           <button class="nav-toggle" type="button" data-nav-toggle aria-controls="navegacion-principal" aria-expanded="false" aria-label="Abrir menú">
             <span class="nav-toggle-bars" aria-hidden="true"></span>
           </button>
@@ -66,7 +66,7 @@ function footer(prefix) {
           <a href="${href("nuestro-oficio.html")}" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
           <a href="${href("la-marca.html")}" aria-disabled="true" data-pending-page="La marca">La marca</a>
           <a href="${href("contacto.html")}" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
-          <a href="${href("bolsa.html")}" aria-disabled="true" data-pending-page="Bolsa">Bolsa de consulta</a>
+          <a href="${href("bolsa.html")}">Bolsa de consulta</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>
@@ -95,7 +95,7 @@ function shell({ title, description, prefix, current, extraCss, extraJs, body })
     <link rel="stylesheet" href="${prefix}css/layout.css" />
 ${css}
   </head>
-  <body>
+  <body data-asset-prefix="${prefix}">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
     ${header(prefix, current)}
@@ -125,6 +125,7 @@ function card(product, prefix) {
           <p class="price-launch" data-price-cop="${product.launchPrice}">${cop.format(product.launchPrice)}</p>
           <p class="price-regular" data-price-cop="${product.regularPrice}">${cop.format(product.regularPrice)}</p>
         </a>
+        <button class="btn btn--ghost" type="button" data-add-to-bag data-product-id="${product.id}">Añadir a consulta</button>
       </article>`;
 }
 
@@ -156,7 +157,7 @@ function joyeria() {
         <div class="field">
           <label for="catalog-category">Categoría</label>
           <select id="catalog-category" name="category" data-catalog-category>
-            <option value="">Todas las confirmadas</option>
+            <option value="">Todas</option>
             <option value="anillos">Anillos</option>
             <option value="aretes">Aretes</option>
             <option value="dijes">Dijes</option>
@@ -204,7 +205,7 @@ function joyeria() {
     description: "Catálogo documental de 22 piezas de la colección Amanecer. Prototipo no publicable.",
     prefix: "",
     current: "joyeria",
-    extraCss: ["css/pages/catalog.css"],
+            extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
     extraJs: ["js/catalog/catalog-page.js"],
     body,
   });
@@ -236,7 +237,7 @@ function colecciones() {
     description: "Ocho familias artísticas de la colección Amanecer. Prototipo no publicable.",
     prefix: "",
     current: "colecciones",
-    extraCss: ["css/pages/catalog.css"],
+    extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
     extraJs: [],
     body,
   });
@@ -276,7 +277,7 @@ function productPage(product) {
           </div>
           <p>Disponibilidad: no confirmada. Tallas: sin datos autorizados.</p>
           <div class="hero-actions">
-            <a class="btn" href="../bolsa.html" aria-disabled="true" data-pending-page="Bolsa" data-product-id="${product.id}" data-launch-price="${product.launchPrice}" data-variant="" data-size="" data-qty="1">Añadir a consulta</a>
+            <button class="btn" type="button" data-add-to-bag data-product-id="${product.id}">Añadir a consulta</button>
             <a class="btn btn--ghost" href="../joyeria.html">Volver al catálogo</a>
           </div>
         </div>
@@ -294,16 +295,48 @@ function productPage(product) {
     description: `${product.name}. Colección Amanecer. Precio documental de lanzamiento ${cop.format(product.launchPrice)}. Prototipo no publicable.`,
     prefix: "../",
     current: "joyeria",
-    extraCss: ["css/pages/catalog.css"],
+            extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
     extraJs: ["js/catalog/product-page.js"],
+    body,
+  });
+}
+
+function bolsa() {
+  const body = `<main id="contenido" class="bag-page" data-nav-inert>
+      <p class="eyebrow">Consulta</p>
+      <h1>Tu selección</h1>
+      <p>Esta selección no equivale a una compra ni garantiza stock. Los importes son documentales en COP y la vigencia de la tarifa de lanzamiento no está confirmada.</p>
+      <p data-bag-drawer-warnings></p>
+      <div data-bag-page-list></div>
+      <p class="bag-subtotal" data-bag-page-subtotal></p>
+      <p class="price-note" data-bag-page-note></p>
+      <p class="price-note">Tallas y disponibilidad: por confirmar mediante atención humana.</p>
+      <pre class="quote-preview" data-quote-preview></pre>
+      <p data-quote-status aria-live="polite"></p>
+      <div class="hero-actions">
+        <button class="btn" type="button" data-quote-copy>Copiar solicitud</button>
+        <a class="btn btn--ghost" data-whatsapp-link aria-disabled="true">WhatsApp pendiente de número oficial</a>
+        <button class="btn btn--ghost" type="button" data-bag-clear>Vaciar selección</button>
+        <a class="btn btn--ghost" href="joyeria.html">Continuar explorando</a>
+      </div>
+      <p data-bag-empty-actions><a class="btn" href="joyeria.html">Ver joyería</a></p>
+    </main>`;
+  return shell({
+    title: "Bolsa de consulta — CHIEZUE",
+    description: "Selección local de piezas para solicitar cotización. No es una compra.",
+    prefix: "",
+    current: "bolsa",
+    extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
+    extraJs: [],
     body,
   });
 }
 
 fs.writeFileSync(path.join(root, "joyeria.html"), joyeria());
 fs.writeFileSync(path.join(root, "colecciones.html"), colecciones());
+fs.writeFileSync(path.join(root, "bolsa.html"), bolsa());
 fs.mkdirSync(path.join(root, "productos"), { recursive: true });
 for (const product of products) {
   fs.writeFileSync(path.join(root, "productos", `${product.slug}.html`), productPage(product));
 }
-console.log(`Generated joyeria.html, colecciones.html and ${products.length} product pages`);
+console.log(`Generated joyeria.html, colecciones.html, bolsa.html and ${products.length} product pages`);

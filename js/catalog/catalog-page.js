@@ -62,13 +62,21 @@ if (!form || !grid) {
 
   function resetAll() {
     form.reset();
+    const url = new URL(window.location.href);
+    ["q", "family", "category", "material", "min", "max", "sort"].forEach((key) => url.searchParams.delete(key));
+    window.history.replaceState({}, "", url);
     apply();
   }
 
   form.addEventListener("input", apply);
   form.addEventListener("change", apply);
   form.addEventListener("reset", () => {
-    window.setTimeout(apply, 0);
+    window.setTimeout(() => {
+      const url = new URL(window.location.href);
+      ["q", "family", "category", "material", "min", "max", "sort"].forEach((key) => url.searchParams.delete(key));
+      window.history.replaceState({}, "", url);
+      apply();
+    }, 0);
   });
   document.querySelectorAll("[data-catalog-reset]").forEach((button) => {
     button.addEventListener("click", (event) => {

@@ -27,6 +27,9 @@
 
 .family-nav a,
 .crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -58,9 +61,14 @@
   min-height: var(--tap-min);
   padding: 0 12px;
   color: var(--color-text);
-  background: transparent;
+  background: var(--color-bg-elevated);
   border: 1px solid var(--color-line);
   font: inherit;
+}
+
+.catalog-toolbar option {
+  color: var(--color-text);
+  background: #392d2d;
 }
 
 .catalog-toolbar button {

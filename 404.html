@@ -10,8 +10,9 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/pages/home.css" />
+    <link rel="stylesheet" href="css/pages/bag.css" />
   </head>
-  <body>
+  <body data-asset-prefix="">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
 
@@ -48,7 +49,7 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <a class="bag-link" href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
+          <a class="bag-link" href="bolsa.html" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
           <button
             class="nav-toggle"
             type="button"

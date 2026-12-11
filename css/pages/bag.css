@@ -1,0 +1,92 @@
+.bag-link {
+  position: relative;
+  cursor: pointer;
+}
+
+.bag-count {
+  min-width: 1.25rem;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 0.7rem;
+}
+
+.bag-drawer {
+  width: min(28rem, 100vw);
+  max-height: 100vh;
+  margin: 0 0 0 auto;
+  padding: var(--space-24);
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: -24px 0 48px rgba(0, 0, 0, 0.28);
+}
+
+.bag-drawer::backdrop {
+  background: rgba(33, 27, 30, 0.55);
+}
+
+.bag-drawer-head,
+.bag-line,
+.bag-qty,
+.bag-line-side {
+  display: flex;
+  gap: var(--space-16);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.bag-line {
+  padding: var(--space-16) 0;
+  border-bottom: var(--border-hairline);
+}
+
+.bag-line img {
+  width: 72px;
+  height: auto;
+}
+
+.bag-line h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.bag-qty button,
+.bag-qty input {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--color-line);
+}
+
+.bag-qty input {
+  width: 3.5rem;
+  text-align: center;
+}
+
+.bag-subtotal,
+.quote-preview {
+  margin-top: var(--space-24);
+  white-space: pre-wrap;
+}
+
+.quote-preview {
+  padding: var(--space-24);
+  border: var(--border-hairline);
+  background: var(--color-bg-elevated);
+}
+
+.bag-page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-64) var(--gutter) var(--space-96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bag-drawer {
+    transition: none;
+  }
+}

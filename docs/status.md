@@ -1,23 +1,31 @@
 # Estado del Proyecto — CHIEZUE
 
 **Última actualización:** 2026-12-11  
-**Fase actual:** `CHZ-04` — catálogo comercial Amanecer  
+**Fase actual:** `CHZ-05` — bolsa de consulta y flujo de cotización  
 **Estado `CHZ-03`:** `TECHNICALLY_ACCEPTED`  
 **Estado `CHZ-03-R1`:** `RATIFIED_PASS`  
-**Estado `CHZ-04`:** `IMPLEMENTED_AWAITING_AUDIT`  
-**CATALOG:** `22_PRODUCTS_IMPLEMENTED`  
-**PRODUCT_PAGES:** `22_IMPLEMENTED`  
+**Estado `CHZ-04`:** `TECHNICALLY_ACCEPTED`  
+**Estado `CHZ-05`:** `IMPLEMENTED_AWAITING_AUDIT`  
+**CATALOG:** `22_PRODUCTS_RATIFIED`  
+**PRODUCT_PAGES:** `22_RATIFIED`  
+**SHOPPING_BAG:** `RUNTIME_VERIFIED`  
+**QUOTE_WORKFLOW:** `IMPLEMENTED`  
+**BAG_VALIDATION:** `PASS`  
 **CATALOG_VALIDATION:** `PASS`  
 **MOTION_ENGINE_REGRESSION:** `PASS`  
 **BROWSER_QA:** `PASS`  
+**WHATSAPP_ADAPTER:** `IMPLEMENTED`  
+**WHATSAPP_LIVE_CHANNEL:** `DISABLED_PENDING_CONFIGURATION`  
 **VISUAL_APPROVAL:** `PENDING_HUMAN_REVIEW`  
 **VISUAL_REFERENCE_FIDELITY:** `NOT_VERIFIABLE`  
+**ORIGINAL_SOURCE_VERIFICATION:** `NOT_VERIFIABLE`  
 **PRODUCTION_STATUS:** `NO_PUBLICABLE`  
-**CHZ-05:** `BLOCKED_PENDING_AUTHORIZATION`  
+**CHZ-06:** `BLOCKED_PENDING_AUTHORIZATION`  
 **Arquitectura vigente:** [`docs/ADR-002.md`](ADR-002.md)  
-**Rama Git:** `feat/chz-04-commercial-catalog`  
+**Rama Git:** `feat/chz-05-shopping-bag-whatsapp`  
 **SHA CHZ-03-R1 ratificado:** `b11eba732f6c08cc5e48ff400e3565065ec22e47`  
-**SHA documental ratificación CHZ-03-R1:** `85cfa7a9bae2782deaa4a3bcee782e08043f9709`
+**SHA CHZ-04 aceptado:** `f2513631bc62aa0cfe47c5844f134b0422725598`  
+**SHA documental auditoría CHZ-04:** `a614b8401d28730223a86424a00cec329a835f21`
 
 ---
 
@@ -26,18 +34,21 @@
 | Fase | Estado |
 |---|---|
 | `CHZ-03-R1` | `RATIFIED_PASS` |
-| `CHZ-04` | `IMPLEMENTED_AWAITING_AUDIT` |
-| `CHZ-05` | `BLOCKED_PENDING_AUTHORIZATION` |
+| `CHZ-04` | `TECHNICALLY_ACCEPTED` |
+| `CHZ-05` | `IMPLEMENTED_AWAITING_AUDIT` |
+| `CHZ-06` | `BLOCKED_PENDING_AUTHORIZATION` |
 
 ---
 
 ## 2. Informes
 
-- [`CHZ-03-R1-FINAL-RATIFICATION.md`](CHZ-03-R1-FINAL-RATIFICATION.md)
-- [`CHZ-04-IMPLEMENTATION-REPORT.md`](CHZ-04-IMPLEMENTATION-REPORT.md)
-- [`CHZ-04-ACCEPTANCE-MATRIX.md`](CHZ-04-ACCEPTANCE-MATRIX.md)
-- [`CATALOG-DATA-SPEC.md`](CATALOG-DATA-SPEC.md)
-- Evidencia: `evidence/chz-04/`
+- [`CHZ-04-AUDIT-REPORT.md`](CHZ-04-AUDIT-REPORT.md)
+- [`CHZ-04-FINAL-ACCEPTANCE.md`](CHZ-04-FINAL-ACCEPTANCE.md)
+- [`BAG-DATA-SPEC.md`](BAG-DATA-SPEC.md)
+- [`CHZ-05-IMPLEMENTATION-REPORT.md`](CHZ-05-IMPLEMENTATION-REPORT.md)
+- [`CHZ-05-ACCEPTANCE-MATRIX.md`](CHZ-05-ACCEPTANCE-MATRIX.md)
+- [`CHZ-05-INHERITED-FINDINGS.md`](CHZ-05-INHERITED-FINDINGS.md)
+- Evidencia: `evidence/chz-05/` (histórica CHZ-04 conservada en `evidence/chz-04/`)
 
 ---
 
@@ -47,7 +58,7 @@
 |---|---|---|
 | `F00-01` / `AST-01` PDF catálogo | OPEN | Sí (textos y categorías) |
 | `AST-05` / `AST-06` fotografías | OPEN | Sí |
-| `DAT-01` WhatsApp | OPEN | Sí (CHZ-05) |
+| `DAT-01` WhatsApp | OPEN | Sí (canal en vivo) |
 | `DAT-05` vigencia promoción | OPEN | Sí |
 | `DAT-06` tallas y categorías ambiguas | OPEN | Sí |
 
@@ -55,4 +66,4 @@
 
 ## 4. Siguiente acción
 
-Auditoría Antigravity del SHA de `feat(chz-04): implement native jewelry catalog and static product pages`. No merge, no push, no CHZ-05.
+Auditoría Antigravity del SHA de `feat(chz-05): implement local shopping bag and quotation workflow`. No merge, no push, no CHZ-06, no publicación.
