@@ -7,7 +7,7 @@
 **Arquitectura vigente:** [`docs/ADR-002.md`](ADR-002.md) — **HTML5 semántico + CSS3 nativo + JavaScript Vanilla (ES Modules)** *(sustituye a `ADR-001`)*  
 **Rama Git:** `feat/chz-01-design`  
 **Commit SHA (baseline documental `main`):** `da779d4b62db0802bc5d95ff5bf3e3009ddd48d7`  
-**Commit SHA (`CHZ-01`):** se registra en el commit de implementación de esta rama *(ver `git log -1` en `feat/chz-01-design`)*
+**Commit SHA (`CHZ-01`):** `1a98b2603e8c354640db39fad3eba65ef537789d`
 
 ---
 
