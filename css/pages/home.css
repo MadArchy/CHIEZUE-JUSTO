@@ -3,21 +3,47 @@
   isolation: isolate;
   min-height: calc(100svh - var(--header-height));
   overflow: hidden;
-  background:
-    var(--light-dawn),
-    var(--light-amethyst),
-    linear-gradient(180deg, #211b1e 0%, #2c2428 48%, #211b1e 100%);
+  background: var(--color-bg);
 }
 
-.hero::before {
-  content: "";
+.hero-layers {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(33, 27, 30, 0.55) 0%, transparent 28%, transparent 72%, rgba(33, 27, 30, 0.5) 100%),
-    radial-gradient(circle at 50% 42%, rgba(128, 100, 125, 0.18), transparent 42%);
-  pointer-events: none;
   z-index: 0;
+  pointer-events: none;
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-layer--bg {
+  background: linear-gradient(180deg, #211b1e 0%, #2c2428 48%, #211b1e 100%);
+}
+
+.hero-layer--landscape {
+  background: radial-gradient(
+    ellipse at 50% 82%,
+    color-mix(in srgb, var(--scene-glow) 20%, transparent),
+    transparent 58%
+  );
+}
+
+.hero-layer--light {
+  background:
+    var(--light-dawn),
+    radial-gradient(ellipse at 62% 38%, color-mix(in srgb, var(--scene-glow) 24%, transparent), transparent 46%);
+}
+
+.hero-layer--ambient {
+  background: linear-gradient(
+    90deg,
+    rgba(33, 27, 30, 0.55) 0%,
+    transparent 28%,
+    transparent 72%,
+    rgba(33, 27, 30, 0.5) 100%
+  );
 }
 
 .hero-grid {
@@ -177,6 +203,12 @@
   opacity: 1;
 }
 
+.scene-arrow:disabled,
+.scene-dot:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .band {
   padding: var(--space-64) 0;
   border-top: var(--border-hairline);
@@ -262,8 +294,10 @@
     #2a2224;
 }
 
+.gallery-media img,
 .gallery-media svg {
   width: 48%;
+  height: auto;
 }
 
 .gallery-card h3 {

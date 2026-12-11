@@ -8,6 +8,7 @@
       name="description"
       content="CHIEZUE. Joyería de autor inspirada en los Andes colombianos. Colección Amanecer."
     />
+    <link rel="icon" href="assets/icons/logo-chiezue.placeholder.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/base.css" />
@@ -15,27 +16,45 @@
     <link rel="stylesheet" href="css/pages/home.css" />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
+    <p class="visually-hidden" data-pending-live aria-live="polite"></p>
 
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html" data-placeholder="true">
-          <span class="brand-mark">Chiezue</span>
+          <img
+            class="brand-logo"
+            src="assets/icons/logo-chiezue.placeholder.svg"
+            width="220"
+            height="36"
+            alt="CHIEZUE"
+            data-placeholder="true"
+          />
           <span class="brand-note">Identidad provisional · NO PUBLICABLE</span>
         </a>
 
         <nav class="site-nav" id="navegacion-principal" data-nav aria-label="Principal">
           <ul class="nav-list">
-            <li><a href="colecciones.html">Colecciones</a></li>
-            <li><a href="joyeria.html">Joyería</a></li>
-            <li><a href="nuestro-oficio.html">Nuestro oficio</a></li>
-            <li><a href="la-marca.html">La marca</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
+            <li>
+              <a href="colecciones.html" aria-disabled="true" data-pending-page="Colecciones">Colecciones</a>
+            </li>
+            <li>
+              <a href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Joyería</a>
+            </li>
+            <li>
+              <a href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
+            </li>
+            <li>
+              <a href="la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
+            </li>
+            <li>
+              <a href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
+            </li>
           </ul>
         </nav>
 
         <div class="header-actions">
-          <a class="bag-link" href="bolsa.html">Bolsa</a>
+          <a class="bag-link" href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
           <button
             class="nav-toggle"
             type="button"
@@ -50,10 +69,17 @@
       </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" data-nav-inert>
       <section class="hero" data-scene="frailejon" aria-labelledby="hero-title">
+        <div class="hero-layers" aria-hidden="true">
+          <div class="hero-layer hero-layer--bg" data-layer="background"></div>
+          <div class="hero-layer hero-layer--landscape" data-layer="landscape"></div>
+          <div class="hero-layer hero-layer--light" data-layer="lighting"></div>
+          <div class="hero-layer hero-layer--ambient" data-layer="ambient"></div>
+        </div>
+
         <div class="hero-grid">
-          <div class="hero-copy">
+          <div class="hero-copy" data-layer="narrative">
             <p class="eyebrow">Colección Amanecer</p>
             <h1 id="hero-title">Amanecer</h1>
             <p>
@@ -61,7 +87,7 @@
             </p>
           </div>
 
-          <figure class="hero-stage">
+          <figure class="hero-stage" data-layer="product">
             <div class="jewel-frame">
               <img
                 class="jewel-silhouette"
@@ -77,7 +103,7 @@
             </figcaption>
           </figure>
 
-          <aside class="hero-card" aria-label="Ficha de la pieza protagonista">
+          <aside class="hero-card" data-layer="commerce" aria-label="Ficha de la pieza protagonista">
             <p class="eyebrow">Escena 01</p>
             <h2>Anillo flor de frailejón</h2>
             <div class="price-block">
@@ -88,22 +114,22 @@
               </p>
             </div>
             <div class="hero-actions">
-              <a class="btn" href="colecciones.html">Explorar Amanecer</a>
-              <a class="btn btn--ghost" href="contacto.html">Consultar</a>
+              <a class="btn" href="colecciones.html" aria-disabled="true" data-pending-page="Colecciones">Explorar Amanecer</a>
+              <a class="btn btn--ghost" href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Consultar</a>
             </div>
             <p class="placeholder-flag">Fotografía y logo oficiales pendientes · NO PUBLICABLE</p>
           </aside>
         </div>
 
-        <div class="scene-controls" role="group" aria-label="Selector de escenas de Amanecer">
-          <button class="scene-arrow" type="button" aria-label="Escena anterior">‹</button>
+        <div class="scene-controls" data-layer="controls" role="group" aria-label="Selector de escenas de Amanecer">
+          <button class="scene-arrow" type="button" data-scene-prev disabled aria-disabled="true" aria-label="Escena anterior">‹</button>
           <div class="scene-dots">
-            <button class="scene-dot" type="button" aria-label="Flor de frailejón" aria-current="true"></button>
-            <button class="scene-dot" type="button" aria-label="Espejo de laguna"></button>
-            <button class="scene-dot" type="button" aria-label="Luna llena"></button>
-            <button class="scene-dot" type="button" aria-label="Sol de sabana"></button>
+            <button class="scene-dot" type="button" data-scene-index="0" aria-label="Flor de frailejón" aria-current="true" disabled aria-disabled="true"></button>
+            <button class="scene-dot" type="button" data-scene-index="1" aria-label="Espejo de laguna" disabled aria-disabled="true"></button>
+            <button class="scene-dot" type="button" data-scene-index="2" aria-label="Luna llena" disabled aria-disabled="true"></button>
+            <button class="scene-dot" type="button" data-scene-index="3" aria-label="Sol de sabana" disabled aria-disabled="true"></button>
           </div>
-          <button class="scene-arrow" type="button" aria-label="Escena siguiente">›</button>
+          <button class="scene-arrow" type="button" data-scene-next disabled aria-disabled="true" aria-label="Escena siguiente">›</button>
         </div>
         <p class="visually-hidden" data-scene-live aria-live="polite"></p>
       </section>
@@ -113,10 +139,10 @@
           <p class="eyebrow">Joyería</p>
           <h2 id="categorias-title" class="visually-hidden">Categorías</h2>
           <nav class="category-list" aria-label="Categorías de joyería">
-            <a class="category-link" href="joyeria.html">Anillos</a>
-            <a class="category-link" href="joyeria.html">Aretes</a>
-            <a class="category-link" href="joyeria.html">Dijes</a>
-            <a class="category-link" href="joyeria.html">Brazaletes</a>
+            <a class="category-link" href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Anillos</a>
+            <a class="category-link" href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Aretes</a>
+            <a class="category-link" href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Dijes</a>
+            <a class="category-link" href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Brazaletes</a>
           </nav>
         </div>
       </section>
@@ -128,40 +154,64 @@
               <p class="eyebrow">Selección</p>
               <h2 id="galeria-title">Piezas de Amanecer</h2>
             </div>
-            <a class="btn btn--ghost" href="joyeria.html">Ver joyería</a>
+            <a class="btn btn--ghost" href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Ver joyería</a>
           </div>
           <div class="gallery-scroller" tabindex="0" aria-label="Galería horizontal de piezas">
             <article class="gallery-card">
-              <a href="joyeria.html">
+              <a href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">
                 <div class="gallery-media">
-                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                  <img
+                    src="assets/images/hero/galeria-pieza.placeholder.svg"
+                    width="200"
+                    height="240"
+                    alt="Marcador de pieza. NO PUBLICABLE."
+                    data-placeholder="true"
+                  />
                 </div>
                 <h3>Anillo flor de frailejón</h3>
                 <p>Flores del páramo · NO PUBLICABLE</p>
               </a>
             </article>
             <article class="gallery-card">
-              <a href="joyeria.html">
+              <a href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">
                 <div class="gallery-media">
-                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                  <img
+                    src="assets/images/hero/galeria-pieza.placeholder.svg"
+                    width="200"
+                    height="240"
+                    alt="Marcador de pieza. NO PUBLICABLE."
+                    data-placeholder="true"
+                  />
                 </div>
                 <h3>Anillo espejo de laguna</h3>
                 <p>La luna que permanece · NO PUBLICABLE</p>
               </a>
             </article>
             <article class="gallery-card">
-              <a href="joyeria.html">
+              <a href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">
                 <div class="gallery-media">
-                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                  <img
+                    src="assets/images/hero/galeria-pieza.placeholder.svg"
+                    width="200"
+                    height="240"
+                    alt="Marcador de pieza. NO PUBLICABLE."
+                    data-placeholder="true"
+                  />
                 </div>
                 <h3>Anillo luna llena</h3>
                 <p>La luna que permanece · NO PUBLICABLE</p>
               </a>
             </article>
             <article class="gallery-card">
-              <a href="joyeria.html">
+              <a href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">
                 <div class="gallery-media">
-                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                  <img
+                    src="assets/images/hero/galeria-pieza.placeholder.svg"
+                    width="200"
+                    height="240"
+                    alt="Marcador de pieza. NO PUBLICABLE."
+                    data-placeholder="true"
+                  />
                 </div>
                 <h3>Dije sol de sabana</h3>
                 <p>La luz del sol · NO PUBLICABLE</p>
@@ -197,7 +247,7 @@
               CHIEZUE trabaja la joyería como objeto escultórico. Esta sección es un avance editorial: las fotografías del taller, las técnicas y los textos definitivos se incorporarán cuando existan activos autorizados.
             </p>
             <p>
-              <a class="btn btn--ghost" href="nuestro-oficio.html">Leer nuestro oficio</a>
+              <a class="btn btn--ghost" href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Leer nuestro oficio</a>
             </p>
           </div>
           <div class="oficio-panel" data-placeholder="true">
@@ -207,21 +257,22 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-nav-inert>
       <div class="footer-grid">
-        <div class="footer-brand">
+        <div class="footer-brand" data-placeholder="true">
           <p class="brand-mark">Chiezue</p>
-          <p>Joyería de autor. Colección Amanecer. Bogotá, Colombia.</p>
+          <p>Joyería de autor. Colección Amanecer. Colombia.</p>
           <p class="placeholder-flag">Logo oficial SVG pendiente · NO PUBLICABLE</p>
         </div>
         <nav class="footer-nav" aria-label="Pie de página">
           <h2>Explorar</h2>
-          <a href="colecciones.html">Colecciones</a>
-          <a href="joyeria.html">Joyería</a>
-          <a href="nuestro-oficio.html">Nuestro oficio</a>
-          <a href="la-marca.html">La marca</a>
-          <a href="contacto.html">Contacto</a>
-          <a href="bolsa.html">Bolsa de consulta</a>
+          <a href="index.html">Portada</a>
+          <a href="colecciones.html" aria-disabled="true" data-pending-page="Colecciones">Colecciones</a>
+          <a href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Joyería</a>
+          <a href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
+          <a href="la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
+          <a href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
+          <a href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa de consulta</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>

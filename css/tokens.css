@@ -58,6 +58,7 @@
   --z-header: 40;
   --z-nav: 50;
   --z-overlay: 45;
+  --scene-glow: var(--color-amethyst);
 }
 
 [data-scene="frailejon"] {

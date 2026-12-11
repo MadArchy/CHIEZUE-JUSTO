@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const rootPrefix = root.endsWith(path.sep) ? root : `${root}${path.sep}`;
 const port = Number(process.env.PORT || 4173);
 
 const types = {
@@ -29,7 +30,7 @@ const server = http.createServer((req, res) => {
   if (relative === "/") relative = "/index.html";
 
   const filePath = path.normalize(path.join(root, relative));
-  if (!filePath.startsWith(root)) {
+  if (filePath !== root && !filePath.startsWith(rootPrefix)) {
     send(res, 403, "Forbidden");
     return;
   }

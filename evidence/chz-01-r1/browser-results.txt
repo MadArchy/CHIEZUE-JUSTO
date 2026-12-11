@@ -1,0 +1,10 @@
+mobile-360: 360x800 scrollWidth=360 clientWidth=360 overflowX=false galleryScroll=true jewel=150
+mobile-390: 390x844 scrollWidth=390 clientWidth=390 overflowX=false galleryScroll=true jewel=150
+mobile-430: 430x932 scrollWidth=430 clientWidth=430 overflowX=false galleryScroll=true jewel=150
+tablet-768: 768x1024 scrollWidth=753 clientWidth=753 overflowX=false galleryScroll=true jewel=150
+desktop-1024: 1024x768 scrollWidth=1009 clientWidth=1009 overflowX=false galleryScroll=true jewel=150
+desktop-1440: 1440x900 scrollWidth=1425 clientWidth=1425 overflowX=false galleryScroll=false jewel=150
+desktop-1920: 1920x1080 scrollWidth=1905 clientWidth=1905 overflowX=false galleryScroll=false jewel=150
+menu={"opened":true,"expanded":true,"escapeClosed":true,"focusRestored":true,"toggleVisible":true}
+pendingStay=true
+status=PASS

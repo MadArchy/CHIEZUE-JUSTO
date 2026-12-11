@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Página no encontrada — CHIEZUE</title>
+    <link rel="icon" href="assets/icons/logo-chiezue.placeholder.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/base.css" />
@@ -11,25 +12,43 @@
     <link rel="stylesheet" href="css/pages/home.css" />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
+    <p class="visually-hidden" data-pending-live aria-live="polite"></p>
 
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html" data-placeholder="true">
-          <span class="brand-mark">Chiezue</span>
+          <img
+            class="brand-logo"
+            src="assets/icons/logo-chiezue.placeholder.svg"
+            width="220"
+            height="36"
+            alt="CHIEZUE"
+            data-placeholder="true"
+          />
           <span class="brand-note">Identidad provisional · NO PUBLICABLE</span>
         </a>
         <nav class="site-nav" id="navegacion-principal" data-nav aria-label="Principal">
           <ul class="nav-list">
-            <li><a href="colecciones.html">Colecciones</a></li>
-            <li><a href="joyeria.html">Joyería</a></li>
-            <li><a href="nuestro-oficio.html">Nuestro oficio</a></li>
-            <li><a href="la-marca.html">La marca</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
+            <li>
+              <a href="colecciones.html" aria-disabled="true" data-pending-page="Colecciones">Colecciones</a>
+            </li>
+            <li>
+              <a href="joyeria.html" aria-disabled="true" data-pending-page="Joyería">Joyería</a>
+            </li>
+            <li>
+              <a href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
+            </li>
+            <li>
+              <a href="la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
+            </li>
+            <li>
+              <a href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
+            </li>
           </ul>
         </nav>
         <div class="header-actions">
-          <a class="bag-link" href="bolsa.html">Bolsa</a>
+          <a class="bag-link" href="bolsa.html" aria-disabled="true" data-pending-page="Bolsa">Bolsa</a>
           <button
             class="nav-toggle"
             type="button"
@@ -44,33 +63,34 @@
       </div>
     </header>
 
-    <main id="contenido" class="page-error">
+    <main id="contenido" class="page-error" data-nav-inert>
       <div>
         <p class="eyebrow">Error 404</p>
         <h1>Esta página aún no existe</h1>
         <p>
-          El recinto que busca no forma parte de este prototipo. Regrese a la portada de Amanecer o use la navegación principal.
+          El recinto que busca no forma parte de este prototipo. Regrese a la portada de Amanecer. Las demás secciones permanecen pendientes.
         </p>
         <a class="btn" href="index.html">Volver a CHIEZUE</a>
       </div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-nav-inert>
       <div class="footer-grid">
-        <div class="footer-brand">
+        <div class="footer-brand" data-placeholder="true">
           <p class="brand-mark">Chiezue</p>
-          <p>Joyería de autor. Colección Amanecer.</p>
+          <p>Joyería de autor. Colección Amanecer. Colombia.</p>
+          <p class="placeholder-flag">Logo oficial SVG pendiente · NO PUBLICABLE</p>
         </div>
         <nav class="footer-nav" aria-label="Pie de página">
           <h2>Explorar</h2>
           <a href="index.html">Portada</a>
-          <a href="contacto.html">Contacto</a>
+          <a href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
         </nav>
         <div class="footer-meta">
           <h2>Consulta</h2>
           <p>Prototipo visual. Sin canal comercial activo.</p>
         </div>
-        <p class="footer-copy">CHIEZUE. Página 404 real.</p>
+        <p class="footer-copy">CHIEZUE. Página 404 real. Contenido provisional no publicable.</p>
       </div>
     </footer>
 

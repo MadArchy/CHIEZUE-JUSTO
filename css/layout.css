@@ -35,12 +35,17 @@
   line-height: 1;
 }
 
+.brand-logo {
+  width: min(160px, 42vw);
+  height: auto;
+}
+
 .brand-note {
   margin-top: 4px;
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-amethyst);
+  color: var(--color-accent);
 }
 
 .nav-toggle {
@@ -84,6 +89,17 @@
 .nav-list a[aria-current="page"] {
   color: var(--color-text);
   border-bottom-color: var(--color-accent);
+}
+
+.nav-list a[aria-disabled="true"],
+.bag-link[aria-disabled="true"],
+.footer-nav a[aria-disabled="true"],
+.btn[aria-disabled="true"],
+.category-link[aria-disabled="true"],
+.gallery-card a[aria-disabled="true"] {
+  opacity: 0.58;
+  cursor: not-allowed;
+  border-bottom-color: transparent;
 }
 
 .header-actions {
@@ -146,9 +162,10 @@
 }
 
 .footer-nav a {
-  display: block;
-  padding: 0.35rem 0;
-  min-height: auto;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
@@ -170,12 +187,14 @@
 @media (max-width: 1023px) {
   .nav-toggle {
     display: grid;
-    justify-self: end;
-    grid-column: 3;
   }
 
   .header-inner {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
+  }
+
+  .header-actions {
+    justify-self: end;
   }
 
   .site-nav {
@@ -183,7 +202,10 @@
     inset: var(--header-height) 0 0 0;
     z-index: var(--z-nav);
     display: none;
-    background: color-mix(in srgb, var(--color-bg) 96%, var(--color-amethyst));
+    width: 100%;
+    justify-self: stretch;
+    min-height: calc(100svh - var(--header-height));
+    background: var(--color-bg);
     padding: var(--space-40) var(--gutter);
   }
 

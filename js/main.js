@@ -1,10 +1,51 @@
 const nav = document.querySelector("[data-nav]");
 const toggle = document.querySelector("[data-nav-toggle]");
-const closeOnEscape = (event) => {
+const inertTargets = document.querySelectorAll("[data-nav-inert]");
+
+function isNavOpen() {
+  return Boolean(nav?.classList.contains("is-open"));
+}
+
+function focusableInNav() {
+  if (!nav || !toggle) return [];
+  return [toggle, ...nav.querySelectorAll("a, button")].filter((el) => {
+    if (el.hasAttribute("disabled")) return false;
+    if (el.getAttribute("tabindex") === "-1") return false;
+    return true;
+  });
+}
+
+function onKeydown(event) {
+  if (!isNavOpen()) return;
+
   if (event.key === "Escape") {
     closeNav();
+    return;
   }
-};
+
+  if (event.key !== "Tab") return;
+  const items = focusableInNav();
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+
+  if (event.shiftKey && active === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function onDocumentClick(event) {
+  if (!isNavOpen()) return;
+  if (event.target.closest("[data-nav]") || event.target.closest("[data-nav-toggle]")) {
+    return;
+  }
+  closeNav();
+}
 
 function openNav() {
   if (!nav || !toggle) return;
@@ -12,19 +53,29 @@ function openNav() {
   document.body.classList.add("nav-open");
   toggle.setAttribute("aria-expanded", "true");
   toggle.setAttribute("aria-label", "Cerrar menú");
+  nav.setAttribute("aria-modal", "true");
+  inertTargets.forEach((node) => {
+    node.inert = true;
+  });
   const firstLink = nav.querySelector("a");
   firstLink?.focus();
-  document.addEventListener("keydown", closeOnEscape);
+  document.addEventListener("keydown", onKeydown);
+  document.addEventListener("click", onDocumentClick);
 }
 
 function closeNav(restoreFocus = true) {
   if (!nav || !toggle) return;
-  const wasOpen = nav.classList.contains("is-open");
+  const wasOpen = isNavOpen();
   nav.classList.remove("is-open");
   document.body.classList.remove("nav-open");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-label", "Abrir menú");
-  document.removeEventListener("keydown", closeOnEscape);
+  nav.removeAttribute("aria-modal");
+  inertTargets.forEach((node) => {
+    node.inert = false;
+  });
+  document.removeEventListener("keydown", onKeydown);
+  document.removeEventListener("click", onDocumentClick);
   if (wasOpen && restoreFocus) {
     toggle.focus();
   }
@@ -33,16 +84,16 @@ function closeNav(restoreFocus = true) {
 function initNav() {
   if (!nav || !toggle) return;
 
-  toggle.addEventListener("click", () => {
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    if (expanded) {
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (toggle.getAttribute("aria-expanded") === "true") {
       closeNav();
     } else {
       openNav();
     }
   });
 
-  nav.querySelectorAll("a").forEach((link) => {
+  nav.querySelectorAll("a:not([aria-disabled='true'])").forEach((link) => {
     link.addEventListener("click", () => closeNav(false));
   });
 
@@ -69,10 +120,25 @@ function formatPrices() {
 
 function initSceneControls() {
   const live = document.querySelector("[data-scene-live]");
-  if (!live) return;
-  live.textContent = "Escena 1 de 4: Flor de frailejón. El cambio de escenas se activará en una fase posterior.";
+  if (live) {
+    live.textContent =
+      "Escena 1 de 4: Flor de frailejón. El cambio de escenas permanece deshabilitado hasta el motor de movimiento.";
+  }
+}
+
+function initPendingLinks() {
+  const status = document.querySelector("[data-pending-live]");
+  document.querySelectorAll("[data-pending-page]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (status) {
+        status.textContent = `La página ${link.getAttribute("data-pending-page")} aún no está publicada en este prototipo.`;
+      }
+    });
+  });
 }
 
 initNav();
 formatPrices();
 initSceneControls();
+initPendingLinks();
