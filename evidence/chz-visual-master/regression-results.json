@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-12-11T21:28:39.585Z",
+  "browserSuites": [
+    {
+      "label": "browser-qa-chz03",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ03 PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "label": "browser-qa-chz04",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ04 PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "label": "browser-qa-chz05",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ05 PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "label": "browser-qa-chz06",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ06 PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "label": "browser-qa-chz07",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ07 PASS"
+      ],
+      "stderr": [
+        ""
+      ]
+    }
+  ]
+}

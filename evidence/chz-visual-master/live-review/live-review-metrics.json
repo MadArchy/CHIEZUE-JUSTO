@@ -1,0 +1,32 @@
+{
+  "shots": {
+    "desktop-1440-oficio.png": 1306451,
+    "desktop-1440-catalog.png": 76081,
+    "desktop-1440-product-frailejon.png": 122825,
+    "desktop-1440-bag.png": 85063
+  },
+  "errors": [],
+  "failedRequests": [],
+  "oficio": {
+    "heading": "Orfebrería de autor",
+    "revealed": true
+  },
+  "catalog": {
+    "h1": "Joyería",
+    "cards": 22,
+    "clientWidth": 1425,
+    "scrollWidth": 1425
+  },
+  "product": {
+    "h1": "Anillo flor de frailejón",
+    "price": "$ 417.568",
+    "clientWidth": 1425,
+    "scrollWidth": 1425
+  },
+  "bag": {
+    "h1": "Tu selección",
+    "lines": 2,
+    "clientWidth": 1425,
+    "scrollWidth": 1425
+  }
+}

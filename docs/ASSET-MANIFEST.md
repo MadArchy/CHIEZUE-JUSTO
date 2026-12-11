@@ -54,5 +54,15 @@ Ejecución: `node tests/inventory-assets.mjs` → `evidence/chz-07/asset-invento
 | `assets/icons/logo-chiezue.svg` | Ausente (sí existe placeholder) |
 
 `ORIGINAL_SOURCE_VERIFICATION: NOT_VERIFIABLE`  
-`VISUAL_REFERENCE_FIDELITY: NOT_VERIFIABLE`  
-No se descargaron archivos externos. No se inventaron fotografías.
+`VISUAL_REFERENCE_FIDELITY: VISUAL_PROTOTYPE_REVIEW_READY` *(comparado visualmente contra `referencias/diseno-aprobado.png`; aprobación estética humana pendiente)*  
+No se descargaron activos externos de producción ni se inventaron fotografías oficiales.
+
+---
+
+## 5. Actualización CHZ-VISUAL-MASTER (`feat/chz-visual-master-experience`)
+
+| ID | Activo / Recurso | Estado actual | Ruta en repositorio | Clasificación / Regla |
+|---|---|---|---|---|
+| `AST-02` | **Diseño visual aprobado** (`Amanecer_ Joyería entre montañas(1).png`) | `DISPONIBLE_REFERENCIA` | `referencias/diseno-aprobado.png` (`783,926 B`, SHA-256 `3E104E819E8A60322BDF9D730E1626EA830E0F9E33DEA6852C3948A88A9FD27E`) | Referencia vinculante interna. **Excluida** del empaquetado público. |
+| `VIS-GEN` | **13 composiciones conceptuales IA + 17 WebP optimizados** (fondos, velos de seda, frailejón, tarjetas y conceptos de las 4 joyas protagonista) | `GENERATED_CONCEPT` (`NO PUBLICABLE`) | `assets/visual/generated/` y `assets/visual/optimized/*.webp` *(detalle en [`docs/VISUAL-ASSET-MANIFEST.md`](VISUAL-ASSET-MANIFEST.md))* | Guías artísticas de prototipo (`data-placeholder="true"`, `NO PUBLICABLE`). Bloqueadas para publicación comercial hasta reemplazo por fotografía real oficial. |
+| `AST-01`, `AST-03`, `AST-04`, `AST-05`, `AST-06`, `DAT-01`–`DAT-06` | PDF catálogo, videos referencia, logo SVG oficial, fotos reales de escenas/22 piezas/oficio, WhatsApp, dominio, redes y políticas legales | `PENDIENTE` | Ver sección 2 | **Bloqueo activo** de publicación (`PUBLICATION_READINESS: BLOCKED`, `10` bloqueos). |

@@ -12,24 +12,29 @@
       "name": "Anillo flor de frailejón",
       "concept": "Origen",
       "description": "Una flor mineral sobre el páramo. La amatista concentra la primera luz.",
-      "narrative": "Alta joyería de autor. Una lectura contemporánea del páramo, la laguna, la luna y el primer sol sobre los Andes colombianos.",
+      "narrative": "Una colección inspirada en los paisajes colombianos, donde la naturaleza, el metal y las piedras se encuentran en equilibrio.",
       "material": "Plata ley 900 rodinada con piedra amatista.",
       "launchPriceCOP": 417568,
       "regularPriceCOP": 469177,
       "themeColor": "#80647D",
-      "background": { "status": "css-atmosphere", "src": null },
+      "background": {
+        "status": "generated-concept",
+        "src": "assets/visual/optimized/bg-origen.webp",
+        "mobileSrc": "assets/visual/optimized/bg-origen-mobile.webp"
+      },
       "productImage": {
         "status": "placeholder",
-        "src": "assets/images/hero/anillo-flor-de-frailejon.placeholder.svg",
+        "authenticity": "GENERATED_CONCEPT",
+        "src": "assets/visual/optimized/hero-frailejon.webp",
         "avif": null,
-        "webp": null,
-        "width": 400,
-        "height": 400,
-        "alt": "Marcador visual del anillo flor de frailejón. NO PUBLICABLE. Fotografía real pendiente."
+        "webp": "assets/visual/optimized/hero-frailejon.webp",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Concepto visual generado por IA del anillo flor de frailejón sobre roca volcánica. NO PUBLICABLE. Fotografía real pendiente."
       },
       "lighting": "dawn-amethyst",
       "environment": ["mountains", "mineral-depth", "dawn"],
-      "assetStatus": "placeholder"
+      "assetStatus": "generated-concept"
     },
     {
       "id": "reflejo",
@@ -39,24 +44,29 @@
       "name": "Anillo espejo de laguna",
       "concept": "Reflejo",
       "description": "Agua quieta y plata. El topacio azul sostiene un espejo de alta montaña.",
-      "narrative": "La laguna guarda el cielo. Esta escena lee el metal como superficie de agua.",
+      "narrative": "La laguna andina guarda el cielo en silencio. El metal esculpido refleja la claridad fría de la primera hora.",
       "material": "Plata ley 900 rodinada con topacio azul.",
       "launchPriceCOP": 406219,
       "regularPriceCOP": 456426,
       "themeColor": "#526E80",
-      "background": { "status": "css-atmosphere", "src": null },
+      "background": {
+        "status": "generated-concept",
+        "src": "assets/visual/optimized/bg-reflejo.webp",
+        "mobileSrc": "assets/visual/optimized/bg-reflejo-mobile.webp"
+      },
       "productImage": {
         "status": "placeholder",
-        "src": "assets/images/hero/anillo-espejo-de-laguna.placeholder.svg",
+        "authenticity": "GENERATED_CONCEPT",
+        "src": "assets/visual/optimized/hero-laguna.webp",
         "avif": null,
-        "webp": null,
-        "width": 400,
-        "height": 400,
-        "alt": "Marcador visual del anillo espejo de laguna. NO PUBLICABLE. Fotografía real pendiente."
+        "webp": "assets/visual/optimized/hero-laguna.webp",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Concepto visual generado por IA del anillo espejo de laguna sobre pizarra húmeda. NO PUBLICABLE. Fotografía real pendiente."
       },
       "lighting": "cold-mineral",
       "environment": ["water", "reflection", "silver"],
-      "assetStatus": "placeholder"
+      "assetStatus": "generated-concept"
     },
     {
       "id": "cosmos",
@@ -66,24 +76,29 @@
       "name": "Anillo luna llena",
       "concept": "Cosmos",
       "description": "Carbón y plata. La luna permanece cuando el sol aún no termina de nacer.",
-      "narrative": "Oscuridad elegante. Un círculo de plata sobre el silencio del altiplano.",
+      "narrative": "Oscuridad mineral y luz serena. Un volumen lunar en plata que permanece suspendido sobre el silencio del altiplano.",
       "material": "Plata ley 900 rodinada.",
       "launchPriceCOP": 389642,
       "regularPriceCOP": 437800,
       "themeColor": "#F4E8DD",
-      "background": { "status": "css-atmosphere", "src": null },
+      "background": {
+        "status": "generated-concept",
+        "src": "assets/visual/optimized/bg-cosmos.webp",
+        "mobileSrc": "assets/visual/optimized/bg-cosmos-mobile.webp"
+      },
       "productImage": {
         "status": "placeholder",
-        "src": "assets/images/hero/anillo-luna-llena.placeholder.svg",
+        "authenticity": "GENERATED_CONCEPT",
+        "src": "assets/visual/optimized/hero-luna.webp",
         "avif": null,
-        "webp": null,
-        "width": 400,
-        "height": 400,
-        "alt": "Marcador visual del anillo luna llena. NO PUBLICABLE. Fotografía real pendiente."
+        "webp": "assets/visual/optimized/hero-luna.webp",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Concepto visual generado por IA del anillo luna llena sobre obsidiana mineral. NO PUBLICABLE. Fotografía real pendiente."
       },
       "lighting": "lunar-ivory",
       "environment": ["carbon", "silver", "night"],
-      "assetStatus": "placeholder"
+      "assetStatus": "generated-concept"
     },
     {
       "id": "luz",
@@ -93,24 +108,29 @@
       "name": "Dije sol de sabana",
       "concept": "Luz",
       "description": "Champaña y piedra sol. El metal recuerda el primer calor sobre la sabana.",
-      "narrative": "La luz deja de ser niebla y se vuelve oro suave. El sol entra en la colección.",
+      "narrative": "La niebla se disipa en destellos ámbar. La colección culmina con el primer resplandor cálido del amanecer.",
       "material": "Plata esterlina con baño de rodio dorado y piedra sol.",
       "launchPriceCOP": 421132,
       "regularPriceCOP": 473182,
       "themeColor": "#AD8053",
-      "background": { "status": "css-atmosphere", "src": null },
+      "background": {
+        "status": "generated-concept",
+        "src": "assets/visual/optimized/bg-luz.webp",
+        "mobileSrc": "assets/visual/optimized/bg-luz-mobile.webp"
+      },
       "productImage": {
         "status": "placeholder",
-        "src": "assets/images/hero/dije-sol-de-sabana.placeholder.svg",
+        "authenticity": "GENERATED_CONCEPT",
+        "src": "assets/visual/optimized/hero-sol.webp",
         "avif": null,
-        "webp": null,
-        "width": 400,
-        "height": 400,
-        "alt": "Marcador visual del dije sol de sabana. NO PUBLICABLE. Fotografía real pendiente."
+        "webp": "assets/visual/optimized/hero-sol.webp",
+        "width": 1024,
+        "height": 1024,
+        "alt": "Concepto visual generado por IA del dije sol de sabana sobre piedra mineral cálida. NO PUBLICABLE. Fotografía real pendiente."
       },
       "lighting": "warm-champagne",
       "environment": ["savanna", "gold-glints", "mineral-brown"],
-      "assetStatus": "placeholder"
+      "assetStatus": "generated-concept"
     }
   ]
 }

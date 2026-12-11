@@ -1,0 +1,66 @@
+{
+  "errors": [],
+  "networkFailures": [],
+  "shots": {
+    "desktop-1440-origen.png": 1306451,
+    "desktop-1440-reflejo.png": 1250978,
+    "desktop-1440-cosmos.png": 1223455,
+    "desktop-1440-luz.png": 1315016,
+    "desktop-1440-collection.png": 503316,
+    "desktop-1920-origen.png": 1905799,
+    "mobile-390-origen.png": 1440387,
+    "mobile-360-origen.png": 1261522
+  },
+  "metrics": {
+    "desktop1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "jsMotion": true,
+      "motionStatus": "ready",
+      "motionAttached": "true",
+      "scene": "frailejon",
+      "bgImage": "url(\"http://127.0.0.1:4195/assets/visual/optimized/bg-origen.webp\")"
+    },
+    "scene_1": {
+      "scene": "laguna",
+      "name": "Anillo espejo de laguna",
+      "price": "$ 406.219",
+      "productImg": "http://127.0.0.1:4195/assets/visual/optimized/hero-laguna.webp",
+      "bgImage": "url(\"http://127.0.0.1:4195/assets/visual/optimized/bg-reflejo.webp\")",
+      "productOpacity": "1"
+    },
+    "scene_2": {
+      "scene": "luna",
+      "name": "Anillo luna llena",
+      "price": "$ 389.642",
+      "productImg": "http://127.0.0.1:4195/assets/visual/optimized/hero-luna.webp",
+      "bgImage": "url(\"http://127.0.0.1:4195/assets/visual/optimized/bg-cosmos.webp\")",
+      "productOpacity": "1"
+    },
+    "scene_3": {
+      "scene": "sol",
+      "name": "Dije sol de sabana",
+      "price": "$ 421.132",
+      "productImg": "http://127.0.0.1:4195/assets/visual/optimized/hero-sol.webp",
+      "bgImage": "url(\"http://127.0.0.1:4195/assets/visual/optimized/bg-luz.webp\")",
+      "productOpacity": "1"
+    },
+    "collectionScroll": {
+      "revealed": 3,
+      "totalReveal": 4
+    },
+    "desktop1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905
+    },
+    "mobile390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bgImage": "url(\"http://127.0.0.1:4195/assets/visual/optimized/bg-origen-mobile.webp\")"
+    },
+    "mobile360": {
+      "clientWidth": 360,
+      "scrollWidth": 360
+    }
+  }
+}

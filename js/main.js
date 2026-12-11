@@ -142,6 +142,14 @@ initNav();
 formatPrices();
 initPendingLinks();
 
+const galleryNext = document.querySelector("[data-gallery-next]");
+const galleryScroller = document.querySelector("[data-gallery-scroller]");
+galleryNext?.addEventListener("click", () => {
+  if (!galleryScroller) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  galleryScroller.scrollBy({ left: 320, behavior: reduced ? "auto" : "smooth" });
+});
+
 let motionEngine = null;
 const html = document.documentElement;
 html.dataset.motionStatus = html.dataset.motionStatus || "idle";

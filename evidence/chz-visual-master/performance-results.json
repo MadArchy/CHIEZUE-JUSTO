@@ -1,0 +1,147 @@
+{
+  "recordedAt": "2026-12-11T21:25:41.660Z",
+  "environment": {
+    "platform": "win32",
+    "cpuCount": 12,
+    "totalMemMB": 40881,
+    "network": "localhost"
+  },
+  "desktopRuns": [
+    {
+      "label": "home-desktop-run-1",
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 200
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 200
+        }
+      ],
+      "nav": {
+        "ttfb": 10.599999994039536,
+        "dcl": 196.3999999910593,
+        "load": 197.09999999403954,
+        "transferSize": 21054,
+        "encoded": 20754
+      },
+      "lcp": 256,
+      "cls": 0.00024860273246469,
+      "longTasks": [],
+      "heap": 1097212,
+      "resources": 41,
+      "totalTransferBytes": 845245
+    },
+    {
+      "label": "home-desktop-run-2",
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 124
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 124
+        }
+      ],
+      "nav": {
+        "ttfb": 2.300000011920929,
+        "dcl": 93,
+        "load": 93.70000000298023,
+        "transferSize": 21054,
+        "encoded": 20754
+      },
+      "lcp": 176,
+      "cls": 0.00022012412366198146,
+      "longTasks": [],
+      "heap": 1031104,
+      "resources": 40,
+      "totalTransferBytes": 844301
+    },
+    {
+      "label": "home-desktop-run-3",
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 124
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 124
+        }
+      ],
+      "nav": {
+        "ttfb": 2.5,
+        "dcl": 77.8999999910593,
+        "load": 78.3999999910593,
+        "transferSize": 21054,
+        "encoded": 20754
+      },
+      "lcp": 168,
+      "cls": 0.00024825366779521906,
+      "longTasks": [],
+      "heap": 1467896,
+      "resources": 40,
+      "totalTransferBytes": 844301
+    }
+  ],
+  "catalogRun": {
+    "label": "joyeria-desktop",
+    "paint": [
+      {
+        "name": "first-paint",
+        "startTime": 60
+      },
+      {
+        "name": "first-contentful-paint",
+        "startTime": 60
+      }
+    ],
+    "nav": {
+      "ttfb": 2.2999999970197678,
+      "dcl": 79.6000000089407,
+      "load": 86,
+      "transferSize": 36418,
+      "encoded": 36118
+    },
+    "lcp": 60,
+    "cls": 0.00020573191751308096,
+    "longTasks": [],
+    "heap": 1618468,
+    "resources": 31,
+    "totalTransferBytes": 177607
+  },
+  "frameStats": {
+    "frames": 133,
+    "fps": 60,
+    "avgFrameMs": 16.67,
+    "p95FrameMs": 16.8
+  },
+  "mobileRun": {
+    "label": "home-mobile-4x-cpu",
+    "paint": [
+      {
+        "name": "first-paint",
+        "startTime": 232
+      },
+      {
+        "name": "first-contentful-paint",
+        "startTime": 232
+      }
+    ],
+    "nav": {
+      "ttfb": 6.200000002980232,
+      "dcl": 375.90000000596046,
+      "load": 378.29999999701977,
+      "transferSize": 21054,
+      "encoded": 20754
+    },
+    "lcp": 232,
+    "cls": 0,
+    "longTasks": [],
+    "heap": 2374696,
+    "resources": 38,
+    "totalTransferBytes": 740801
+  }
+}

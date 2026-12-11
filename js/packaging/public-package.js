@@ -11,6 +11,7 @@ export const DENY_PREFIXES = [
   "scripts",
   "node_modules",
   "CHIEZUE_PLAN",
+  "assets/visual/generated",
 ];
 
 export const DENY_FILES = [".env", ".env.local", ".env.production"];

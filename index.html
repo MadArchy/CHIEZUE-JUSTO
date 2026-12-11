@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="css/motion.css" />
     <link rel="stylesheet" href="css/pages/bag.css" />
   </head>
-  <body data-asset-prefix="">
+  <body class="page-home" data-asset-prefix="">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
     <p class="visually-hidden" data-pending-live aria-live="polite"></p>
 
@@ -35,26 +35,36 @@
             class="brand-logo"
             src="assets/icons/logo-chiezue.placeholder.svg"
             width="220"
-            height="36"
+            height="52"
             alt="CHIEZUE"
             data-placeholder="true"
           />
-          <span class="brand-note">Identidad provisional · NO PUBLICABLE</span>
+          <span class="brand-note">Prototipo visual · NO PUBLICABLE</span>
         </a>
 
         <nav class="site-nav" id="navegacion-principal" data-nav aria-label="Principal">
           <ul class="nav-list">
             <li>
-              <a href="colecciones.html">Colecciones</a>
+              <a href="colecciones.html">
+                <span>Colecciones</span>
+                <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                  <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </li>
             <li>
-              <a href="joyeria.html">Joyería</a>
+              <a href="joyeria.html">
+                <span>Joyería</span>
+                <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                  <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </li>
             <li>
-              <a href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro oficio</a>
+              <a href="nuestro-oficio.html" aria-disabled="true" data-pending-page="Nuestro oficio">Nuestro Oficio</a>
             </li>
             <li>
-              <a href="la-marca.html" aria-disabled="true" data-pending-page="La marca">La marca</a>
+              <a href="la-marca.html" aria-disabled="true" data-pending-page="La marca">La Marca</a>
             </li>
             <li>
               <a href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Contacto</a>
@@ -63,7 +73,20 @@
         </nav>
 
         <div class="header-actions">
-          <a class="bag-link" href="bolsa.html" data-bag-link>Bolsa <span class="bag-count" data-bag-count hidden>0</span></a>
+          <a class="header-icon" href="joyeria.html#catalog-search" aria-label="Buscar joyería">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </a>
+          <a class="bag-link" href="bolsa.html" data-bag-link>
+            <svg class="bag-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+              <path d="M6 8h12l1 12H5L6 8z" stroke-linejoin="round" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round" />
+            </svg>
+            <span class="bag-label">Bolsa</span>
+            <span class="bag-count" data-bag-count hidden>0</span>
+          </a>
           <button
             class="nav-toggle"
             type="button"
@@ -91,34 +114,38 @@
 
         <div class="hero-grid">
           <div class="hero-copy" data-layer="narrative">
-            <p class="eyebrow">Colección Amanecer</p>
+            <p class="eyebrow eyebrow--rule">Colección</p>
             <h1 id="hero-title">Amanecer</h1>
+            <p class="hero-subtitle">El origen de una nueva luz</p>
             <p data-scene-narrative>
-              Alta joyería de autor. Una lectura contemporánea del páramo, la laguna, la luna y el primer sol sobre los Andes colombianos.
+              Una colección inspirada en los paisajes colombianos, donde la naturaleza, el metal y las piedras se encuentran en equilibrio.
             </p>
-            <p>
-              <a class="btn btn--ghost" href="colecciones.html">Descubrir la colección</a>
+            <p class="hero-cta-wrap">
+              <a class="btn hero-explore" href="colecciones.html">Explorar Colección <span aria-hidden="true">→</span></a>
             </p>
           </div>
 
           <figure class="hero-stage" data-layer="product">
             <div class="jewel-frame">
+              <span class="jewel-glint" aria-hidden="true"></span>
               <picture>
                 <source type="image/avif" data-scene-source-avif />
-                <source type="image/webp" data-scene-source-webp />
+                <source type="image/webp" data-scene-source-webp srcset="assets/visual/optimized/hero-frailejon.webp" />
                 <img
                   class="jewel-silhouette"
                   data-scene-product
-                  src="assets/images/hero/anillo-flor-de-frailejon.placeholder.svg"
-                  width="400"
-                  height="400"
-                  alt="Marcador visual del anillo flor de frailejón. NO PUBLICABLE. Fotografía real pendiente."
+                  src="assets/visual/optimized/hero-frailejon.webp"
+                  width="1024"
+                  height="1024"
+                  alt="Concepto visual generado por IA del anillo flor de frailejón sobre roca volcánica. NO PUBLICABLE. Fotografía real pendiente."
                   data-placeholder="true"
+                  decoding="async"
+                  fetchpriority="high"
                 />
               </picture>
             </div>
             <figcaption class="visually-hidden">
-              Composición protagonista. Las siluetas son marcadores provisionales NO PUBLICABLE.
+              Composición protagonista generada por IA como guía artística. NO PUBLICABLE.
             </figcaption>
           </figure>
 
@@ -130,23 +157,30 @@
               Una flor mineral sobre el páramo. La amatista concentra la primera luz.
             </p>
             <div class="price-block">
-              <span class="price-launch" data-scene-price-launch data-price-cop="417568">$&nbsp;417.568</span>
+              <div class="price-row">
+                <span class="price-launch" data-scene-price-launch data-price-cop="417568">$&nbsp;417.568</span>
+                <span class="price-currency">COP</span>
+              </div>
               <span class="price-regular" data-scene-price-regular data-price-cop="469177">$&nbsp;469.177</span>
               <p class="price-note">
-                Precios en COP según inventario documental de Amanecer. La vigencia de la tarifa de lanzamiento está pendiente de confirmación.
+                Tarifa documental de Amanecer. Vigencia de lanzamiento pendiente de confirmación.
               </p>
             </div>
             <div class="hero-actions">
-              <a class="btn" href="productos/anillo-flor-de-frailejon.html" data-scene-product-link>Ver ficha</a>
-              <button class="btn btn--ghost" type="button" data-add-scene-to-bag>Añadir a consulta</button>
+              <a
+                class="btn-circle"
+                href="productos/anillo-flor-de-frailejon.html"
+                data-scene-product-link
+                aria-label="Ver ficha completa de la pieza"
+              >→</a>
+              <button class="btn btn--ghost btn--compact" type="button" data-add-scene-to-bag>Añadir a consulta</button>
             </div>
-            <p class="placeholder-flag">Fotografía oficial pendiente · NO PUBLICABLE</p>
+            <p class="placeholder-flag">Concepto generado IA · NO PUBLICABLE</p>
           </aside>
         </div>
 
         <div class="scene-controls" data-layer="controls" role="group" aria-label="Selector de escenas de Amanecer">
           <button class="scene-arrow" type="button" data-scene-prev aria-label="Escena anterior">‹</button>
-          <p class="scene-progress" data-scene-progress>01 / 04</p>
           <div class="scene-dots">
             <button class="scene-dot" type="button" data-scene-index="0" aria-label="Origen, flor de frailejón" aria-current="true"></button>
             <button class="scene-dot" type="button" data-scene-index="1" aria-label="Reflejo, espejo de laguna"></button>
@@ -154,102 +188,163 @@
             <button class="scene-dot" type="button" data-scene-index="3" aria-label="Luz, sol de sabana"></button>
           </div>
           <button class="scene-arrow" type="button" data-scene-next aria-label="Escena siguiente">›</button>
+          <p class="scene-progress" data-scene-progress>01 / 04</p>
         </div>
         <p class="visually-hidden" data-scene-live aria-live="polite">Escena 1 de 4: Origen. Anillo flor de frailejón.</p>
       </section>
 
-      <section class="band" aria-labelledby="categorias-title" data-scroll-reveal>
+      <section class="band band--categories" aria-labelledby="categorias-title" data-scroll-reveal>
         <div class="band-inner">
-          <p class="eyebrow">Joyería</p>
           <h2 id="categorias-title" class="visually-hidden">Categorías</h2>
           <nav class="category-list" aria-label="Categorías de joyería">
-            <a class="category-link" href="joyeria.html?category=anillos">Anillos</a>
-            <a class="category-link" href="joyeria.html?category=aretes">Aretes</a>
-            <a class="category-link" href="joyeria.html?category=dijes">Dijes</a>
-            <a class="category-link" href="joyeria.html?category=brazaletes">Brazaletes</a>
-            <a class="category-link" href="joyeria.html?category=argollas">Argollas</a>
+            <a class="category-link" href="joyeria.html?category=anillos">
+              <svg class="category-icon" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                <circle cx="18" cy="21" r="9" />
+                <polygon points="18,6 22,10 18,13 14,10" stroke-linejoin="round" />
+              </svg>
+              <span>Anillos</span>
+            </a>
+            <a class="category-link" href="joyeria.html?category=aretes">
+              <svg class="category-icon" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                <path d="M12 10v3c0 2.5-3 6.5-3 9.5a3 3 0 0 0 6 0c0-3-3-7-3-9.5" stroke-linecap="round" />
+                <path d="M24 10v3c0 2.5-3 6.5-3 9.5a3 3 0 0 0 6 0c0-3-3-7-3-9.5" stroke-linecap="round" />
+              </svg>
+              <span>Aretes</span>
+            </a>
+            <a class="category-link" href="joyeria.html?category=dijes">
+              <svg class="category-icon" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                <path d="M11 7l7 8 7-8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18 15c3 4 4.5 7 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5.5 4.5-9.5z" />
+              </svg>
+              <span>Dijes</span>
+            </a>
+            <a class="category-link" href="joyeria.html?category=brazaletes">
+              <svg class="category-icon" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                <ellipse cx="18" cy="19" rx="11" ry="7.5" />
+                <path d="M15 26.2h6" stroke-linecap="round" />
+              </svg>
+              <span>Brazaletes</span>
+            </a>
+            <a class="category-link" href="joyeria.html?category=argollas">
+              <svg class="category-icon" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                <circle cx="15" cy="19" r="7.5" />
+                <circle cx="21" cy="19" r="7.5" />
+              </svg>
+              <span>Argollas</span>
+            </a>
           </nav>
         </div>
       </section>
 
-      <section class="band" aria-labelledby="galeria-title" data-scroll-reveal>
-        <div class="band-inner">
-          <div class="gallery-head">
-            <div>
-              <p class="eyebrow">Selección</p>
-              <h2 id="galeria-title">Piezas de Amanecer</h2>
-            </div>
-            <a class="btn btn--ghost" href="joyeria.html">Ver joyería</a>
+      <section class="band band--collection" aria-labelledby="galeria-title" data-scroll-reveal>
+        <img
+          class="band-flora"
+          src="assets/visual/optimized/frailejon-foreground.webp"
+          width="760"
+          height="760"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="band-inner collection-layout">
+          <div class="collection-intro">
+            <p class="eyebrow eyebrow--rule">Descubre</p>
+            <h2 id="galeria-title">La Colección</h2>
+            <p class="collection-copy">
+              22 piezas que celebran la luz, el territorio y la memoria de nuestras tierras.
+            </p>
+            <a class="collection-all" href="joyeria.html">Ver todas las piezas <span aria-hidden="true">→</span></a>
           </div>
-          <div class="gallery-scroller" tabindex="0" aria-label="Galería horizontal de piezas">
-            <article class="gallery-card">
-              <a href="productos/anillo-flor-de-frailejon.html">
-                <div class="gallery-media">
-                  <img
-                    src="assets/images/hero/anillo-flor-de-frailejon.placeholder.svg"
-                    width="200"
-                    height="240"
-                    alt="Marcador visual del anillo flor de frailejón. NO PUBLICABLE."
-                    data-placeholder="true"
-                  />
-                </div>
-                <h3>Anillo flor de frailejón</h3>
-                <p>Flores del páramo · NO PUBLICABLE</p>
-              </a>
-            </article>
-            <article class="gallery-card">
-              <a href="productos/anillo-espejo-de-laguna.html">
-                <div class="gallery-media">
-                  <img
-                    src="assets/images/hero/anillo-espejo-de-laguna.placeholder.svg"
-                    width="200"
-                    height="240"
-                    alt="Marcador visual del anillo espejo de laguna. NO PUBLICABLE."
-                    data-placeholder="true"
-                  />
-                </div>
-                <h3>Anillo espejo de laguna</h3>
-                <p>La luna que permanece · NO PUBLICABLE</p>
-              </a>
-            </article>
-            <article class="gallery-card">
-              <a href="productos/anillo-luna-llena.html">
-                <div class="gallery-media">
-                  <img
-                    src="assets/images/hero/anillo-luna-llena.placeholder.svg"
-                    width="200"
-                    height="240"
-                    alt="Marcador visual del anillo luna llena. NO PUBLICABLE."
-                    data-placeholder="true"
-                  />
-                </div>
-                <h3>Anillo luna llena</h3>
-                <p>La luna que permanece · NO PUBLICABLE</p>
-              </a>
-            </article>
-            <article class="gallery-card">
-              <a href="productos/dije-sol-de-sabana.html">
-                <div class="gallery-media">
-                  <img
-                    src="assets/images/hero/dije-sol-de-sabana.placeholder.svg"
-                    width="200"
-                    height="240"
-                    alt="Marcador visual del dije sol de sabana. NO PUBLICABLE."
-                    data-placeholder="true"
-                  />
-                </div>
-                <h3>Dije sol de sabana</h3>
-                <p>La luz del sol · NO PUBLICABLE</p>
-              </a>
-            </article>
+
+          <div class="collection-track-wrap">
+            <div class="gallery-scroller" tabindex="0" aria-label="Galería horizontal de piezas" data-gallery-scroller>
+              <article class="gallery-card">
+                <a href="productos/anillo-espejo-de-laguna.html">
+                  <div class="gallery-media">
+                    <img
+                      src="assets/visual/optimized/card-espejo-laguna.webp"
+                      width="720"
+                      height="960"
+                      alt="Concepto editorial generado por IA del anillo espejo de laguna. NO PUBLICABLE."
+                      data-placeholder="true"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="gallery-caption">
+                    <h3>Anillo espejo de laguna</h3>
+                    <p>La luna que permanece · Concepto IA · NO PUBLICABLE</p>
+                  </div>
+                </a>
+              </article>
+              <article class="gallery-card">
+                <a href="productos/anillo-flor-de-frailejon.html">
+                  <div class="gallery-media gallery-media--dark">
+                    <img
+                      src="assets/visual/optimized/hero-frailejon.webp"
+                      width="1024"
+                      height="1024"
+                      alt="Concepto editorial generado por IA del anillo flor de frailejón. NO PUBLICABLE."
+                      data-placeholder="true"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="gallery-caption">
+                    <h3>Anillo flor de frailejón</h3>
+                    <p>Flores del páramo · Concepto IA · NO PUBLICABLE</p>
+                  </div>
+                </a>
+              </article>
+              <article class="gallery-card">
+                <a href="productos/dije-sol-de-sabana.html">
+                  <div class="gallery-media">
+                    <img
+                      src="assets/visual/optimized/card-sol-sabana.webp"
+                      width="720"
+                      height="960"
+                      alt="Concepto editorial generado por IA del dije sol de sabana. NO PUBLICABLE."
+                      data-placeholder="true"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="gallery-caption">
+                    <h3>Dije sol de sabana</h3>
+                    <p>La luz del sol · Concepto IA · NO PUBLICABLE</p>
+                  </div>
+                </a>
+              </article>
+              <article class="gallery-card">
+                <a href="productos/anillo-luna-llena.html">
+                  <div class="gallery-media gallery-media--dark">
+                    <img
+                      src="assets/visual/optimized/hero-luna.webp"
+                      width="1024"
+                      height="1024"
+                      alt="Concepto editorial generado por IA del anillo luna llena. NO PUBLICABLE."
+                      data-placeholder="true"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="gallery-caption">
+                    <h3>Anillo luna llena</h3>
+                    <p>La luna que permanece · Concepto IA · NO PUBLICABLE</p>
+                  </div>
+                </a>
+              </article>
+            </div>
+            <button class="btn-circle gallery-next" type="button" data-gallery-next aria-label="Ver siguiente pieza de la colección">→</button>
           </div>
         </div>
       </section>
 
-      <section class="band" aria-labelledby="editorial-title" data-scroll-reveal>
+      <section class="band band--editorial" aria-labelledby="editorial-title" data-scroll-reveal>
         <div class="band-inner editorial">
           <div class="editorial-copy">
-            <p class="eyebrow">Colección</p>
+            <p class="eyebrow eyebrow--rule">Colección</p>
             <h2 id="editorial-title">El hilo que une la Luna y el Sol</h2>
             <p>
               Amanecer reúne veintidós piezas en ocho familias. La joya ocupa el centro, la luz es mineral y el espacio negativo conserva el silencio.
@@ -257,7 +352,7 @@
           </div>
           <aside class="editorial-aside">
             <p>
-              Flor de frailejón, Espejo de laguna, Luna llena y Sol de sabana son las cuatro atmósferas del hero. El Motion Engine coordina la transición cinematográfica y respeta el movimiento reducido del sistema.
+              Flor de frailejón, Espejo de laguna, Luna llena y Sol de sabana articulan las cuatro atmósferas del hero. El Motion Engine coordina cada capa respetando el movimiento reducido del sistema.
             </p>
           </aside>
         </div>
@@ -266,7 +361,7 @@
       <section class="band oficio" aria-labelledby="oficio-title" data-scroll-reveal>
         <div class="band-inner">
           <div class="oficio-copy">
-            <p class="eyebrow">Oficio</p>
+            <p class="eyebrow eyebrow--rule">Oficio</p>
             <h2 id="oficio-title">Orfebrería de autor</h2>
             <p>
               CHIEZUE trabaja la joyería como objeto escultórico. Esta sección es un avance editorial: las fotografías del taller, las técnicas y los textos definitivos se incorporarán cuando existan activos autorizados.
@@ -276,7 +371,17 @@
             </p>
           </div>
           <div class="oficio-panel" data-placeholder="true">
-            <p class="placeholder-flag">Imagen de oficio pendiente · NO PUBLICABLE</p>
+            <img
+              class="oficio-bg"
+              src="assets/visual/optimized/card-bg-warm.webp"
+              width="720"
+              height="960"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="placeholder-flag">Fondo editorial IA · Imagen de taller pendiente · NO PUBLICABLE</p>
           </div>
         </div>
       </section>
@@ -287,7 +392,7 @@
         <div class="footer-brand" data-placeholder="true">
           <p class="brand-mark">Chiezue</p>
           <p>Joyería de autor. Colección Amanecer. Colombia.</p>
-          <p class="placeholder-flag">Logo oficial SVG pendiente · NO PUBLICABLE</p>
+          <p class="placeholder-flag">Logo oficial SVG y fotografías comerciales pendientes · NO PUBLICABLE</p>
         </div>
         <nav class="footer-nav" aria-label="Pie de página">
           <h2>Explorar</h2>
@@ -305,7 +410,7 @@
             La bolsa local no equivale a una compra ni garantiza stock. El canal de WhatsApp permanece cerrado hasta contar con número oficial.
           </p>
         </div>
-        <p class="footer-copy">CHIEZUE. Prototipo local. Contenido provisional no publicable.</p>
+        <p class="footer-copy">CHIEZUE. Prototipo local de dirección visual. Contenido conceptual no publicable.</p>
       </div>
     </footer>
 
