@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHIEZUE — Colección Amanecer</title>
+    <meta
+      name="description"
+      content="CHIEZUE. Joyería de autor inspirada en los Andes colombianos. Colección Amanecer."
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" data-placeholder="true">
+          <span class="brand-mark">Chiezue</span>
+          <span class="brand-note">Identidad provisional · NO PUBLICABLE</span>
+        </a>
+
+        <nav class="site-nav" id="navegacion-principal" data-nav aria-label="Principal">
+          <ul class="nav-list">
+            <li><a href="colecciones.html">Colecciones</a></li>
+            <li><a href="joyeria.html">Joyería</a></li>
+            <li><a href="nuestro-oficio.html">Nuestro oficio</a></li>
+            <li><a href="la-marca.html">La marca</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a class="bag-link" href="bolsa.html">Bolsa</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-controls="navegacion-principal"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" data-scene="frailejon" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Colección Amanecer</p>
+            <h1 id="hero-title">Amanecer</h1>
+            <p>
+              Alta joyería de autor. Una lectura contemporánea del páramo, la laguna, la luna y el primer sol sobre los Andes colombianos.
+            </p>
+          </div>
+
+          <figure class="hero-stage">
+            <div class="jewel-frame">
+              <img
+                class="jewel-silhouette"
+                src="assets/images/hero/anillo-flor-de-frailejon.placeholder.svg"
+                width="400"
+                height="400"
+                alt="Marcador visual del anillo flor de frailejón. NO PUBLICABLE. Fotografía real pendiente."
+                data-placeholder="true"
+              />
+            </div>
+            <figcaption class="visually-hidden">
+              Composición protagonista de la escena Flor de frailejón. Imagen provisional NO PUBLICABLE.
+            </figcaption>
+          </figure>
+
+          <aside class="hero-card" aria-label="Ficha de la pieza protagonista">
+            <p class="eyebrow">Escena 01</p>
+            <h2>Anillo flor de frailejón</h2>
+            <div class="price-block">
+              <span class="price-launch" data-price-cop="417568">$&nbsp;417.568</span>
+              <span class="price-regular" data-price-cop="469177">$&nbsp;469.177</span>
+              <p class="price-note">
+                Precios en COP según inventario documental de Amanecer. La vigencia de la tarifa de lanzamiento está pendiente de confirmación.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn" href="colecciones.html">Explorar Amanecer</a>
+              <a class="btn btn--ghost" href="contacto.html">Consultar</a>
+            </div>
+            <p class="placeholder-flag">Fotografía y logo oficiales pendientes · NO PUBLICABLE</p>
+          </aside>
+        </div>
+
+        <div class="scene-controls" role="group" aria-label="Selector de escenas de Amanecer">
+          <button class="scene-arrow" type="button" aria-label="Escena anterior">‹</button>
+          <div class="scene-dots">
+            <button class="scene-dot" type="button" aria-label="Flor de frailejón" aria-current="true"></button>
+            <button class="scene-dot" type="button" aria-label="Espejo de laguna"></button>
+            <button class="scene-dot" type="button" aria-label="Luna llena"></button>
+            <button class="scene-dot" type="button" aria-label="Sol de sabana"></button>
+          </div>
+          <button class="scene-arrow" type="button" aria-label="Escena siguiente">›</button>
+        </div>
+        <p class="visually-hidden" data-scene-live aria-live="polite"></p>
+      </section>
+
+      <section class="band" aria-labelledby="categorias-title">
+        <div class="band-inner">
+          <p class="eyebrow">Joyería</p>
+          <h2 id="categorias-title" class="visually-hidden">Categorías</h2>
+          <nav class="category-list" aria-label="Categorías de joyería">
+            <a class="category-link" href="joyeria.html">Anillos</a>
+            <a class="category-link" href="joyeria.html">Aretes</a>
+            <a class="category-link" href="joyeria.html">Dijes</a>
+            <a class="category-link" href="joyeria.html">Brazaletes</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="galeria-title">
+        <div class="band-inner">
+          <div class="gallery-head">
+            <div>
+              <p class="eyebrow">Selección</p>
+              <h2 id="galeria-title">Piezas de Amanecer</h2>
+            </div>
+            <a class="btn btn--ghost" href="joyeria.html">Ver joyería</a>
+          </div>
+          <div class="gallery-scroller" tabindex="0" aria-label="Galería horizontal de piezas">
+            <article class="gallery-card">
+              <a href="joyeria.html">
+                <div class="gallery-media">
+                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                </div>
+                <h3>Anillo flor de frailejón</h3>
+                <p>Flores del páramo · NO PUBLICABLE</p>
+              </a>
+            </article>
+            <article class="gallery-card">
+              <a href="joyeria.html">
+                <div class="gallery-media">
+                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                </div>
+                <h3>Anillo espejo de laguna</h3>
+                <p>La luna que permanece · NO PUBLICABLE</p>
+              </a>
+            </article>
+            <article class="gallery-card">
+              <a href="joyeria.html">
+                <div class="gallery-media">
+                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                </div>
+                <h3>Anillo luna llena</h3>
+                <p>La luna que permanece · NO PUBLICABLE</p>
+              </a>
+            </article>
+            <article class="gallery-card">
+              <a href="joyeria.html">
+                <div class="gallery-media">
+                  <img src="assets/images/hero/galeria-pieza.placeholder.svg" width="200" height="240" alt="" data-placeholder="true" />
+                </div>
+                <h3>Dije sol de sabana</h3>
+                <p>La luz del sol · NO PUBLICABLE</p>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="editorial-title">
+        <div class="band-inner editorial">
+          <div class="editorial-copy">
+            <p class="eyebrow">Colección</p>
+            <h2 id="editorial-title">El hilo que une la Luna y el Sol</h2>
+            <p>
+              Amanecer reúne veintidós piezas en ocho familias. El relato visual de esta portada permanece estático en esta fase: la joya ocupa el centro, la luz es mineral y el espacio negativo conserva el silencio.
+            </p>
+          </div>
+          <aside class="editorial-aside">
+            <p>
+              Flor de frailejón, Espejo de laguna, Luna llena y Sol de sabana serán las cuatro atmósferas del hero. El motor de movimiento se conectará en una fase posterior, sin alterar esta composición.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="band oficio" aria-labelledby="oficio-title">
+        <div class="band-inner">
+          <div class="oficio-copy">
+            <p class="eyebrow">Oficio</p>
+            <h2 id="oficio-title">Orfebrería de autor</h2>
+            <p>
+              CHIEZUE trabaja la joyería como objeto escultórico. Esta sección es un avance editorial: las fotografías del taller, las técnicas y los textos definitivos se incorporarán cuando existan activos autorizados.
+            </p>
+            <p>
+              <a class="btn btn--ghost" href="nuestro-oficio.html">Leer nuestro oficio</a>
+            </p>
+          </div>
+          <div class="oficio-panel" data-placeholder="true">
+            <p class="placeholder-flag">Imagen de oficio pendiente · NO PUBLICABLE</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="brand-mark">Chiezue</p>
+          <p>Joyería de autor. Colección Amanecer. Bogotá, Colombia.</p>
+          <p class="placeholder-flag">Logo oficial SVG pendiente · NO PUBLICABLE</p>
+        </div>
+        <nav class="footer-nav" aria-label="Pie de página">
+          <h2>Explorar</h2>
+          <a href="colecciones.html">Colecciones</a>
+          <a href="joyeria.html">Joyería</a>
+          <a href="nuestro-oficio.html">Nuestro oficio</a>
+          <a href="la-marca.html">La marca</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="bolsa.html">Bolsa de consulta</a>
+        </nav>
+        <div class="footer-meta">
+          <h2>Consulta</h2>
+          <p>
+            La bolsa local no equivale a una compra ni garantiza stock. El canal de WhatsApp permanece cerrado hasta contar con número oficial.
+          </p>
+        </div>
+        <p class="footer-copy">CHIEZUE. Prototipo visual CHZ-01. Contenido provisional no publicable.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

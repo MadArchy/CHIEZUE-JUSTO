@@ -1,12 +1,13 @@
 # Estado del Proyecto — CHIEZUE
 
 **Última actualización:** 2026-12-11  
-**Fase actual:** `CHZ-00-R1` — Rectificación Vinculante de Arquitectura Tecnológica  
+**Fase actual:** `CHZ-01` — Sistema visual y prototipo estático responsive  
 **Estado `CHZ-00-R1`:** `PASS`  
-**Estado `CHZ-01`:** `AWAITING_HUMAN_AUTHORIZATION`  
+**Estado `CHZ-01`:** `IMPLEMENTED` *(pendiente auditoría Antigravity y `APPROVE_CHZ_01_MERGE`)*  
 **Arquitectura vigente:** [`docs/ADR-002.md`](ADR-002.md) — **HTML5 semántico + CSS3 nativo + JavaScript Vanilla (ES Modules)** *(sustituye a `ADR-001`)*  
-**Rama Git:** `main` *(repositorio Git local inicializado sin remotos ni push; primer commit documental pendiente de confirmación)*  
-**Commit SHA:** `Pendiente de primer commit documental`
+**Rama Git:** `feat/chz-01-design`  
+**Commit SHA (baseline documental `main`):** `da779d4b62db0802bc5d95ff5bf3e3009ddd48d7`  
+**Commit SHA (`CHZ-01`):** se registra en el commit de implementación de esta rama *(ver `git log -1` en `feat/chz-01-design`)*
 
 ---
 
@@ -16,7 +17,7 @@
 |---|---|---|---|---|---|
 | `CHZ-00` | Planificación inicial | Antigravity | `COMPLETED` *(arquitectura sustituida por R1)* | — | — |
 | `CHZ-00-R1` | Rectificación vinculante de arquitectura | Antigravity | `PASS` | `main` (local) | `AUTHORIZE_CHZ_00_R1_ARCHITECTURE_CORRECTION` *(emitida)* |
-| `CHZ-01` | Sistema visual y prototipo estático responsive | Cursor | `AWAITING_HUMAN_AUTHORIZATION` | `feat/chz-01-design` | Pendiente `AUTHORIZE_CHZ_01_IMPLEMENTATION` |
+| `CHZ-01` | Sistema visual y prototipo estático responsive | Cursor | `IMPLEMENTED` | `feat/chz-01-design` | `AUTHORIZE_CHZ_01_IMPLEMENTATION` *(emitida)* |
 | `CHZ-02` | CHIEZUE Motion Engine 1.0 y Hero de 4 escenas | Cursor | `PLANNED` | `feat/chz-02-motion` | Pendiente |
 | `CHZ-03` | Catálogo (22 fichas HTML), filtros y bolsa WhatsApp | Cursor | `PLANNED` | `feat/chz-03-catalog` | Pendiente |
 | `CHZ-04` | Páginas editoriales, legales y SEO técnico | Cursor | `PLANNED` | `feat/chz-04-seo` | Pendiente |
@@ -26,37 +27,51 @@
 
 ---
 
-## 2. Documentación Vigente (`docs/` y Raíz)
+## 2. Discrepancias registradas (sin ampliar alcance)
 
-- [x] `AGENTS.md` — Actualizado v1.1 con arquitectura vinculante `ADR-002` y lista de tecnologías prohibidas.
-- [x] `docs/ADR-001.md` — Marcado explícitamente como `SUPERSEDED / SUSTITUIDO por ADR-002`.
-- [x] `docs/ADR-002.md` — Arquitectura web nativa definitiva (HTML5, CSS3, JS Vanilla, estructura modular y validación HTML↔JSON).
-- [x] `docs/MOTION-ENGINE-SPEC.md` — Especificación de **CHIEZUE Motion Engine 1.0** (sin GSAP ni librerías externas).
-- [x] `docs/ASSET-MANIFEST.md` — Inventario verificado de activos y datos pendientes (prototipado vs. producción).
-- [x] `docs/ROADMAP.md` — Hoja de ruta completa alineada a `ADR-002`.
-- [x] `docs/CHZ-00-REPORT.md` — Registro histórico de CHZ-00 con aviso vinculante de sustitución.
-- [x] `docs/CHZ-00-R1-REPORT.md` — Informe formal de salida de `CHZ-00-R1`.
-- [x] `docs/CHZ-01-TICKET.md` — Ticket actualizado para Cursor (100% HTML5/CSS3/JS Vanilla).
-- [x] `docs/README.md` y `docs/01_PLAN_MAESTRO.md`..`docs/07_CATALOGO.md` — Consolidados y rectificados sin referencias vigentes a frameworks prohibidos.
-- [x] `CHIEZUE_PLAN/*` — Conservados sin eliminación, actualizados con aviso explícito de sustitución y sin autorizaciones vigentes a frameworks prohibidos.
+| ID | Tipo | Descripción | Resolución en `CHZ-01` |
+|---|---|---|---|
+| `D01` | Nombres de CSS | El prompt de implementación listaba `variables.css`, `main.css`, `components.css`, `responsive.css`, `animations.css`. | Prevalecen [`ADR-002`](ADR-002.md) y [`CHZ-01-TICKET`](CHZ-01-TICKET.md): `css/tokens.css`, `reset.css`, `base.css`, `layout.css`, `pages/home.css`. |
+| `D02` | Carpetas de assets | El prompt pedía `products/`, `backgrounds/`, `textures/`, `logo/`. | Se usó el árbol del ticket: `assets/fonts/`, `assets/icons/`, `assets/images/`. |
+| `D03` | Numeración de fases | `AGENTS.md` enumera puertas `01–06`; el roadmap vigente incluye `CHZ-07` de indexación post-lanzamiento. | Solo se anota. No se inicia `CHZ-02` ni `CHZ-07`. |
+| `D04` | `referencias/` | Carpeta inexistente (`F00-01`). | Prototipo basado en spec escrita. Placeholders `NO PUBLICABLE`. |
 
 ---
 
-## 3. Hallazgos y Dependencias Abiertas
+## 3. Entrega `CHZ-01`
+
+- Portada `index.html` con hero estático de escena 1 (Flor de frailejón), selector de 4 escenas sin Motion Engine, categorías, galería horizontal nativa, avances editoriales de colección y oficio, footer institucional.
+- `404.html` real alineado al sistema visual.
+- Menú móvil accesible en `js/main.js` (`aria-expanded`, `Escape`, restauración de foco).
+- Tipografías **Cormorant Garamond** y **Manrope** locales (WOFF2, SIL OFL). Cero Google Fonts CDN.
+- Precios del anillo flor de frailejón tomados de [`docs/07_CATALOGO.md`](07_CATALOGO.md) (`417568` / `469177` COP). WhatsApp no enlazado (número oficial pendiente).
+- Servidor local: `node tests/dev-server.mjs` → `http://127.0.0.1:4173/`.
+- Checks: `node tests/check-stack.mjs`, `node tests/check-markup.mjs`. HTTP `200` en HTML, CSS, JS y fuentes.
+
+### Activos reales vs. placeholders
+
+| Recurso | Estado |
+|---|---|
+| Paleta, grid, copy de marca genérico, nombres de piezas del inventario documental | Reales según docs |
+| Precios COP de la pieza protagonista | Transcritos de `07_CATALOGO.md` |
+| Logo oficial | Placeholder tipográfico `NO PUBLICABLE` |
+| Fotografías de producto, hero y oficio | SVG placeholder `NO PUBLICABLE` |
+| WhatsApp, dominio, redes, legales | Pendientes; CTA comercial de WhatsApp bloqueado |
+
+---
+
+## 4. Hallazgos y Dependencias Abiertas
 
 | ID | Severidad | Descripción | Bloquea `CHZ-01` | Bloquea `CHZ-06` |
 |---|---|---|---|---|
-| `F00-01` | **Alto** | Carpeta `referencias/` inexistente en el workspace (PDF catálogo, imagen aprobada, 2 videos). | No *(recomendado cargar imagen aprobada)* | **Sí** |
-| `F00-04` | **Alto** | Activos reales y datos comerciales pendientes (logo SVG, fotos hero y catálogo, descripciones/materiales del PDF, WhatsApp oficial, dominio, políticas legales, vigencia de promoción, tallas/disponibilidad). Ver [`docs/ASSET-MANIFEST.md`](ASSET-MANIFEST.md). | No *(prototipado con placeholders `NO PUBLICABLE`)* | **Sí** |
+| `F00-01` | **Alto** | Carpeta `referencias/` inexistente. | No | **Sí** |
+| `F00-04` | **Alto** | Activos reales y datos comerciales pendientes. | No | **Sí** |
+| `F01-01` | **Medio** | Verificación visual en navegador embebido de Cursor no disponible en esta sesión; HTTP y checks de marcado sí se ejecutaron. Recomendado revalidar overflow en `360/390/768/1024/1440` durante auditoría. | No | No |
 
 ---
 
-## 4. Siguiente Acción Requerida
+## 5. Siguiente Acción Requerida
 
-1. Revisión humana de [`docs/CHZ-00-R1-REPORT.md`](CHZ-00-R1-REPORT.md), [`docs/ADR-002.md`](ADR-002.md) y [`docs/CHZ-01-TICKET.md`](CHZ-01-TICKET.md).
-2. Confirmar el primer commit documental en `main` y (recomendado) cargar la imagen aprobada en `referencias/`.
-3. Emitir autorización explícita para iniciar implementación con Cursor:
-
-```text
-AUTHORIZE_CHZ_01_IMPLEMENTATION
-```
+1. Auditoría independiente de Antigravity sobre el SHA de `feat/chz-01-design`.
+2. No fusionar a `main` sin `APPROVE_CHZ_01_MERGE`.
+3. No iniciar `CHZ-02` sin `AUTHORIZE_CHZ_02_IMPLEMENTATION`.

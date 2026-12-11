@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc" data-placeholder="true">
+  <title id="title">Marcador de anillo flor de frailejón  NO PUBLICABLE</title>
+  <desc id="desc">Silueta geométrica provisional. No es fotografía de producto ni logo oficial.</desc>
+  <defs>
+    <radialGradient id="stone" cx="48%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#cbb3c4"/>
+      <stop offset="42%" stop-color="#80647D"/>
+      <stop offset="100%" stop-color="#4d3a4c"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#f4e8dd"/>
+      <stop offset="45%" stop-color="#c9a17e"/>
+      <stop offset="100%" stop-color="#7d6246"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="208" r="92" fill="none" stroke="url(#metal)" stroke-width="22"/>
+  <circle cx="200" cy="208" r="68" fill="none" stroke="#211B1E" stroke-width="8" opacity="0.35"/>
+  <ellipse cx="200" cy="104" rx="34" ry="40" fill="url(#stone)"/>
+  <path d="M168 118 C176 86 224 86 232 118 L218 132 C210 112 190 112 182 132 Z" fill="#c9a17e" opacity="0.85"/>
+  <circle cx="200" cy="96" r="6" fill="#f4e8dd" opacity="0.55"/>
+</svg>
