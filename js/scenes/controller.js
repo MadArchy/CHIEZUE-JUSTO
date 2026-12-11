@@ -292,6 +292,7 @@ export function createSceneController(root) {
 
   function destroy() {
     motion?.cancel?.();
+    motion = null;
     bindController?.abort();
     bindController = null;
     started = false;
@@ -301,7 +302,7 @@ export function createSceneController(root) {
     init,
     destroy,
     attachMotion(api) {
-      motion = api;
+      motion = api && typeof api.play === "function" ? api : null;
     },
     setActiveScene,
     getNodes: () => nodes,
@@ -310,6 +311,7 @@ export function createSceneController(root) {
         ...state,
         activeScene: state.confirmedScene,
         scene: scenes()[state.confirmedScene],
+        motionAttached: Boolean(motion?.play),
       };
     },
   };

@@ -1,0 +1,52 @@
+{
+  "finding": "F03-01",
+  "file": "js/motion/parallax.js",
+  "originalLine": 92,
+  "original": {
+    "threw": true,
+    "name": "ReferenceError",
+    "message": "destroy is not defined",
+    "stack": "ReferenceError: destroy is not defined\n    at init (file:///C:/Users/user/Desktop/pagina%20para%20justo/tests/fixtures/parallax.f03-01-original.js?t=1797011370814:92:29)\n    at Module.createParallax (file:///C:/Users/user/Desktop/pagina%20para%20justo/tests/fixtures/parallax.f03-01-original.js?t=1797011370814:95:15)\n    at file:///C:/Users/user/Desktop/pagina%20para%20justo/tests/regression-f03-01.mjs:56:7",
+    "file": "tests/fixtures/parallax.f03-01-original.js"
+  },
+  "current": {
+    "threw": false,
+    "hasDestroy": true,
+    "hasPause": true,
+    "hasResume": true,
+    "message": null
+  },
+  "originalReproduced": true,
+  "currentFixed": true,
+  "status": "PASS",
+  "conditions": "Node shim: window, document, IntersectionObserver, hero mock. createParallax() invoca init() de inmediato.",
+  "runtime": {
+    "init": {
+      "jsMotion": true,
+      "status": "ready",
+      "attachedAttr": "true",
+      "attachedState": "true"
+    },
+    "animationSample": {
+      "mid": {
+        "transitioning": true,
+        "animations": [
+          {
+            "playState": "running"
+          }
+        ],
+        "opacity": "0.0318612",
+        "layerAnims": 1
+      },
+      "end": {
+        "transitioning": false,
+        "leftover": 0,
+        "opacity": "1",
+        "transform": "none",
+        "name": "Anillo espejo de laguna"
+      }
+    },
+    "animOk": true,
+    "initOk": true
+  }
+}

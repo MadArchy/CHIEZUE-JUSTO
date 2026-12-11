@@ -1,0 +1,47 @@
+{
+  "coordinates": {
+    "x": 195,
+    "y": 513
+  },
+  "displacement": {
+    "left": {
+      "dx": -160,
+      "dy": 4
+    },
+    "right": {
+      "dx": 160,
+      "dy": 4
+    },
+    "vertical": {
+      "dx": 6,
+      "dy": -160
+    }
+  },
+  "beforeLeft": "Anillo flor de frailejón",
+  "afterLeft": "Anillo espejo de laguna",
+  "afterRight": "Anillo flor de frailejón",
+  "scrollBefore": {
+    "name": "Anillo flor de frailejón",
+    "y": 0
+  },
+  "scrollAfter": {
+    "name": "Anillo flor de frailejón",
+    "y": 145
+  },
+  "afterCancel": "Anillo flor de frailejón",
+  "controlAfterTouch": "Anillo espejo de laguna",
+  "engine": "ready",
+  "horizontalNext": true,
+  "horizontalPrev": true,
+  "verticalPreserved": true,
+  "cancelPreserved": true,
+  "reduced": {
+    "reducedStart": "Anillo espejo de laguna",
+    "reducedAfterSwipe": "Anillo luna llena",
+    "changed": true,
+    "zone": {
+      "x": 195,
+      "y": 486
+    }
+  }
+}

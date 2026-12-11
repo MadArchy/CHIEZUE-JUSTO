@@ -7,6 +7,8 @@ export function createParallax({ hero, layers, preferences }) {
   let active = false;
   let heroVisible = true;
   let observer = null;
+  let destroyed = false;
+  let bound = false;
 
   const limits = {
     background: 4,
@@ -19,20 +21,37 @@ export function createParallax({ hero, layers, preferences }) {
   };
 
   function allowed() {
+    if (destroyed || !active) return false;
     const prefs = preferences.snapshot();
-    return prefs.finePointer && prefs.visible && !prefs.reducedMotion && heroVisible && active;
+    return prefs.finePointer && prefs.visible && !prefs.reducedMotion && heroVisible;
   }
 
   function apply(x, y) {
     Object.entries(layers).forEach(([name, node]) => {
       if (!node) return;
       const max = limits[name] || 4;
-      node.style.transform = `translate3d(${(x * max).toFixed(2)}px, ${(y * max).toFixed(2)}px, 0)`;
+      node.style.setProperty("--parallax-x", `${(x * max).toFixed(2)}px`);
+      node.style.setProperty("--parallax-y", `${(y * max).toFixed(2)}px`);
     });
+  }
+
+  function clearMotion() {
+    Object.values(layers).forEach((node) => {
+      if (!node) return;
+      node.style.removeProperty("--parallax-x");
+      node.style.removeProperty("--parallax-y");
+    });
+  }
+
+  function stopFrame() {
+    if (!frame) return;
+    window.cancelAnimationFrame(frame);
+    frame = 0;
   }
 
   function tick() {
     frame = 0;
+    if (destroyed || !active) return;
     currentX += (targetX - currentX) * 0.12;
     currentY += (targetY - currentY) * 0.12;
     apply(currentX, currentY);
@@ -42,7 +61,7 @@ export function createParallax({ hero, layers, preferences }) {
   }
 
   function onMove(event) {
-    if (!allowed()) return;
+    if (!allowed() || !hero) return;
     const rect = hero.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -52,59 +71,74 @@ export function createParallax({ hero, layers, preferences }) {
     if (!frame) frame = window.requestAnimationFrame(tick);
   }
 
-  function reset() {
+  function onLeave() {
     targetX = 0;
     targetY = 0;
+    if (destroyed || !active) return;
     if (!frame) frame = window.requestAnimationFrame(tick);
   }
 
   function onVisibility() {
-    if (!preferences.snapshot().visible || preferences.snapshot().reducedMotion) {
-      reset();
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
-      apply(0, 0);
-    }
+    const prefs = preferences.snapshot();
+    if (!prefs.visible || prefs.reducedMotion) pause();
   }
 
   function pause() {
     active = false;
-    reset();
+    targetX = 0;
+    targetY = 0;
+    currentX = 0;
+    currentY = 0;
+    stopFrame();
+    clearMotion();
   }
 
   function resume() {
+    if (destroyed || !hero) return;
     active = true;
+  }
+
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    active = false;
+    stopFrame();
+    if (bound && hero) {
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+    }
+    document.removeEventListener("visibilitychange", onVisibility);
+    observer?.disconnect();
+    observer = null;
+    bound = false;
+    clearMotion();
   }
 
   function init() {
-    if (!hero) return { destroy() {} };
+    if (!hero) {
+      return {
+        pause() {},
+        resume() {},
+        destroy() {},
+      };
+    }
+
     active = true;
+    bound = true;
     hero.addEventListener("pointermove", onMove, { passive: true });
-    hero.addEventListener("pointerleave", reset);
+    hero.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
-    observer = new IntersectionObserver((entries) => {
-      heroVisible = entries.some((entry) => entry.isIntersecting);
-      if (!heroVisible) reset();
-    }, { threshold: 0.12 });
-    observer.observe(hero);
+
+    if (typeof IntersectionObserver === "function") {
+      observer = new IntersectionObserver((entries) => {
+        heroVisible = entries.some((entry) => entry.isIntersecting);
+        if (!heroVisible) pause();
+      }, { threshold: 0.12 });
+      observer.observe(hero);
+    }
+
     return { pause, resume, destroy };
   }
 
-  const api = init();
-
-  return {
-    pause: api.pause,
-    resume: api.resume,
-    destroy() {
-      active = false;
-      hero?.removeEventListener("pointermove", onMove);
-      hero?.removeEventListener("pointerleave", reset);
-      document.removeEventListener("visibilitychange", onVisibility);
-      observer?.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-      apply(0, 0);
-    },
-  };
+  return init();
 }

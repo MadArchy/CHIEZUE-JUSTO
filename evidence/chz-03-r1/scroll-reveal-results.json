@@ -1,0 +1,34 @@
+{
+  "reveal": [
+    {
+      "id": "categorias-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    {
+      "id": "galeria-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    {
+      "id": "editorial-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    {
+      "id": "oficio-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    }
+  ],
+  "revealOk": true,
+  "noObserver": {
+    "status": "ready",
+    "revealed": true,
+    "jsMotion": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "status": "NOT RUN",
+  "fps": null,
+  "visibilitychange": "NOT RUN",
+  "note": "No se midió FPS. No hay muestreo de rAF en este entorno. visibilitychange no se emuló de forma integral en headless."
+}

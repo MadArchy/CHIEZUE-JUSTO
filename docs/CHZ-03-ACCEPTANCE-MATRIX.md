@@ -1,6 +1,9 @@
 # CHZ-03 — Matriz de aceptación
 
+> **Aviso (`F03-07` / auditoría `c5dcab0`):** esta matriz histórica **no es válida** para demostrar el Motion Engine. Antigravity invalidó A03/A08/A10/A11/A13. La matriz vigente de remediación es [`CHZ-03-R1-ACCEPTANCE-MATRIX.md`](CHZ-03-R1-ACCEPTANCE-MATRIX.md). `evidence/chz-03/` queda marcada como no válida para el motor.
+
 **SHA base CHZ-02 aceptado:** `2be3ec9f4d4c8dfd4a11d3aaf294691dd93fa0b9`  
+**SHA CHZ-03 auditado:** `c5dcab0b3b30e6d8014f5e2571d325eee882a300`  
 **Rama:** `feat/chz-03-native-motion-engine`  
 **Fecha:** 2026-12-11
 

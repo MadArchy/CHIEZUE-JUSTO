@@ -140,11 +140,21 @@ formatPrices();
 initPendingLinks();
 
 let motionEngine = null;
-try {
-  document.documentElement.classList.add("js-motion");
-  motionEngine = initMotionEngine({ root: document, controller: heroScenes });
-} catch {
-  document.documentElement.classList.remove("js-motion");
+const html = document.documentElement;
+html.dataset.motionStatus = html.dataset.motionStatus || "idle";
+
+if (document.querySelector("[data-scene]")) {
+  try {
+    motionEngine = initMotionEngine({ root: document, controller: heroScenes });
+  } catch (error) {
+    html.classList.remove("js-motion");
+    html.dataset.motionStatus = "failed";
+    html.dataset.motionAttached = "false";
+    console.error("CHIEZUE Motion Engine unavailable; scene controller remains active.", error);
+  }
+} else {
+  html.dataset.motionStatus = "idle";
+  html.dataset.motionAttached = "false";
 }
 
 heroScenes.init();
