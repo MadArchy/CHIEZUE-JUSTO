@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>CHIEZUE — Informe Visual Exportable de Pre-Lanzamiento</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #1d171a;
+      color: #f4e8dd;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover {
+      min-height: 184mm;
+      padding: 16mm 14mm;
+      border: 1px solid rgba(201, 161, 126, 0.35);
+      background: linear-gradient(135deg, #211b1e 0%, #312529 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .eyebrow { color: #c9a17e; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 8px; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: 34px; margin: 0 0 10px; letter-spacing: 0.04em; }
+    .subtitle { color: #d9c8ba; font-size: 14px; margin: 0 0 18px; max-width: 78ch; line-height: 1.5; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .meta-card { padding: 10px 12px; border: 1px solid rgba(201, 161, 126, 0.28); background: rgba(23, 18, 20, 0.55); }
+    .meta-card strong { display: block; color: #c9a17e; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
+    .meta-card span { font-size: 12px; line-height: 1.35; }
+    .warn { border-left: 3px solid #c9a17e; padding: 10px 12px; background: rgba(201, 161, 126, 0.1); font-size: 12px; line-height: 1.45; }
+    .shot-page {
+      padding: 6mm 4mm;
+      page-break-after: always;
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      height: 185mm;
+    }
+    .shot-head { margin-bottom: 8px; }
+    .badge { display: inline-block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #211b1e; background: #c9a17e; padding: 2px 8px; font-weight: 700; margin-bottom: 4px; }
+    .shot-head h2 { margin: 2px 0; font-family: Georgia, serif; font-weight: 400; font-size: 18px; color: #f4e8dd; }
+    .shot-head p { margin: 0; font-size: 11px; color: #c9b8ab; }
+    .shot-frame {
+      flex: 1 1 auto;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(201, 161, 126, 0.25);
+      background: #141012;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .shot-frame img { max-width: 100%; max-height: 150mm; width: auto; height: auto; object-fit: contain; display: block; }
+    .mobile-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .mobile-col { border: 1px solid rgba(201, 161, 126, 0.24); background: #141012; padding: 6px; text-align: center; }
+    .mobile-col img { width: 100%; max-height: 138mm; object-fit: contain; display: block; margin: 0 auto; }
+    .mobile-col figcaption { font-size: 10px; color: #c9b8ab; margin-top: 6px; line-height: 1.3; }
+    .shot-page:last-child { page-break-after: auto; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <p class="eyebrow">CHIEZUE — Immersive Jewelry Experience 1.0 · Informe Exportable de Revisión</p>
+      <h1>Comparativa Visual y Estado de Pre-Lanzamiento</h1>
+      <p class="subtitle">Documento técnico-visual estático sin carruseles (todas las vistas impresas completas) comparando la referencia aprobada frente a Visual Master V1.0, Visual Master V1.1 R1 y las páginas transversales de la plataforma.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><strong>Rama y SHA Base</strong><span>feat/chz-visual-master-experience<br/>Visual R1: e8f46f2fe9ff...<br/>CHZ-07: 1fb49c649d22...</span></div>
+        <div class="meta-card"><strong>Regresiones y Responsive</strong><span>11/11 suites estáticas EXIT 0<br/>5/5 suites Browser QA PASS<br/>48/48 vistas 360–1920 px sin overflow</span></div>
+        <div class="meta-card"><strong>Rendimiento Lab Localhost</strong><span>LCP Desktop: 288 / 120 / 184 ms<br/>CLS Desktop máx: 0.0024<br/>Motion FPS: 60 FPS · Móvil LCP: 236 ms</span></div>
+      </div>
+    </div>
+    <div class="warn">
+      <strong>Nota de estado y bloqueos vigentes:</strong> Visual Master R2 permanece bloqueado en 5 activos por <code>HTTP 429 RESOURCE_EXHAUSTED</code> (por tanto no se incluyen renders R2 simulados). Toda imagen de joya mostrada corresponde a concepto generado por IA o SVG placeholder (<code>NO PUBLICABLE</code>). <code>VISUAL_APPROVAL: PENDING_HUMAN_REVIEW</code> · <code>PUBLICATION_READINESS: BLOCKED</code> · <code>PRODUCTION_STATUS: NO_PUBLICABLE</code>.
+    </div>
+  </section>
+
+  
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 01</span>
+      <h2>Referencia Visual Aprobada — diseno-aprobado.png</h2>
+      <p>Lámina objetivo vinculante de dirección artística (AMANECER · Escena 01 Origen · Categorías · La Colección).</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../../referencias/diseno-aprobado.png" alt="Referencia Visual Aprobada — diseno-aprobado.png" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 02</span>
+      <h2>Visual Master V1.0 (Antes) — Portada 1440×900</h2>
+      <p>Versión V1.0 base: joya protagonizada a 414 px y hero en ~84% del viewport.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master/desktop-1440-origen.png" alt="Visual Master V1.0 (Antes) — Portada 1440×900" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 03</span>
+      <h2>Visual Master V1.1 R1 (Vigente) — Proporción Referencia 1536×1024</h2>
+      <p>Joya ampliada a 568 px · Hero 65% · La Colección visible en el primer pantallazo.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master-r1/desktop-1536-origen.png" alt="Visual Master V1.1 R1 (Vigente) — Proporción Referencia 1536×1024" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 04</span>
+      <h2>Visual Master V1.1 R1 — Portada Desktop 1440×900 (Escena 01 Origen)</h2>
+      <p>Joya 533 px · AMANECER 72px · Hero 67.2% · 0 overflow.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master-r1/desktop-1440-origen.png" alt="Visual Master V1.1 R1 — Portada Desktop 1440×900 (Escena 01 Origen)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 05</span>
+      <h2>Visual Master V1.1 R1 — Pantalla Amplia 1920×1080</h2>
+      <p>Joya 630 px · AMANECER 81.6px · Hero 65% · La Colección completa en primer pantallazo.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master-r1/desktop-1920-origen.png" alt="Visual Master V1.1 R1 — Pantalla Amplia 1920×1080" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 06</span>
+      <h2>Visual Master V1.1 R1 — Escena 02 Reflejo (Anillo espejo de laguna)</h2>
+      <p>$ 406.219 COP ($ 456.426 regular) · Sincronización WAAPI + atmósfera andina fría.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master-r1/desktop-1440-reflejo.png" alt="Visual Master V1.1 R1 — Escena 02 Reflejo (Anillo espejo de laguna)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 07</span>
+      <h2>Visual Master V1.1 R1 — Escena 03 Cosmos (Anillo luna llena)</h2>
+      <p>$ 389.642 COP ($ 437.800 regular) · Luna llena nocturna visible sobre cordillera.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master-r1/desktop-1440-cosmos.png" alt="Visual Master V1.1 R1 — Escena 03 Cosmos (Anillo luna llena)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 08</span>
+      <h2>Visual Master V1.1 R1 — Escena 04 Luz (Dije sol de sabana)</h2>
+      <p>$ 421.132 COP ($ 473.182 regular) · Iluminación ámbar cálida de amanecer.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master-r1/desktop-1440-luz.png" alt="Visual Master V1.1 R1 — Escena 04 Luz (Dije sol de sabana)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 09</span>
+      <h2>Visual Master V1.1 R1 — Sección La Colección (1440×900)</h2>
+      <p>Frailejón despejado del texto · 4 tarjetas editoriales unificadas · scrollbar oculto.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="../chz-visual-master-r1/desktop-1440-collection.png" alt="Visual Master V1.1 R1 — Sección La Colección (1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 10</span>
+      <h2>Plataforma — Sección Nuestro Oficio (Orfebrería de autor, 1440×900)</h2>
+      <p>Fondo editorial provisional IA (card-bg-warm.webp) · Aviso taller real pendiente · NO PUBLICABLE.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="oficio-desktop-1440.png" alt="Plataforma — Sección Nuestro Oficio (Orfebrería de autor, 1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 11</span>
+      <h2>Plataforma — Catálogo Comercial (joyeria.html, 1440×900)</h2>
+      <p>22 piezas · 8 familias · búsqueda con normalización de tildes + filtros combinables.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="catalog-desktop-1440.png" alt="Plataforma — Catálogo Comercial (joyeria.html, 1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 12</span>
+      <h2>Plataforma — Colecciones (colecciones.html, 1440×900)</h2>
+      <p>Ocho familias artísticas con descripciones pendientes de transcripción del PDF oficial.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="colecciones-desktop-1440.png" alt="Plataforma — Colecciones (colecciones.html, 1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 13</span>
+      <h2>Plataforma — Ficha Individual (Anillo flor de frailejón, 1440×900)</h2>
+      <p>HTML estático indexable con breadcrumbs, precios documentales, materiales y relacionadas.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="product-frailejon-desktop-1440.png" alt="Plataforma — Ficha Individual (Anillo flor de frailejón, 1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 14</span>
+      <h2>Plataforma — Bolsa de Consulta Poblada (bolsa.html, 1440×900)</h2>
+      <p>2 líneas (Frailejón + Luna llena = $ 807.210 COP) · Notas legales explícitas · WhatsApp bloqueado.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="bag-populated-desktop-1440.png" alt="Plataforma — Bolsa de Consulta Poblada (bolsa.html, 1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 15</span>
+      <h2>Plataforma — Drawer Lateral Poblado (<dialog>, 1440×900)</h2>
+      <p>Apertura modal accesible sobre hero R1 · controles accesibles de cantidad y eliminación.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="drawer-populated-desktop-1440.png" alt="Plataforma — Drawer Lateral Poblado (<dialog>, 1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 16</span>
+      <h2>Plataforma — Página Error 404 (404.html, 1440×900)</h2>
+      <p>Coherencia tipográfica y paleta editorial para rutas inexistentes.</p>
+    </header>
+    <figure class="shot-frame">
+      <img src="404-desktop-1440.png" alt="Plataforma — Página Error 404 (404.html, 1440×900)" />
+    </figure>
+  </section>
+
+  <section class="shot-page">
+    <header class="shot-head">
+      <span class="badge">Vista 17 · Móvil</span>
+      <h2>Adaptación Móvil Completa (390×844 y 360×800 — Portada, Drawer y Bolsa Poblada)</h2>
+      <p>Capturas íntegras sin dividir en múltiples páginas: 0 overflow horizontal y controles accesibles en todas las resoluciones.</p>
+    </header>
+    <div class="mobile-grid">
+      <figure class="mobile-col">
+        <img src="../chz-visual-master-r1/mobile-390-origen.png" alt="Portada móvil 390x844" />
+        <figcaption>Portada R1 390×844<br/>Origen · 0 overflow</figcaption>
+      </figure>
+      <figure class="mobile-col">
+        <img src="../chz-visual-master-r1/mobile-360-origen.png" alt="Portada móvil 360x800" />
+        <figcaption>Portada R1 360×800<br/>Origen · 0 overflow</figcaption>
+      </figure>
+      <figure class="mobile-col">
+        <img src="drawer-populated-mobile-360.png" alt="Drawer móvil 360x800" />
+        <figcaption>Drawer poblado 360×800<br/>2 líneas · $ 807.210 COP</figcaption>
+      </figure>
+      <figure class="mobile-col">
+        <img src="bag-populated-mobile-360.png" alt="Bolsa móvil 360x800" />
+        <figcaption>Bolsa poblada 360×800<br/>F05-01 sin regresión</figcaption>
+      </figure>
+    </div>
+  </section>
+</body>
+</html>

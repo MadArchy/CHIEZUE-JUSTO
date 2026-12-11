@@ -1,0 +1,185 @@
+{
+  "recordedAt": "2026-12-11T23:02:55.348Z",
+  "staticResults": [
+    {
+      "script": "tests/check-stack.mjs",
+      "exitCode": 0,
+      "summary": [
+        "OK. Aplicación sin rastros de frameworks prohibidos."
+      ]
+    },
+    {
+      "script": "tests/check-markup.mjs",
+      "exitCode": 0,
+      "summary": [
+        "OK. Marcado, tokens y contratos de CHZ-01 verificados."
+      ]
+    },
+    {
+      "script": "tests/validate-catalog.mjs",
+      "exitCode": 0,
+      "summary": [
+        "CATALOG_VALIDATION PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-catalog.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "    }",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "script": "tests/validate-bag.mjs",
+      "exitCode": 0,
+      "summary": [
+        "BAG_VALIDATION PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-seo.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SEO_VALIDATION PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-seo.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SEO_NEGATIVE PASS (20 detections)"
+      ]
+    },
+    {
+      "script": "tests/validate-security.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SECURITY PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-publication-readiness.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "PUBLICATION_NEGATIVE PASS (16)"
+      ]
+    },
+    {
+      "script": "tests/validate-public-package.mjs",
+      "exitCode": 0,
+      "summary": [
+        "PUBLIC_PACKAGE PASS files=91 fingerprint=a63ea3763e4bdd2f4390b2503c9a1f2bd5e89cb0d61c744604251f560eb09c07"
+      ]
+    },
+    {
+      "script": "tests/check-publication-readiness.mjs --json",
+      "exitCode": 0,
+      "summary": [
+        "PUBLICATION_READINESS BLOCKED",
+        "blocks 10"
+      ]
+    }
+  ],
+  "pkgVerify": {
+    "qaExitCode": 0,
+    "qaStdout": [
+      "PACKAGE_QA 91 files fingerprint=a63ea3763e4bdd2f4390b2503c9a1f2bd5e89cb0d61c744604251f560eb09c07"
+    ],
+    "excludedChecks": {
+      "hasGit": false,
+      "hasDocs": false,
+      "hasTests": false,
+      "hasEvidence": false,
+      "hasReferencias": false,
+      "hasScripts": false,
+      "hasGeneratedRaw": false,
+      "hasOptimizedWebp": true,
+      "hasIndexHtml": true
+    },
+    "publishRejectExitCode": 1,
+    "publishDestCreated": false,
+    "publishStderr": [
+      "PACKAGE_PUBLISH REJECTED PUBLICATION_READINESS_BLOCKED"
+    ]
+  },
+  "browserResults": [
+    {
+      "label": "browser-qa-chz03",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ03 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz04",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ04 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz05",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ05 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz06",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ06 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz07",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ07 PASS"
+      ]
+    }
+  ],
+  "perfOut": {
+    "desktopRuns": [
+      {
+        "label": "prelaunch-desktop-1",
+        "lcp": 288,
+        "cls": 0.0024018079836530897,
+        "longTasks": 0,
+        "resources": 41,
+        "totalTransferBytes": 847484
+      },
+      {
+        "label": "prelaunch-desktop-2",
+        "lcp": 120,
+        "cls": 0.0024018079836530897,
+        "longTasks": 0,
+        "resources": 40,
+        "totalTransferBytes": 846540
+      },
+      {
+        "label": "prelaunch-desktop-3",
+        "lcp": 184,
+        "cls": 0.0024018079836530897,
+        "longTasks": 0,
+        "resources": 40,
+        "totalTransferBytes": 846540
+      }
+    ],
+    "frameStats": {
+      "frames": 120,
+      "fps": 60,
+      "avgFrameMs": 16.67
+    },
+    "mobileRun": {
+      "label": "prelaunch-mobile-4x",
+      "lcp": 236,
+      "cls": 0,
+      "longTasks": 0,
+      "resources": 38,
+      "totalTransferBytes": 743040
+    }
+  }
+}
