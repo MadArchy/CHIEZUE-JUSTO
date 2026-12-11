@@ -10,9 +10,9 @@
 
 .page-home .site-header {
   margin-bottom: calc(-1 * var(--header-height));
-  background: linear-gradient(180deg, rgba(24, 18, 21, 0.72) 0%, rgba(24, 18, 21, 0.24) 72%, transparent 100%);
+  background: linear-gradient(180deg, rgba(24, 18, 21, 0.56) 0%, rgba(24, 18, 21, 0.16) 72%, transparent 100%);
   border-bottom-color: rgba(244, 232, 221, 0.08);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(4px);
 }
 
 .header-inner {
@@ -43,7 +43,7 @@
 }
 
 .brand-logo {
-  width: min(148px, 38vw);
+  width: min(176px, 42vw);
   height: auto;
 }
 
@@ -86,10 +86,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: 0.77rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: rgba(244, 232, 221, 0.88);
   padding: 0.4rem 0;
   border-bottom: 1px solid transparent;
   transition: color var(--duration-fast) var(--ease-out),
@@ -130,8 +130,14 @@
   justify-content: center;
   min-width: var(--tap-min);
   min-height: var(--tap-min);
-  color: var(--color-text-muted);
+  color: rgba(244, 232, 221, 0.88);
   transition: color var(--duration-fast) var(--ease-out);
+}
+
+.header-icon svg,
+.page-home .bag-icon {
+  width: 20px;
+  height: 20px;
 }
 
 .header-icon:hover {
@@ -161,7 +167,7 @@
 }
 
 .page-home .bag-link {
-  color: var(--color-text-muted);
+  color: rgba(244, 232, 221, 0.88);
 }
 
 .page-home .bag-link:hover {

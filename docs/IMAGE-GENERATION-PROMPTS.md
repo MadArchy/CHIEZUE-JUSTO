@@ -62,3 +62,20 @@
    > Minimalist haute-joaillerie vertical photograph, sculptural sterling silver full moon dome ring standing on a clean obsidian and brushed champagne stone plinth, crisp specular silver reflections, deep muted charcoal studio background, no text, no watermark.
 3. **`oficio-atelier` (`1344×756` o `1024×1024`, Banco de orfebre CHIEZUE):**
    > Moody editorial wide photograph of an artisanal Colombian goldsmith workbench in quiet evening candlelight, raw silver wire, wooden ring mandrel, fine burin tools and unfinished organic silver bezel on dark walnut bench, warm amber chiaroscuro, shallow depth of field, no logos, no faces, no text, no watermark.
+
+---
+
+## 6. Sonda y Prompts Reservados para Ronda Posterior R1 (`HTTP 429` Vigente)
+
+Durante `CHZ-VISUAL-MASTER-R1` se ejecutó **una única sonda controlada** de disponibilidad antes de continuar por CSS. El servicio devolvió:
+
+`HTTP 429 RESOURCE_EXHAUSTED: You have exhausted your capacity on this model. Your quota will reset after 4h18m10s.`
+
+Prompts listos para ejecución cuando la cuota se restablezca:
+
+1. **`origen_flor_de_frailejon_r1` (`V-R02 + V-R03`, perspectiva 3/4 sobre roca extensa):**
+   > Photorealistic luxury sculptural sterling silver ring with an elegant faceted pear-cut deep purple amethyst, dramatic three-quarter side perspective with organic flowing sculpted metal architecture and visible dimensional ring band opening, realistic polished silver reflections, cinematic warm golden sunrise rim lighting, placed naturally on a broad rugged dark volcanic mineral rock pedestal extending horizontally, dark charcoal-taupe obsidian atmosphere with generous margin around the edges for soft circular blending, sophisticated Colombian Andean inspired editorial fine jewelry campaign, centered composition, no text, no typography, no logo, no watermark.
+2. **`bg_origen_r1` (`V-R04`, sol dorado reconocible en cuadrante superior derecho):**
+   > Ultra-wide cinematic Colombian Andean paramo landscape at sunrise, distinct luminous golden sun positioned on the upper right side of the composition, distant layered mountain silhouettes, warm champagne light, atmospheric mauve haze, natural dark mineral tones, realistic premium editorial photography, quiet luxury aesthetic, balanced negative space for website typography, foreground depth, no jewelry, no text, no logo, no watermark.
+3. **Tarjetas editoriales unificadas (`V-R12`, formato `4:5` sobre taupe cálido):**
+   > Luxury fine jewelry editorial product photography, warm taupe and champagne beige palette, refined natural stone pedestal, soft flowing fabric, directional diffused studio lighting, realistic polished metal reflections, sophisticated quiet luxury aesthetic, minimal composition, vertical 4:5 framing, no text, no logo, no watermark.

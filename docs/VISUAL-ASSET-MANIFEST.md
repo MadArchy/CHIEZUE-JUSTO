@@ -70,3 +70,10 @@ Las siguientes 3 solicitudes fallaron con `HTTP 429 RESOURCE_EXHAUSTED` (cuota t
 3. `oficio-atelier` *(cubierto en bloque Nuestro Oficio mediante `card-bg-warm.webp`, ya generada)*
 
 Sus prompts completos y especificaciones de regeneración constan en [`docs/IMAGE-GENERATION-PROMPTS.md`](IMAGE-GENERATION-PROMPTS.md).
+
+---
+
+## 5. Sonda de Cuota R1 (`CHZ-VISUAL-MASTER-R1`)
+
+- **Sonda controlada (`origen_flor_de_frailejon_r1`):** rechazada con `HTTP 429 RESOURCE_EXHAUSTED` (*cuota temporal agotada; reinicio reportado en `4h18m10s`*).
+- **Decisión de cumplimiento:** no se reintentó generación indefinida; se conservaron los 13 JPG y 17 WebP de la ronda inicial sin invención ni sustitución por activos no autenticados, aplicando en su lugar refinamiento de dirección artística CSS (`gallery-media--dark`, iluminación direccional por escena, máscara radial de seda y pedestal mineral ampliado).

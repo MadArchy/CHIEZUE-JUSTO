@@ -1,0 +1,122 @@
+{
+  "recordedAt": "2026-12-11T22:10:47.475Z",
+  "staticSuites": [
+    {
+      "script": "tests/check-stack.mjs",
+      "exitCode": 0,
+      "summary": [
+        "OK. Aplicación sin rastros de frameworks prohibidos."
+      ]
+    },
+    {
+      "script": "tests/check-markup.mjs",
+      "exitCode": 0,
+      "summary": [
+        "OK. Marcado, tokens y contratos de CHZ-01 verificados."
+      ]
+    },
+    {
+      "script": "tests/validate-catalog.mjs",
+      "exitCode": 0,
+      "summary": [
+        "CATALOG_VALIDATION PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-catalog.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "    }",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "script": "tests/validate-bag.mjs",
+      "exitCode": 0,
+      "summary": [
+        "BAG_VALIDATION PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-seo.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SEO_VALIDATION PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-seo.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SEO_NEGATIVE PASS (20 detections)"
+      ]
+    },
+    {
+      "script": "tests/validate-security.mjs",
+      "exitCode": 0,
+      "summary": [
+        "SECURITY PASS"
+      ]
+    },
+    {
+      "script": "tests/validate-publication-readiness.negative.mjs",
+      "exitCode": 0,
+      "summary": [
+        "PUBLICATION_NEGATIVE PASS (16)"
+      ]
+    },
+    {
+      "script": "tests/validate-public-package.mjs",
+      "exitCode": 0,
+      "summary": [
+        "PUBLIC_PACKAGE PASS files=91 fingerprint=a63ea3763e4bdd2f4390b2503c9a1f2bd5e89cb0d61c744604251f560eb09c07"
+      ]
+    },
+    {
+      "script": "tests/check-publication-readiness.mjs --json",
+      "exitCode": 0,
+      "summary": [
+        "PUBLICATION_READINESS BLOCKED",
+        "blocks 10"
+      ]
+    }
+  ],
+  "browserSuites": [
+    {
+      "label": "browser-qa-chz03",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ03 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz04",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ04 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz05",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ05 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz06",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ06 PASS"
+      ]
+    },
+    {
+      "label": "browser-qa-chz07",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ07 PASS"
+      ]
+    }
+  ]
+}

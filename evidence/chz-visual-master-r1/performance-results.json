@@ -1,0 +1,121 @@
+{
+  "recordedAt": "2026-12-11T22:08:57.400Z",
+  "environment": {
+    "platform": "win32",
+    "cpuCount": 12,
+    "totalMemMB": 40881,
+    "network": "localhost"
+  },
+  "desktopRuns": [
+    {
+      "label": "r1-home-desktop-1",
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 148
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 148
+        }
+      ],
+      "nav": {
+        "ttfb": 7.799999997019768,
+        "dcl": 137,
+        "load": 137.70000000298023,
+        "transferSize": 21054,
+        "encoded": 20754
+      },
+      "lcp": 172,
+      "cls": 0.0024018079836530897,
+      "longTasks": [],
+      "heap": 1096880,
+      "resources": 41,
+      "totalTransferBytes": 847484
+    },
+    {
+      "label": "r1-home-desktop-2",
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 108
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 108
+        }
+      ],
+      "nav": {
+        "ttfb": 3.0999999940395355,
+        "dcl": 72.70000000298023,
+        "load": 74,
+        "transferSize": 21054,
+        "encoded": 20754
+      },
+      "lcp": 152,
+      "cls": 0.0024018079836530897,
+      "longTasks": [],
+      "heap": 1031524,
+      "resources": 40,
+      "totalTransferBytes": 846540
+    },
+    {
+      "label": "r1-home-desktop-3",
+      "paint": [
+        {
+          "name": "first-paint",
+          "startTime": 88
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 88
+        }
+      ],
+      "nav": {
+        "ttfb": 2.2000000029802322,
+        "dcl": 57.20000000298023,
+        "load": 57.70000000298023,
+        "transferSize": 21054,
+        "encoded": 20754
+      },
+      "lcp": 116,
+      "cls": 0.0024018079836530897,
+      "longTasks": [],
+      "heap": 1467752,
+      "resources": 40,
+      "totalTransferBytes": 846540
+    }
+  ],
+  "frameStats": {
+    "frames": 132,
+    "fps": 60,
+    "avgFrameMs": 16.67,
+    "p95FrameMs": 16.8
+  },
+  "mobileRun": {
+    "label": "r1-home-mobile-4x",
+    "paint": [
+      {
+        "name": "first-paint",
+        "startTime": 232
+      },
+      {
+        "name": "first-contentful-paint",
+        "startTime": 232
+      }
+    ],
+    "nav": {
+      "ttfb": 2.5999999940395355,
+      "dcl": 330.8999999910593,
+      "load": 333.19999998807907,
+      "transferSize": 21054,
+      "encoded": 20754
+    },
+    "lcp": 232,
+    "cls": 0,
+    "longTasks": [],
+    "heap": 2165212,
+    "resources": 38,
+    "totalTransferBytes": 743040
+  }
+}
