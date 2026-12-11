@@ -13,8 +13,8 @@
 | `CHZ-00-R1` | Rectificación vinculante de arquitectura | Antigravity | `main` (local) | `ADR-002`, `MOTION-ENGINE-SPEC`, `ASSET-MANIFEST`, `ROADMAP`, `CHZ-01-TICKET` actualizado, documentación sin frameworks prohibidos | `AUTHORIZE_CHZ_00_R1_ARCHITECTURE_CORRECTION` *(emitida)* | `PASS` |
 | `CHZ-01` | Sistema visual | Cursor | `feat/chz-01-design` | Portada estática, tokens, 404 | `AUTHORIZE_CHZ_01_IMPLEMENTATION` | `RATIFIED_PASS` |
 | `CHZ-02` | Portada cinematográfica | Cursor | `feat/chz-02-cinematic-hero` | 4 escenas, `data/scenes.json` | `AUTHORIZE_CHZ_02_CINEMATIC_HERO_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` |
-| `CHZ-03` | Motion Engine 1.0 | Cursor | `feat/chz-03-native-motion-engine` | `js/motion/*`, transiciones, parallax, gestos, reveal | `AUTHORIZE_CHZ_03_NATIVE_MOTION_ENGINE_IMPLEMENTATION` | `IMPLEMENTED_AWAITING_AUDIT` |
-| `CHZ-04` | Catálogo y fichas | Cursor | `feat/chz-04-catalog` | 22 HTML + `products.json` | Pendiente | `BLOCKED_PENDING_AUTHORIZATION` |
+| `CHZ-03` | Motion Engine 1.0 | Cursor | `feat/chz-03-native-motion-engine` | `js/motion/*`, transiciones, parallax, gestos, reveal | `AUTHORIZE_CHZ_03_NATIVE_MOTION_ENGINE_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` (`CHZ-03-R1` `RATIFIED_PASS`) |
+| `CHZ-04` | Catálogo y fichas | Cursor | `feat/chz-04-commercial-catalog` | 22 HTML + `products.json` | `AUTHORIZE_CHZ_04_COMMERCIAL_CATALOG_IMPLEMENTATION` | `IMPLEMENTED_AWAITING_AUDIT` |
 | `CHZ-05` | Bolsa y WhatsApp | Cursor | `feat/chz-05-cart` | Bolsa local, wa.me | Pendiente | `PLANNED` |
 | `CHZ-06` | SEO y optimización | Cursor | `feat/chz-06-seo` | legales, sitemap, JSON-LD | Pendiente | `PLANNED` |
 | `CHZ-07` | Pruebas integrales y seguridad | Antigravity + Cursor | `feat/chz-07-qa` | QA A01–A12, WCAG | Pendiente | `PLANNED` |

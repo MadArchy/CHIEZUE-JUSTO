@@ -8,9 +8,9 @@
 
 ## 1. Estado Actual del Workspace (Hecho Verificado)
 
-- Carpeta `referencias/`: **No existe en el workspace**.
-- Carpeta `assets/`: **No creada todavía** (se inicializará en `CHZ-01`).
-- Documentación disponible: Exclusivamente los archivos Markdown de planificación (`docs/` y `CHIEZUE_PLAN/`).
+- Carpeta `referencias/`: **No existe**. `catalogo-amanecer.pdf` ausente.
+- Carpeta `assets/`: existe con placeholders `NO PUBLICABLE` (logo, hero, `assets/images/productos/pieza.placeholder.svg`).
+- Catálogo CHZ-04: 22 fichas y `data/products.json` con precios documentales; fotografías reales (`AST-05`, `AST-06`) siguen `PENDIENTE`.
 
 ---
 

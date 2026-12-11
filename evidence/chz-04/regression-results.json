@@ -1,0 +1,16 @@
+{
+  "checkStack": "PASS",
+  "checkMarkup": "PASS",
+  "browserQaChz01": "PASS",
+  "browserQaChz02": "PASS",
+  "browserQaChz03": "PASS",
+  "browserQaChz04": "PASS",
+  "validateCatalog": "PASS",
+  "validateCatalogNegative": "PASS",
+  "motionEngine": {
+    "jsMotion": true,
+    "status": "ready",
+    "heroProductLink": "productos/anillo-flor-de-frailejon.html",
+    "note": "browser-qa-chz03 PASS. Capturas históricas de evidence/chz-03-r1 no se sobrescribieron en este commit."
+  }
+}

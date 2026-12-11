@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "collectionId": "amanecer",
+  "collectionName": "Amanecer",
+  "source": "docs/07_CATALOGO.md",
+  "sourcePdf": "referencias/catalogo-amanecer.pdf",
+  "sourcePdfStatus": "missing",
+  "descriptionStatus": "pending_pdf_transcription",
+  "families": [
+    {
+      "id": "flores-del-paramo",
+      "slug": "flores-del-paramo",
+      "title": "Flores del páramo",
+      "order": 1,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    },
+    {
+      "id": "jardin-en-las-manos",
+      "slug": "jardin-en-las-manos",
+      "title": "Jardín en las manos",
+      "order": 2,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    },
+    {
+      "id": "agua-que-renueva",
+      "slug": "agua-que-renueva",
+      "title": "Agua que renueva",
+      "order": 3,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    },
+    {
+      "id": "hojas-que-despiertan",
+      "slug": "hojas-que-despiertan",
+      "title": "Hojas que despiertan",
+      "order": 4,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    },
+    {
+      "id": "la-luz-del-sol",
+      "slug": "la-luz-del-sol",
+      "title": "La luz del sol",
+      "order": 5,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    },
+    {
+      "id": "la-luna-que-permanece",
+      "slug": "la-luna-que-permanece",
+      "title": "La luna que permanece en el amanecer",
+      "order": 6,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    },
+    {
+      "id": "la-forma-del-metal",
+      "slug": "la-forma-del-metal",
+      "title": "La forma del metal",
+      "order": 7,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    },
+    {
+      "id": "la-huella-de-las-manos",
+      "slug": "la-huella-de-las-manos",
+      "title": "La huella de las manos",
+      "order": 8,
+      "description": null,
+      "descriptionStatus": "pending_pdf_transcription"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "validateCatalog": "PASS",
+  "negative": {
+    "status": "PASS",
+    "cases": [
+      "precio alterado",
+      "id duplicado",
+      "producto faltante",
+      "ficha faltante",
+      "slug inconsistente",
+      "escena incorrecta"
+    ]
+  },
+  "products": 22,
+  "families": 8,
+  "sourcePdf": "missing",
+  "limitations": [
+    "referencias/catalogo-amanecer.pdf ausente",
+    "descripciones y materiales de 18 piezas pendientes de transcripción",
+    "categorías de peces y monstera pendientes",
+    "promoción 31 de diciembre sin año confirmado"
+  ]
+}

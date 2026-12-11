@@ -1,3 +1,5 @@
+import { hydrateScenesFromProducts } from "../catalog/hydrate-scene.js";
+
 const formatter = new Intl.NumberFormat("es-CO", {
   style: "currency",
   currency: "COP",
@@ -42,6 +44,7 @@ export function createSceneController(root) {
     next: root.querySelector("[data-scene-next]"),
     dots: [...root.querySelectorAll("[data-scene-index]")],
     controls: root.querySelector("[data-layer='controls']"),
+    productLink: root.querySelector("[data-scene-product-link]"),
   };
 
   const state = {
@@ -108,6 +111,11 @@ export function createSceneController(root) {
     if (nodes.progress) nodes.progress.textContent = `${padScene(scene.index)} / 04`;
     if (nodes.live) {
       nodes.live.textContent = `Escena ${scene.index + 1} de 4: ${scene.concept}. ${scene.name}.`;
+    }
+    if (nodes.productLink && scene.productHref) {
+      nodes.productLink.setAttribute("href", scene.productHref);
+      nodes.productLink.removeAttribute("aria-disabled");
+      nodes.productLink.removeAttribute("data-pending-page");
     }
   }
 
@@ -246,7 +254,8 @@ export function createSceneController(root) {
       const response = await fetch("data/scenes.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("scenes.json missing");
       const manifest = await response.json();
-      state.scenes = Array.isArray(manifest.scenes) ? manifest.scenes : [];
+      const raw = Array.isArray(manifest.scenes) ? manifest.scenes : [];
+      state.scenes = await hydrateScenesFromProducts(raw);
     } catch {
       state.scenes = [
         {
@@ -254,6 +263,7 @@ export function createSceneController(root) {
           index: 0,
           theme: "frailejon",
           productId: "anillo-flor-de-frailejon",
+          productHref: "productos/anillo-flor-de-frailejon.html",
           name: nodes.name?.textContent?.trim() || "Anillo flor de frailejón",
           concept: "Origen",
           description: nodes.description?.textContent?.trim() || "",
