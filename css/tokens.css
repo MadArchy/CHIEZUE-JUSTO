@@ -49,6 +49,10 @@
   --duration-fast: 160ms;
   --duration-base: 220ms;
   --duration-slow: 420ms;
+  --duration-micro: 200ms;
+  --duration-copy: 320ms;
+  --duration-product: 480ms;
+  --duration-atmosphere: 620ms;
 
   --light-dawn: radial-gradient(ellipse at 62% 38%, rgba(201, 161, 126, 0.22) 0%, transparent 46%);
   --light-amethyst: radial-gradient(ellipse at 18% 70%, rgba(128, 100, 125, 0.28) 0%, transparent 52%);

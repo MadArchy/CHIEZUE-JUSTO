@@ -1,3 +1,5 @@
+import { createSceneController } from "./scenes/controller.js";
+
 const nav = document.querySelector("[data-nav]");
 const toggle = document.querySelector("[data-nav-toggle]");
 const inertTargets = document.querySelectorAll("[data-nav-inert]");
@@ -118,13 +120,7 @@ function formatPrices() {
   });
 }
 
-function initSceneControls() {
-  const live = document.querySelector("[data-scene-live]");
-  if (live) {
-    live.textContent =
-      "Escena 1 de 4: Flor de frailejón. El cambio de escenas permanece deshabilitado hasta el motor de movimiento.";
-  }
-}
+const heroScenes = createSceneController(document);
 
 function initPendingLinks() {
   const status = document.querySelector("[data-pending-live]");
@@ -140,5 +136,5 @@ function initPendingLinks() {
 
 initNav();
 formatPrices();
-initSceneControls();
 initPendingLinks();
+heroScenes.init();

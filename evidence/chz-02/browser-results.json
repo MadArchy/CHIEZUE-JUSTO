@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "initial": {
+    "name": "Anillo flor de frailejón",
+    "scene": "frailejon",
+    "price": "417568"
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "name": "Anillo flor de frailejón",
+      "material": "Plata ley 900 rodinada con piedra amatista.",
+      "launch": "417568",
+      "regular": "469177",
+      "theme": "frailejon",
+      "id": "origen",
+      "current": "0",
+      "placeholder": "true",
+      "jewel": 150,
+      "screenshot": "scene-01-desktop.png"
+    },
+    {
+      "index": 1,
+      "name": "Anillo espejo de laguna",
+      "material": "Plata ley 900 rodinada con topacio azul.",
+      "launch": "406219",
+      "regular": "456426",
+      "theme": "laguna",
+      "id": "reflejo",
+      "current": "1",
+      "placeholder": "true",
+      "jewel": 150,
+      "screenshot": "scene-02-desktop.png"
+    },
+    {
+      "index": 2,
+      "name": "Anillo luna llena",
+      "material": "Plata ley 900 rodinada.",
+      "launch": "389642",
+      "regular": "437800",
+      "theme": "luna",
+      "id": "cosmos",
+      "current": "2",
+      "placeholder": "true",
+      "jewel": 150,
+      "screenshot": "scene-03-desktop.png"
+    },
+    {
+      "index": 3,
+      "name": "Dije sol de sabana",
+      "material": "Plata esterlina con baño de rodio dorado y piedra sol.",
+      "launch": "421132",
+      "regular": "473182",
+      "theme": "sol",
+      "id": "luz",
+      "current": "3",
+      "placeholder": "true",
+      "jewel": 150,
+      "screenshot": "scene-04-desktop.png"
+    }
+  ],
+  "rapidClicks": {
+    "name": "Anillo espejo de laguna",
+    "launch": "406219",
+    "theme": "laguna",
+    "current": "1"
+  },
+  "overflow": [
+    {
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflowX": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "overflowX": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "overflowX": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1009,
+      "clientWidth": 1009,
+      "overflowX": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "overflowX": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1905,
+      "clientWidth": 1905,
+      "overflowX": false
+    }
+  ],
+  "reducedMotion": {
+    "matches": true,
+    "sceneAfterJump": "Anillo luna llena"
+  },
+  "consoleErrors": [],
+  "visualReferenceFidelity": "NOT_VERIFIABLE"
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-placeholder="true">
+  <title>Marcador de anillo espejo de laguna - NO PUBLICABLE</title>
+  <defs>
+    <radialGradient id="water" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#d7e4ea"/>
+      <stop offset="55%" stop-color="#526E80"/>
+      <stop offset="100%" stop-color="#2b3c47"/>
+    </radialGradient>
+    <linearGradient id="silver" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#f4e8dd"/>
+      <stop offset="100%" stop-color="#8a8078"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="200" cy="248" rx="70" ry="14" fill="#526E80" opacity="0.22"/>
+  <circle cx="200" cy="210" r="90" fill="none" stroke="url(#silver)" stroke-width="18"/>
+  <circle cx="200" cy="122" r="28" fill="url(#water)"/>
+</svg>

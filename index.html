@@ -70,11 +70,13 @@
     </header>
 
     <main id="contenido" data-nav-inert>
-      <section class="hero" data-scene="frailejon" aria-labelledby="hero-title">
+      <section class="hero" data-scene="frailejon" data-scene-id="origen" aria-labelledby="hero-title">
         <div class="hero-layers" aria-hidden="true">
           <div class="hero-layer hero-layer--bg" data-layer="background"></div>
+          <div class="hero-layer hero-layer--depth" data-layer="depth"></div>
           <div class="hero-layer hero-layer--landscape" data-layer="landscape"></div>
           <div class="hero-layer hero-layer--light" data-layer="lighting"></div>
+          <div class="hero-layer hero-layer--texture" data-layer="texture"></div>
           <div class="hero-layer hero-layer--ambient" data-layer="ambient"></div>
         </div>
 
@@ -82,33 +84,45 @@
           <div class="hero-copy" data-layer="narrative">
             <p class="eyebrow">Colección Amanecer</p>
             <h1 id="hero-title">Amanecer</h1>
-            <p>
+            <p data-scene-narrative>
               Alta joyería de autor. Una lectura contemporánea del páramo, la laguna, la luna y el primer sol sobre los Andes colombianos.
+            </p>
+            <p>
+              <a class="btn btn--ghost" href="colecciones.html" aria-disabled="true" data-pending-page="Colecciones">Descubrir la colección</a>
             </p>
           </div>
 
           <figure class="hero-stage" data-layer="product">
             <div class="jewel-frame">
-              <img
-                class="jewel-silhouette"
-                src="assets/images/hero/anillo-flor-de-frailejon.placeholder.svg"
-                width="400"
-                height="400"
-                alt="Marcador visual del anillo flor de frailejón. NO PUBLICABLE. Fotografía real pendiente."
-                data-placeholder="true"
-              />
+              <picture>
+                <source type="image/avif" data-scene-source-avif />
+                <source type="image/webp" data-scene-source-webp />
+                <img
+                  class="jewel-silhouette"
+                  data-scene-product
+                  src="assets/images/hero/anillo-flor-de-frailejon.placeholder.svg"
+                  width="400"
+                  height="400"
+                  alt="Marcador visual del anillo flor de frailejón. NO PUBLICABLE. Fotografía real pendiente."
+                  data-placeholder="true"
+                />
+              </picture>
             </div>
             <figcaption class="visually-hidden">
-              Composición protagonista de la escena Flor de frailejón. Imagen provisional NO PUBLICABLE.
+              Composición protagonista. Las siluetas son marcadores provisionales NO PUBLICABLE.
             </figcaption>
           </figure>
 
           <aside class="hero-card" data-layer="commerce" aria-label="Ficha de la pieza protagonista">
-            <p class="eyebrow">Escena 01</p>
-            <h2>Anillo flor de frailejón</h2>
+            <p class="eyebrow" data-scene-concept>Escena 01 · Origen</p>
+            <h2 data-scene-name>Anillo flor de frailejón</h2>
+            <p class="hero-material" data-scene-material>Plata ley 900 rodinada con piedra amatista.</p>
+            <p class="hero-description" data-scene-description>
+              Una flor mineral sobre el páramo. La amatista concentra la primera luz.
+            </p>
             <div class="price-block">
-              <span class="price-launch" data-price-cop="417568">$&nbsp;417.568</span>
-              <span class="price-regular" data-price-cop="469177">$&nbsp;469.177</span>
+              <span class="price-launch" data-scene-price-launch data-price-cop="417568">$&nbsp;417.568</span>
+              <span class="price-regular" data-scene-price-regular data-price-cop="469177">$&nbsp;469.177</span>
               <p class="price-note">
                 Precios en COP según inventario documental de Amanecer. La vigencia de la tarifa de lanzamiento está pendiente de confirmación.
               </p>
@@ -117,21 +131,22 @@
               <a class="btn" href="colecciones.html" aria-disabled="true" data-pending-page="Colecciones">Explorar Amanecer</a>
               <a class="btn btn--ghost" href="contacto.html" aria-disabled="true" data-pending-page="Contacto">Consultar</a>
             </div>
-            <p class="placeholder-flag">Fotografía y logo oficiales pendientes · NO PUBLICABLE</p>
+            <p class="placeholder-flag">Fotografía oficial pendiente · NO PUBLICABLE</p>
           </aside>
         </div>
 
         <div class="scene-controls" data-layer="controls" role="group" aria-label="Selector de escenas de Amanecer">
-          <button class="scene-arrow" type="button" data-scene-prev disabled aria-disabled="true" aria-label="Escena anterior">‹</button>
+          <button class="scene-arrow" type="button" data-scene-prev aria-label="Escena anterior">‹</button>
+          <p class="scene-progress" data-scene-progress>01 / 04</p>
           <div class="scene-dots">
-            <button class="scene-dot" type="button" data-scene-index="0" aria-label="Flor de frailejón" aria-current="true" disabled aria-disabled="true"></button>
-            <button class="scene-dot" type="button" data-scene-index="1" aria-label="Espejo de laguna" disabled aria-disabled="true"></button>
-            <button class="scene-dot" type="button" data-scene-index="2" aria-label="Luna llena" disabled aria-disabled="true"></button>
-            <button class="scene-dot" type="button" data-scene-index="3" aria-label="Sol de sabana" disabled aria-disabled="true"></button>
+            <button class="scene-dot" type="button" data-scene-index="0" aria-label="Origen, flor de frailejón" aria-current="true" aria-pressed="true"></button>
+            <button class="scene-dot" type="button" data-scene-index="1" aria-label="Reflejo, espejo de laguna" aria-pressed="false"></button>
+            <button class="scene-dot" type="button" data-scene-index="2" aria-label="Cosmos, luna llena" aria-pressed="false"></button>
+            <button class="scene-dot" type="button" data-scene-index="3" aria-label="Luz, sol de sabana" aria-pressed="false"></button>
           </div>
-          <button class="scene-arrow" type="button" data-scene-next disabled aria-disabled="true" aria-label="Escena siguiente">›</button>
+          <button class="scene-arrow" type="button" data-scene-next aria-label="Escena siguiente">›</button>
         </div>
-        <p class="visually-hidden" data-scene-live aria-live="polite"></p>
+        <p class="visually-hidden" data-scene-live aria-live="polite">Escena 1 de 4: Origen. Anillo flor de frailejón.</p>
       </section>
 
       <section class="band" aria-labelledby="categorias-title">

@@ -1,0 +1,7 @@
+0 frailejon Anillo flor de frailejón 417568/469177
+1 laguna Anillo espejo de laguna 406219/456426
+2 luna Anillo luna llena 389642/437800
+3 sol Dije sol de sabana 421132/473182
+overflowFails=0
+rapid={"name":"Anillo espejo de laguna","launch":"406219","theme":"laguna","current":"1"}
+status=PASS

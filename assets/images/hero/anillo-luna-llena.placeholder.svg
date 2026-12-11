@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-placeholder="true">
+  <title>Marcador de anillo luna llena - NO PUBLICABLE</title>
+  <defs>
+    <radialGradient id="moon" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f4e8dd"/>
+      <stop offset="100%" stop-color="#b7aaa0"/>
+    </radialGradient>
+    <linearGradient id="band" x1="10%" y1="20%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#f4e8dd"/>
+      <stop offset="100%" stop-color="#6c6460"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="214" r="88" fill="none" stroke="url(#band)" stroke-width="16"/>
+  <circle cx="200" cy="214" r="52" fill="url(#moon)"/>
+</svg>

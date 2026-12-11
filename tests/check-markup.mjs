@@ -55,6 +55,21 @@ if (!index.includes('data-price-cop="417568"') || !index.includes('data-price-co
 if (!index.includes('data-layer="background"') || !index.includes('data-scene-index="0"')) {
   errors.push("index.html: contratos de capas/escena");
 }
+if (!index.includes('data-layer="depth"') || !index.includes('data-layer="texture"')) {
+  errors.push("index.html: capas cinematográficas");
+}
+if (!fs.existsSync(path.join(root, "data/scenes.json"))) {
+  errors.push("data/scenes.json ausente");
+} else {
+  const scenes = JSON.parse(fs.readFileSync(path.join(root, "data/scenes.json"), "utf8"));
+  if (!Array.isArray(scenes.scenes) || scenes.scenes.length !== 4) {
+    errors.push("data/scenes.json: se esperan 4 escenas");
+  }
+  const prices = scenes.scenes.map((item) => item.launchPriceCOP);
+  if (!prices.includes(417568) || !prices.includes(406219) || !prices.includes(389642) || !prices.includes(421132)) {
+    errors.push("data/scenes.json: precios documentales");
+  }
+}
 
 if (errors.length) {
   console.error("Fallos de marcado:\n" + errors.join("\n"));

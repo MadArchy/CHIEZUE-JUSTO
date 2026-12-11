@@ -18,7 +18,9 @@ También sirve cualquier servidor HTTP estático (`npx --yes serve .`). Los mód
 
 ## Fase actual
 
-`CHZ-01` — sistema visual y prototipo estático responsive de portada.
+`CHZ-02` — prototipo cinematográfico local de las 4 escenas de Amanecer (`feat/chz-02-cinematic-hero`).
+
+Las fotografías oficiales no están en el repositorio. Las siluetas son placeholders `NO PUBLICABLE`.
 
 Las fotografías, el logo oficial SVG y el número de WhatsApp están pendientes. Los marcadores visuales llevan `data-placeholder="true"` y la etiqueta **NO PUBLICABLE**.
 
