@@ -1,0 +1,16 @@
+{
+  "validateCatalog": "PASS",
+  "validateCatalogNegative": "PASS",
+  "validateBag": "PASS",
+  "checkStack": "PASS",
+  "checkMarkup": "PASS",
+  "validateSeo": "PASS",
+  "validateSeoNegative": "PASS",
+  "publicationReadiness": "BLOCKED",
+  "browserQaChz03": "PASS",
+  "browserQaChz04": "PASS",
+  "browserQaChz05": "PASS",
+  "browserQaChz06": "PASS",
+  "sitemapStatus": "PENDING_OFFICIAL_DOMAIN",
+  "historicalEvidencePreserved": true
+}

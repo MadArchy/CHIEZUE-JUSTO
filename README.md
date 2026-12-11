@@ -26,7 +26,7 @@ No es un paso de compilación de producción: el sitio se sirve con los HTML ya 
 
 ## Fase actual
 
-`CHZ-05` — bolsa de consulta local y flujo de cotización (`feat/chz-05-shopping-bag-whatsapp`). WhatsApp permanece deshabilitado sin número oficial.
+`CHZ-06` — SEO técnico y search readiness (`feat/chz-06-seo-search-readiness`). Indexación deshabilitada; dominio oficial pendiente.
 
 Las fotografías oficiales no están en el repositorio. Las siluetas son placeholders `NO PUBLICABLE`.
 

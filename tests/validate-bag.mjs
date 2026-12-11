@@ -77,6 +77,8 @@ check("subtotal", subtotal([{ unitPrice: 100, quantity: 2 }, { unitPrice: 50, qu
 const quote = buildQuoteText(hydrateLines([{ productId: "anillo-flor-de-frailejon", quantity: 1 }], products));
 check("quote name", quote.includes("Anillo flor de frailejón"));
 check("quote not order", quote.includes("no equivale a una compra"));
+check("quote regular labeled", quote.includes("Importe regular documental") && quote.includes("no es oferta vigente"));
+check("regular subtotal", hydrateLines([{ productId: "anillo-flor-de-frailejon", quantity: 1 }], products).regularSubtotal === 469177);
 
 check("wa disabled", isWhatsAppEnabled(config) === false);
 check("wa url null", buildWhatsAppUrl(config, quote) === null);

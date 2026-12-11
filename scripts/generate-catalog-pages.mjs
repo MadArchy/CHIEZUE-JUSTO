@@ -1,10 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateSiteConfig, canEmitAbsoluteUrls, canEmitOfficialImage } from "../js/seo/config.js";
+import { buildCanonical } from "../js/seo/canonical.js";
+import { buildGraph } from "../js/seo/jsonld.js";
+import { productDescription, socialTags } from "../js/seo/metadata.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const products = JSON.parse(fs.readFileSync(path.join(root, "data/products.json"), "utf8")).products;
 const families = JSON.parse(fs.readFileSync(path.join(root, "data/collections.json"), "utf8")).families;
+const siteConfig = validateSiteConfig(JSON.parse(fs.readFileSync(path.join(root, "data/site-config.json"), "utf8"))).config;
 const familyById = Object.fromEntries(families.map((item) => [item.id, item]));
 const productById = Object.fromEntries(products.map((item) => [item.id, item]));
 
@@ -77,9 +82,26 @@ function footer(prefix) {
     </footer>`;
 }
 
-function shell({ title, description, prefix, current, extraCss, extraJs, body }) {
-  const css = extraCss.map((file) => `    <link rel="stylesheet" href="${prefix}${file}" />`).join("\n");
-  const js = extraJs.map((file) => `    <script type="module" src="${prefix}${file}"></script>`).join("\n");
+function shell({ title, description, prefix, current, extraCss, extraJs, body, ogType = "website", file, crumbs, jsonLdPage, product }) {
+  const css = extraCss.map((item) => `    <link rel="stylesheet" href="${prefix}${item}" />`).join("\n");
+  const js = extraJs.map((item) => `    <script type="module" src="${prefix}${item}"></script>`).join("\n");
+  const abs = canEmitAbsoluteUrls(siteConfig);
+  const canonical = abs ? buildCanonical(siteConfig.siteUrl, file) : null;
+  const image = abs && canEmitOfficialImage(siteConfig) ? siteConfig.defaultSocialImage : null;
+  const social = socialTags({
+    title: escapeHtml(title),
+    description: escapeHtml(description),
+    type: ogType,
+    locale: siteConfig.locale,
+    siteName: siteConfig.siteName,
+    url: canonical,
+    image,
+  });
+  const canonicalTag = canonical ? `\n    <link rel="canonical" href="${escapeHtml(canonical)}" />` : "";
+  const graph = abs ? buildGraph(siteConfig, { page: jsonLdPage, product, crumbs }) : null;
+  const jsonLd = graph
+    ? `\n    <script type="application/ld+json">${JSON.stringify(graph)}</script>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="es-CO">
   <head>
@@ -87,13 +109,14 @@ function shell({ title, description, prefix, current, extraCss, extraJs, body })
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="noindex, nofollow" />${canonicalTag}
+    ${social}
     <link rel="icon" href="${prefix}assets/icons/logo-chiezue.placeholder.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${prefix}css/tokens.css" />
     <link rel="stylesheet" href="${prefix}css/reset.css" />
     <link rel="stylesheet" href="${prefix}css/base.css" />
     <link rel="stylesheet" href="${prefix}css/layout.css" />
-${css}
+${css}${jsonLd}
   </head>
   <body data-asset-prefix="${prefix}">
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
@@ -133,10 +156,16 @@ function joyeria() {
   const cards = products.map((item) => card(item, "")).join("\n");
   const familyOptions = families.map((item) => `<option value="${item.id}">${escapeHtml(item.title)}</option>`).join("");
   const body = `<main id="contenido" class="catalog-page" data-nav-inert>
+      <nav class="crumbs" aria-label="Migas de pan">
+        <ol>
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Joyería</li>
+        </ol>
+      </nav>
       <section class="catalog-intro">
         <p class="eyebrow">Colección Amanecer</p>
         <h1>Joyería</h1>
-        <p>Veintidós piezas documentales en ocho familias artísticas. Los precios están en COP y su vigencia promocional no está confirmada. Las fotografías son marcadores NO PUBLICABLE.</p>
+        <p>Veintidós piezas documentales en ocho familias artísticas. Los precios están en COP y su vigencia promocional no está confirmada. Las fotografías son marcadores NO PUBLICABLE. La búsqueda y los filtros solo refinan esta página; no crean URLs indexables adicionales.</p>
       </section>
       <nav class="family-nav" aria-label="Familias artísticas">
         ${families.map((item) => `<a href="joyeria.html?family=${item.id}">${escapeHtml(item.title)}</a>`).join("\n        ")}
@@ -201,13 +230,19 @@ function joyeria() {
       <p class="catalog-empty" data-catalog-empty hidden>No hay piezas para esa búsqueda. <button type="button" class="btn btn--ghost" data-catalog-reset>Limpiar filtros</button></p>
     </main>`;
   return shell({
-    title: "Joyería — Colección Amanecer — CHIEZUE",
-    description: "Catálogo documental de 22 piezas de la colección Amanecer. Prototipo no publicable.",
+    title: "Joyería Amanecer — 22 piezas | CHIEZUE",
+    description: "Catálogo documental de 22 piezas de la colección Amanecer. Ocho familias artísticas. Filtros locales; las combinaciones de consulta no son páginas indexables. Prototipo no publicable.",
     prefix: "",
     current: "joyeria",
-            extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
+    extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
     extraJs: ["js/catalog/catalog-page.js"],
     body,
+    file: "joyeria.html",
+    jsonLdPage: "catalog",
+    crumbs: [
+      { name: "Inicio", file: "index.html" },
+      { name: "Joyería", file: "joyeria.html" },
+    ],
   });
 }
 
@@ -225,21 +260,33 @@ function colecciones() {
       </section>`;
   }).join("\n");
   const body = `<main id="contenido" class="catalog-page" data-nav-inert>
+      <nav class="crumbs" aria-label="Migas de pan">
+        <ol>
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Colecciones</li>
+        </ol>
+      </nav>
       <section class="catalog-intro">
         <p class="eyebrow">Colección Amanecer</p>
         <h1>Colecciones</h1>
-        <p>Ocho familias artísticas. La categoría comercial se mantiene distinta de la familia. Tres piezas tienen categoría pendiente de confirmación.</p>
+        <p>Ocho familias artísticas. La categoría comercial se mantiene distinta de la familia. Tres piezas tienen categoría pendiente de confirmación. Las descripciones de familia permanecen pendientes del PDF original.</p>
       </section>
       ${sections}
     </main>`;
   return shell({
-    title: "Colecciones Amanecer — CHIEZUE",
-    description: "Ocho familias artísticas de la colección Amanecer. Prototipo no publicable.",
+    title: "Colecciones Amanecer — ocho familias | CHIEZUE",
+    description: "Ocho familias artísticas de la colección Amanecer. Las descripciones de familia permanecen pendientes del PDF original. Prototipo no publicable.",
     prefix: "",
     current: "colecciones",
     extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
     extraJs: [],
     body,
+    file: "colecciones.html",
+    jsonLdPage: "collections",
+    crumbs: [
+      { name: "Inicio", file: "index.html" },
+      { name: "Colecciones", file: "colecciones.html" },
+    ],
   });
 }
 
@@ -252,7 +299,13 @@ function productPage(product) {
   const material = product.materials[0] || "Material y técnica pendientes de transcripción.";
   const extraControlsDisabled = product.images.length < 2 ? " disabled" : "";
   const body = `<main id="contenido" class="product-page" data-nav-inert data-product-id="${product.id}">
-      <p class="crumb"><a href="../joyeria.html">Joyería</a> / <a href="../colecciones.html#${family.id}">${escapeHtml(family.title)}</a></p>
+      <nav class="crumbs" aria-label="Migas de pan">
+        <ol>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="../joyeria.html">Joyería</a></li>
+          <li aria-current="page">${escapeHtml(product.name)}</li>
+        </ol>
+      </nav>
       <article class="product-sheet">
         <div class="product-gallery" data-product-gallery>
           <figure>
@@ -291,24 +344,40 @@ function productPage(product) {
       </section>
     </main>`;
   return shell({
-    title: `${product.name} — Amanecer — CHIEZUE`,
-    description: `${product.name}. Colección Amanecer. Precio documental de lanzamiento ${cop.format(product.launchPrice)}. Prototipo no publicable.`,
+    title: `${product.name} — Colección Amanecer | CHIEZUE`,
+    description: productDescription(product, cop),
     prefix: "../",
     current: "joyeria",
-            extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
+    extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
     extraJs: ["js/catalog/product-page.js"],
     body,
+    ogType: "product",
+    file: `productos/${product.slug}.html`,
+    jsonLdPage: "product",
+    product,
+    crumbs: [
+      { name: "Inicio", file: "index.html" },
+      { name: "Joyería", file: "joyeria.html" },
+      { name: product.name, file: `productos/${product.slug}.html` },
+    ],
   });
 }
 
 function bolsa() {
   const body = `<main id="contenido" class="bag-page" data-nav-inert>
+      <nav class="crumbs" aria-label="Migas de pan">
+        <ol>
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Bolsa de consulta</li>
+        </ol>
+      </nav>
       <p class="eyebrow">Consulta</p>
       <h1>Tu selección</h1>
       <p>Esta selección no equivale a una compra ni garantiza stock. Los importes son documentales en COP y la vigencia de la tarifa de lanzamiento no está confirmada.</p>
       <p data-bag-drawer-warnings></p>
       <div data-bag-page-list></div>
       <p class="bag-subtotal" data-bag-page-subtotal></p>
+      <p class="price-note" data-bag-page-regular></p>
       <p class="price-note" data-bag-page-note></p>
       <p class="price-note">Tallas y disponibilidad: por confirmar mediante atención humana.</p>
       <pre class="quote-preview" data-quote-preview></pre>
@@ -323,12 +392,13 @@ function bolsa() {
     </main>`;
   return shell({
     title: "Bolsa de consulta — CHIEZUE",
-    description: "Selección local de piezas para solicitar cotización. No es una compra.",
+    description: "Selección local para solicitar cotización. No es una compra ni una reserva de inventario. Excluida de indexación.",
     prefix: "",
     current: "bolsa",
     extraCss: ["css/pages/catalog.css", "css/pages/bag.css"],
     extraJs: [],
     body,
+    file: "bolsa.html",
   });
 }
 

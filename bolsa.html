@@ -4,8 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bolsa de consulta — CHIEZUE</title>
-    <meta name="description" content="Selección local de piezas para solicitar cotización. No es una compra." />
+    <meta name="description" content="Selección local para solicitar cotización. No es una compra ni una reserva de inventario. Excluida de indexación." />
     <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content="Bolsa de consulta — CHIEZUE" />
+    <meta property="og:description" content="Selección local para solicitar cotización. No es una compra ni una reserva de inventario. Excluida de indexación." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="CHIEZUE" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="assets/icons/logo-chiezue.placeholder.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/reset.css" />
@@ -41,12 +47,19 @@
       </div>
     </header>
     <main id="contenido" class="bag-page" data-nav-inert>
+      <nav class="crumbs" aria-label="Migas de pan">
+        <ol>
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Bolsa de consulta</li>
+        </ol>
+      </nav>
       <p class="eyebrow">Consulta</p>
       <h1>Tu selección</h1>
       <p>Esta selección no equivale a una compra ni garantiza stock. Los importes son documentales en COP y la vigencia de la tarifa de lanzamiento no está confirmada.</p>
       <p data-bag-drawer-warnings></p>
       <div data-bag-page-list></div>
       <p class="bag-subtotal" data-bag-page-subtotal></p>
+      <p class="price-note" data-bag-page-regular></p>
       <p class="price-note" data-bag-page-note></p>
       <p class="price-note">Tallas y disponibilidad: por confirmar mediante atención humana.</p>
       <pre class="quote-preview" data-quote-preview></pre>

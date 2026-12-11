@@ -66,6 +66,6 @@ Causa: flex en una sola fila (imagen 72 px + huecos + cantidad táctil + `.bag-l
 
 **Descripción original:** evaluar subtotal regular junto al de lanzamiento, y `robots`/`noindex` en CHZ-06.
 
-**Corrección:** ninguna en R1 (fuera de alcance).
+**Corrección CHZ-06:** subtotal de lanzamiento intacto; subtotal regular documental etiquetado como referencia (no oferta). `noindex` en index/404 y resto del prototipo. Canonical y JSON-LD condicionados a dominio oficial.
 
-**Estado final:** `DEFERRED` a `CHZ-06` / `CHZ-07`.
+**Estado final:** `RESOLVED` en `CHZ-06` (indexación pública sigue `DISABLED`).

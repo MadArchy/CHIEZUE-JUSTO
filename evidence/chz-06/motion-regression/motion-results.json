@@ -1,0 +1,74 @@
+{
+  "prevTest": {
+    "name": "Anillo flor de frailejón",
+    "opacity": "1"
+  },
+  "keys": {
+    "endName": "Dije sol de sabana",
+    "homeName": "Anillo flor de frailejón",
+    "right": "Anillo espejo de laguna",
+    "left": "Anillo flor de frailejón"
+  },
+  "keysOk": true,
+  "rapid10": {
+    "name": "Anillo luna llena",
+    "launch": "389642",
+    "material": "Plata ley 900 rodinada.",
+    "opacity": "1",
+    "leftover": 0,
+    "current": "2"
+  },
+  "rapid30": {
+    "name": "Anillo flor de frailejón",
+    "launch": "417568",
+    "opacity": "1",
+    "leftover": 0,
+    "current": "0"
+  },
+  "alternate": {
+    "name": "Anillo flor de frailejón",
+    "launch": "417568",
+    "opacity": "1"
+  },
+  "sameScene": {
+    "name": "Anillo flor de frailejón",
+    "opacity": "1"
+  },
+  "resized": {
+    "name": "Anillo espejo de laguna",
+    "opacity": "1",
+    "status": "ready"
+  },
+  "reduced": {
+    "ok": true,
+    "name": "Dije sol de sabana",
+    "opacity": "1",
+    "anims": 0
+  },
+  "reveal": [
+    {
+      "id": "categorias-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    {
+      "id": "galeria-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    {
+      "id": "editorial-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    {
+      "id": "oficio-title",
+      "revealed": true,
+      "opacity": "1",
+      "visibility": "visible"
+    }
+  ]
+}

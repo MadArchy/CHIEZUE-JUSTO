@@ -65,8 +65,8 @@ export async function initBag({ controller } = {}) {
   store.subscribe(() => render());
 
   function hydrate() {
-    const { lines, warnings, subtotal } = hydrateLines(store.getState().items, products);
-    return { lines, warnings, subtotal, count: lines.reduce((sum, line) => sum + line.quantity, 0) };
+    const { lines, warnings, subtotal, regularSubtotal } = hydrateLines(store.getState().items, products);
+    return { lines, warnings, subtotal, regularSubtotal, count: lines.reduce((sum, line) => sum + line.quantity, 0) };
   }
 
   function render() {
@@ -152,7 +152,13 @@ export async function initBag({ controller } = {}) {
     const wa = document.querySelector("[data-whatsapp-link]");
     const emptyActions = document.querySelector("[data-bag-empty-actions]");
     const quote = data.lines.length && !catalogFailed ? buildQuoteText(data) : "";
-    if (sub) sub.textContent = data.lines.length ? `Subtotal documental estimado: ${formatCop(data.subtotal)}` : "Sin subtotal. La selección está vacía.";
+    if (sub) sub.textContent = data.lines.length ? `Subtotal documental estimado (base lanzamiento): ${formatCop(data.subtotal)}` : "Sin subtotal. La selección está vacía.";
+    const regular = document.querySelector("[data-bag-page-regular]");
+    if (regular) {
+      regular.textContent = data.lines.length
+        ? `Subtotal regular documental de referencia: ${formatCop(data.regularSubtotal)}. No es una oferta vigente.`
+        : "";
+    }
     const pageNote = document.querySelector("[data-bag-page-note]");
     if (pageNote) pageNote.textContent = config.priceDisclaimer || "";
     if (preview) preview.textContent = quote || "No hay solicitud para copiar. Agregue piezas desde el catálogo.";

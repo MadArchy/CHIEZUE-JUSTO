@@ -1,0 +1,112 @@
+{
+  "desktop": [
+    {
+      "name": "Anillo flor de frailejón",
+      "launch": "417568",
+      "material": "Plata ley 900 rodinada con piedra amatista.",
+      "theme": "frailejon",
+      "opacity": "1",
+      "transitioning": false,
+      "status": "ready",
+      "file": "desktop-origin.png",
+      "match": true
+    },
+    {
+      "name": "Anillo espejo de laguna",
+      "launch": "406219",
+      "material": "Plata ley 900 rodinada con topacio azul.",
+      "theme": "laguna",
+      "opacity": "1",
+      "transitioning": false,
+      "status": "ready",
+      "file": "desktop-reflection.png",
+      "match": true
+    },
+    {
+      "name": "Anillo luna llena",
+      "launch": "389642",
+      "material": "Plata ley 900 rodinada.",
+      "theme": "luna",
+      "opacity": "1",
+      "transitioning": false,
+      "status": "ready",
+      "file": "desktop-cosmos.png",
+      "match": true
+    },
+    {
+      "name": "Dije sol de sabana",
+      "launch": "421132",
+      "material": "Plata esterlina con baño de rodio dorado y piedra sol.",
+      "theme": "sol",
+      "opacity": "1",
+      "transitioning": false,
+      "status": "ready",
+      "file": "desktop-light.png",
+      "match": true
+    }
+  ],
+  "mobile": [
+    "mobile-origin.png",
+    "mobile-reflection.png",
+    "mobile-cosmos.png",
+    "mobile-light.png"
+  ],
+  "overflow": [
+    {
+      "w": 360,
+      "h": 800,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflowX": false
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "overflowX": false
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "overflowX": false
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "scrollWidth": 1009,
+      "clientWidth": 1009,
+      "overflowX": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "overflowX": false
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "scrollWidth": 1905,
+      "clientWidth": 1905,
+      "overflowX": false
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "unexpectedConsole": [],
+  "failedRequests": [],
+  "canceledRequests": [],
+  "status": "PASS"
+}

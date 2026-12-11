@@ -1,0 +1,90 @@
+{
+  "home": {
+    "title": "CHIEZUE — Joyería de autor · Colección Amanecer",
+    "robots": "noindex, nofollow",
+    "description": "CHIEZUE. Joyería de autor inspirada en los Andes colombianos. Colección Amanecer. Prototipo local no publicable.",
+    "h1": "Amanecer",
+    "crumbs": false,
+    "og": "CHIEZUE",
+    "jsonld": 0,
+    "canonical": null
+  },
+  "catalog": {
+    "title": "Joyería Amanecer — 22 piezas | CHIEZUE",
+    "robots": "noindex, nofollow",
+    "description": "Catálogo documental de 22 piezas de la colección Amanecer. Ocho familias artísticas. Filtros locales; las combinaciones de consulta no son páginas indexables. Prototipo no publicable.",
+    "h1": "Joyería",
+    "crumbs": true,
+    "og": "CHIEZUE",
+    "jsonld": 0,
+    "canonical": null
+  },
+  "collections": {
+    "title": "Colecciones Amanecer — ocho familias | CHIEZUE",
+    "robots": "noindex, nofollow",
+    "description": "Ocho familias artísticas de la colección Amanecer. Las descripciones de familia permanecen pendientes del PDF original. Prototipo no publicable.",
+    "h1": "Colecciones",
+    "crumbs": true,
+    "og": "CHIEZUE",
+    "jsonld": 0,
+    "canonical": null
+  },
+  "product": {
+    "title": "Anillo flor de frailejón — Colección Amanecer | CHIEZUE",
+    "robots": "noindex, nofollow",
+    "description": "Anillo flor de frailejón, colección Amanecer de CHIEZUE. Una flor mineral sobre el páramo. La amatista concentra la primera luz. Plata ley 900 rodinada con piedra amatista. Importe documental de lanzamiento $ 417.568 COP. Vigencia no confirmada. Prototipo no publicable.",
+    "h1": "Anillo flor de frailejón",
+    "crumbs": true,
+    "og": "CHIEZUE",
+    "jsonld": 0,
+    "canonical": null
+  },
+  "bag": {
+    "title": "Bolsa de consulta — CHIEZUE",
+    "robots": "noindex, nofollow",
+    "description": "Selección local para solicitar cotización. No es una compra ni una reserva de inventario. Excluida de indexación.",
+    "h1": "Tu selección",
+    "crumbs": true,
+    "og": "CHIEZUE",
+    "jsonld": 0,
+    "canonical": null
+  },
+  "notFound": {
+    "status": 404,
+    "title": "Página no encontrada — CHIEZUE"
+  },
+  "withoutJs": true,
+  "overflow": [
+    {
+      "w": 360,
+      "overflowX": false
+    },
+    {
+      "w": 390,
+      "overflowX": false
+    },
+    {
+      "w": 430,
+      "overflowX": false
+    },
+    {
+      "w": 768,
+      "overflowX": false
+    },
+    {
+      "w": 1024,
+      "overflowX": false
+    },
+    {
+      "w": 1440,
+      "overflowX": false
+    },
+    {
+      "w": 1920,
+      "overflowX": false
+    }
+  ],
+  "consoleErrors": [],
+  "failed": 0,
+  "status": "PASS"
+}

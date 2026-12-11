@@ -1,34 +1,29 @@
 # Estado del Proyecto — CHIEZUE
 
 **Última actualización:** 2026-12-11  
-**Fase actual:** `CHZ-05-R1` — remediación responsive de bolsa poblada  
-**Estado `CHZ-03`:** `TECHNICALLY_ACCEPTED`  
-**Estado `CHZ-03-R1`:** `RATIFIED_PASS`  
-**Estado `CHZ-04`:** `TECHNICALLY_ACCEPTED`  
-**Estado `CHZ-05`:** `FAIL_REMEDIATION_REQUIRED` *(auditoría; núcleo comercial ratificado)*  
-**Estado `CHZ-05-R1`:** `IMPLEMENTED_AWAITING_AUDIT`  
-**CATALOG:** `22_PRODUCTS_RATIFIED`  
-**PRODUCT_PAGES:** `22_RATIFIED`  
-**SHOPPING_BAG:** `RUNTIME_VERIFIED`  
-**QUOTE_WORKFLOW:** `IMPLEMENTED`  
-**BAG_VALIDATION:** `PASS`  
-**CATALOG_VALIDATION:** `PASS`  
-**MOTION_ENGINE_REGRESSION:** `PASS`  
-**BROWSER_QA:** `PASS` *(overflow medido con bolsa poblada en `evidence/chz-05-r1/`)*  
-**WHATSAPP_ADAPTER:** `IMPLEMENTED`  
+**Fase actual:** `CHZ-06` — SEO técnico y search readiness  
+**Estado `CHZ-05`:** `TECHNICALLY_ACCEPTED`  
+**Estado `CHZ-05-R1`:** `RATIFIED_PASS`  
+**Estado `CHZ-06`:** `IMPLEMENTED_AWAITING_AUDIT`  
+**SEO_TECHNICAL:** `IMPLEMENTED`  
+**SEO_VALIDATION:** `PASS`  
+**SEARCH_READINESS:** `PREPARED`  
+**INDEXING_STATUS:** `DISABLED`  
+**CANONICAL_STATUS:** `PENDING_OFFICIAL_DOMAIN`  
+**SITEMAP_STATUS:** `PENDING_OFFICIAL_DOMAIN`  
+**SEARCH_CONSOLE:** `NOT_CONFIGURED`  
+**PUBLICATION_READINESS:** `BLOCKED`  
+**SHOPPING_BAG:** `RUNTIME_VERIFIED_AND_RATIFIED`  
 **WHATSAPP_LIVE_CHANNEL:** `DISABLED_PENDING_CONFIGURATION`  
 **VISUAL_APPROVAL:** `PENDING_HUMAN_REVIEW`  
 **VISUAL_REFERENCE_FIDELITY:** `NOT_VERIFIABLE`  
 **ORIGINAL_SOURCE_VERIFICATION:** `NOT_VERIFIABLE`  
 **PRODUCTION_STATUS:** `NO_PUBLICABLE`  
-**CHZ-06:** `BLOCKED_PENDING_AUTHORIZATION`  
+**CHZ-07:** `BLOCKED_PENDING_AUTHORIZATION`  
 **Arquitectura vigente:** [`docs/ADR-002.md`](ADR-002.md)  
-**Rama Git:** `feat/chz-05-shopping-bag-whatsapp`  
-**SHA CHZ-03-R1 ratificado:** `b11eba732f6c08cc5e48ff400e3565065ec22e47`  
-**SHA CHZ-04 aceptado:** `f2513631bc62aa0cfe47c5844f134b0422725598`  
-**SHA documental auditoría CHZ-04:** `a614b8401d28730223a86424a00cec329a835f21`  
-**SHA implementación CHZ-05:** `0e348e2637b24b049ba739ed663f557a0c9cd9ca`  
-**SHA documental auditoría CHZ-05:** `7535b9592ba0de8a66117d4dabd608cc5d023266`
+**Rama Git:** `feat/chz-06-seo-search-readiness`  
+**SHA CHZ-05-R1 ratificado:** `1d371f9af6db3c56c7d8ac2037f5860906d822cb`  
+**SHA documental ratificación CHZ-05-R1:** `49488f67a01d833ad994f14fdcc4f5d918f2fe84`
 
 ---
 
@@ -36,28 +31,21 @@
 
 | Fase | Estado |
 |---|---|
-| `CHZ-03-R1` | `RATIFIED_PASS` |
-| `CHZ-04` | `TECHNICALLY_ACCEPTED` |
-| `CHZ-05` | `FAIL_REMEDIATION_REQUIRED` → remediación `CHZ-05-R1` |
-| `CHZ-05-R1` | `IMPLEMENTED_AWAITING_AUDIT` |
-| `CHZ-06` | `BLOCKED_PENDING_AUTHORIZATION` |
+| `CHZ-05-R1` | `RATIFIED_PASS` |
+| `CHZ-06` | `IMPLEMENTED_AWAITING_AUDIT` |
+| `CHZ-07` | `BLOCKED_PENDING_AUTHORIZATION` |
 
 ---
 
 ## 2. Informes
 
-- [`CHZ-04-AUDIT-REPORT.md`](CHZ-04-AUDIT-REPORT.md)
-- [`CHZ-04-FINAL-ACCEPTANCE.md`](CHZ-04-FINAL-ACCEPTANCE.md)
-- [`BAG-DATA-SPEC.md`](BAG-DATA-SPEC.md)
-- [`CHZ-05-IMPLEMENTATION-REPORT.md`](CHZ-05-IMPLEMENTATION-REPORT.md)
-- [`CHZ-05-ACCEPTANCE-MATRIX.md`](CHZ-05-ACCEPTANCE-MATRIX.md)
-- [`CHZ-05-INHERITED-FINDINGS.md`](CHZ-05-INHERITED-FINDINGS.md)
-- [`CHZ-05-AUDIT-REPORT.md`](CHZ-05-AUDIT-REPORT.md)
-- [`CHZ-05-FINAL-ACCEPTANCE.md`](CHZ-05-FINAL-ACCEPTANCE.md)
-- [`CHZ-05-R1-REPORT.md`](CHZ-05-R1-REPORT.md)
-- [`CHZ-05-R1-FINDINGS.md`](CHZ-05-R1-FINDINGS.md)
-- Evidencia histórica: `evidence/chz-05/`
-- Evidencia R1: `evidence/chz-05-r1/`
+- [`CHZ-05-R1-FINAL-RATIFICATION.md`](CHZ-05-R1-FINAL-RATIFICATION.md)
+- [`SEO-TECHNICAL-SPEC.md`](SEO-TECHNICAL-SPEC.md)
+- [`SEARCH-CONSOLE-SETUP.md`](SEARCH-CONSOLE-SETUP.md)
+- [`PUBLICATION-READINESS.md`](PUBLICATION-READINESS.md)
+- [`CHZ-06-IMPLEMENTATION-REPORT.md`](CHZ-06-IMPLEMENTATION-REPORT.md)
+- [`CHZ-06-ACCEPTANCE-MATRIX.md`](CHZ-06-ACCEPTANCE-MATRIX.md)
+- Evidencia: `evidence/chz-06/` (históricos `chz-05` y `chz-05-r1` conservados)
 
 ---
 
@@ -65,14 +53,15 @@
 
 | ID | Estado | Bloquea producción |
 |---|---|---|
-| `F00-01` / `AST-01` PDF catálogo | OPEN | Sí (textos y categorías) |
-| `AST-05` / `AST-06` fotografías | OPEN | Sí |
-| `DAT-01` WhatsApp | OPEN | Sí (canal en vivo) |
-| `DAT-05` vigencia promoción | OPEN | Sí |
-| `DAT-06` tallas y categorías ambiguas | OPEN | Sí |
+| `DAT-02` dominio oficial | OPEN | Sí (canonical/sitemap) |
+| `F00-01` / `AST-01` PDF | OPEN | Sí |
+| `AST-04`–`AST-06` logo y fotos | OPEN | Sí |
+| `DAT-01` WhatsApp | OPEN | Sí |
+| `DAT-04` legales | OPEN | Sí |
+| `F05-05` Fetch.failRequest | OPEN | No (CHZ-07) |
 
 ---
 
 ## 4. Siguiente acción
 
-Auditoría Antigravity de `CHZ-05-R1` (overflow de bolsa poblada). No merge, no push, no CHZ-06, no publicación.
+Auditoría Antigravity de `feat(chz-06): implement native SEO and search readiness controls`. No merge, no push, no indexación, no CHZ-07.

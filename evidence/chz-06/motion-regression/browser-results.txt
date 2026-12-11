@@ -1,0 +1,5 @@
+status=PASS
+init={"jsMotion":true,"status":"ready","attachedAttr":"true","attachedState":"true"}
+animOk=true
+gestureOk=true
+revealOk=true

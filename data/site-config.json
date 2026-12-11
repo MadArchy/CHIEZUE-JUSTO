@@ -1,0 +1,17 @@
+{
+  "siteName": "CHIEZUE",
+  "locale": "es-CO",
+  "language": "es",
+  "currency": "COP",
+  "siteUrl": null,
+  "environment": "development",
+  "indexingEnabled": false,
+  "publicationApproved": false,
+  "canonicalStatus": "PENDING_OFFICIAL_DOMAIN",
+  "sitemapStatus": "PENDING_OFFICIAL_DOMAIN",
+  "indexingStatus": "DISABLED",
+  "logoUrl": null,
+  "defaultSocialImage": null,
+  "socialProfiles": [],
+  "searchConsole": "NOT_CONFIGURED"
+}

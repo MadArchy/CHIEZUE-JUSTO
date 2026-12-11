@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "executed": 15,
+  "cases": [
+    {
+      "label": "canonical inválido",
+      "detected": true
+    },
+    {
+      "label": "canonical localhost",
+      "detected": true
+    },
+    {
+      "label": "canonical 127.0.0.1",
+      "detected": true
+    },
+    {
+      "label": "indexación sin dominio",
+      "detected": true
+    },
+    {
+      "label": "url duplicada sitemap",
+      "detected": true
+    },
+    {
+      "label": "bolsa en sitemap",
+      "detected": true
+    },
+    {
+      "label": "404 en sitemap",
+      "detected": true
+    },
+    {
+      "label": "json-ld offer inventada",
+      "detected": true
+    },
+    {
+      "label": "placeholder como imagen social",
+      "detected": true
+    },
+    {
+      "label": "title faltante",
+      "detected": true
+    },
+    {
+      "label": "title duplicado",
+      "detected": true
+    },
+    {
+      "label": "meta description faltante",
+      "detected": true
+    },
+    {
+      "label": "h1 inconsistente",
+      "detected": true
+    },
+    {
+      "label": "activación prematura indexación",
+      "detected": true
+    },
+    {
+      "label": "referencia editorial inexistente",
+      "detected": true
+    }
+  ],
+  "missing": []
+}

@@ -1,0 +1,42 @@
+{
+  "SEO_IMPLEMENTATION_STATUS": "PASS",
+  "SEO_VALIDATION_STATUS": "PASS",
+  "PUBLICATION_READINESS_STATUS": "BLOCKED",
+  "INDEXING_STATUS": "DISABLED",
+  "CANONICAL_STATUS": "PENDING_OFFICIAL_DOMAIN",
+  "SITEMAP_STATUS": "PENDING_OFFICIAL_DOMAIN",
+  "SEARCH_CONSOLE": "NOT_CONFIGURED",
+  "blocks": [
+    "OFFICIAL_DOMAIN",
+    "HUMAN_PUBLICATION_APPROVAL",
+    "INDEXING_DISABLED",
+    "ORIGINAL_REFERENCES",
+    "OFFICIAL_LOGO",
+    "WHATSAPP",
+    "LEGAL_POLICIES",
+    "SITEMAP_UNPUBLISHED",
+    "PLACEHOLDER_ASSETS"
+  ],
+  "publicDirectoryAllow": [
+    "index.html",
+    "joyeria.html",
+    "colecciones.html",
+    "bolsa.html",
+    "404.html",
+    "productos/",
+    "css/",
+    "js/",
+    "assets/",
+    "data/",
+    "robots.txt"
+  ],
+  "publicDirectoryDeny": [
+    ".git",
+    "docs/",
+    "tests/",
+    "evidence/",
+    "referencias/",
+    "scripts/",
+    "*.md"
+  ]
+}

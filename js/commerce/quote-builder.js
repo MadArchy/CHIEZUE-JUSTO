@@ -34,17 +34,24 @@ export function hydrateLines(items, products) {
       size: item.size,
     });
   }
-  return { lines, warnings, subtotal: subtotal(lines.map((line) => ({ unitPrice: line.unitPrice, quantity: line.quantity }))) };
+  return {
+    lines,
+    warnings,
+    subtotal: subtotal(lines.map((line) => ({ unitPrice: line.unitPrice, quantity: line.quantity }))),
+    regularSubtotal: subtotal(lines.map((line) => ({ unitPrice: line.regularPrice, quantity: line.quantity }))),
+  };
 }
 
 export function buildQuoteText(hydrated) {
   if (!hydrated.lines.length) return "";
   const rows = hydrated.lines.map((line, index) => {
     const amount = lineAmount(line.unitPrice, line.quantity);
+    const regularAmount = lineAmount(line.regularPrice, line.quantity);
     return `${index + 1}. ${line.name}
    Cantidad: ${line.quantity}
    Talla: por confirmar
-   Importe documental: ${formatCop(amount)} COP`;
+   Importe documental (lanzamiento, vigencia no confirmada): ${formatCop(amount)} COP
+   Importe regular documental (referencia, no es oferta vigente): ${formatCop(regularAmount)} COP`;
   });
   return `Hola, CHIEZUE.
 
@@ -52,7 +59,9 @@ Me gustaría solicitar una cotización de las siguientes piezas de la colección
 
 ${rows.join("\n\n")}
 
-Subtotal documental estimado: ${formatCop(hydrated.subtotal)} COP.
+Subtotal documental estimado (base lanzamiento): ${formatCop(hydrated.subtotal)} COP.
+Subtotal regular documental de referencia: ${formatCop(hydrated.regularSubtotal)} COP.
+La diferencia no se presenta como descuento vigente. promotionStatus permanece unconfirmed.
 
 Por favor, confirmar precios vigentes, tallas, disponibilidad y condiciones de entrega.
 

@@ -1,0 +1,5 @@
+# CHIEZUE — development / NO_PUBLICABLE
+# robots.txt no es control de acceso ni sustituye noindex.
+# Un Disallow puede impedir que el rastreador vea la meta robots.
+User-agent: *
+Disallow: /
