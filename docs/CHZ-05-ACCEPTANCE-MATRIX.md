@@ -2,6 +2,7 @@
 
 **SHA base aceptado:** `f2513631bc62aa0cfe47c5844f134b0422725598`  
 **SHA documental CHZ-04:** `a614b8401d28730223a86424a00cec329a835f21`  
+**SHA implementación CHZ-05:** `0e348e2637b24b049ba739ed663f557a0c9cd9ca`  
 **Rama:** `feat/chz-05-shopping-bag-whatsapp`
 
 | ID | Criterio | Estado | Evidencia |
