@@ -30,6 +30,9 @@ ehthumbs.db
 dist/
 build/
 coverage/
+.public-qa/
+.public-publish/
+evidence/chz-07/public-qa/
 
 # Binarios pesados no versionables
 *.mp4

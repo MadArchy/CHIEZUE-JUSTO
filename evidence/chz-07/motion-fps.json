@@ -1,0 +1,11 @@
+{
+  "fps": {
+    "samples": 90,
+    "avgFrameMs": 16.325555555588668,
+    "fps": 61.25365820446298,
+    "slowFrames": 0,
+    "p95": 16.700000000000273
+  },
+  "method": "rAF deltas during scene clicks",
+  "device": "headless Chrome desktop"
+}

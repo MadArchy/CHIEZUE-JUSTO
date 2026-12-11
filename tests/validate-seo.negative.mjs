@@ -37,7 +37,7 @@ function runValidator(mutate) {
   const result = spawnSync(process.execPath, [path.join(root, "tests/validate-seo.mjs")], {
     cwd: dir,
     encoding: "utf8",
-    env: { ...process.env, CHIEZUE_ROOT: dir },
+    env: { ...process.env, CHIEZUE_ROOT: dir, CHIEZUE_EVIDENCE_DIR: path.join(dir, "evidence-tmp") },
   });
   return { status: result.status, output: `${result.stdout}\n${result.stderr}` };
 }
@@ -72,7 +72,6 @@ const map404 = buildSitemapXml(validateSiteConfig({ ...siteRaw, siteUrl: "https:
 record("404 en sitemap", !map404.urls.some((u) => u.includes("404")));
 
 record("json-ld offer inventada", assertNoInventedCommerce({ offers: { "@type": "Offer", price: "1" } }).includes("offers") || assertNoInventedCommerce({ Offer: true }).length > 0);
-record("placeholder como imagen social", String(siteRaw.defaultSocialImage || "").includes("placeholder") === false && siteRaw.defaultSocialImage == null);
 
 const missingTitle = runValidator((dir) => {
   const file = path.join(dir, "index.html");
@@ -106,8 +105,60 @@ const indexingFile = runValidator((dir) => {
 });
 record("activación prematura indexación", indexingFile.status !== 0);
 
-const brokenLink = !fs.existsSync(path.join(root, "nuestro-oficio.html"));
-record("referencia editorial inexistente", brokenLink);
+const canonicalLive = runValidator((dir) => {
+  const file = path.join(dir, "index.html");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(
+    '<meta name="robots" content="noindex, nofollow" />',
+    '<link rel="canonical" href="https://example.test/" />\n    <meta name="robots" content="noindex, nofollow" />',
+  ));
+});
+record("canonical inválido en html", canonicalLive.status !== 0);
+
+const jsonLdMalformed = runValidator((dir) => {
+  const file = path.join(dir, "index.html");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(
+    "</head>",
+    '<script type="application/ld+json">{not-json</script></head>',
+  ));
+});
+record("json-ld malformado", jsonLdMalformed.status !== 0);
+
+const jsonLdOffer = runValidator((dir) => {
+  const file = path.join(dir, "productos/anillo-flor-de-frailejon.html");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(
+    "</head>",
+    '<script type="application/ld+json">{"@type":"Offer","price":"1"}</script></head>',
+  ));
+});
+record("oferta no autorizada json-ld", jsonLdOffer.status !== 0);
+
+const ogPlaceholder = runValidator((dir) => {
+  const file = path.join(dir, "index.html");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(
+    "</head>",
+    '<meta property="og:image" content="assets/images/productos/pieza.placeholder.svg" /></head>',
+  ));
+});
+record("placeholder como imagen social", ogPlaceholder.status !== 0);
+
+const robotsPermissive = runValidator((dir) => {
+  fs.writeFileSync(path.join(dir, "robots.txt"), "User-agent: *\nAllow: /\n");
+});
+record("robots.txt permisivo en desarrollo", robotsPermissive.status !== 0);
+
+const sitemapInconsistent = runValidator((dir) => {
+  fs.writeFileSync(path.join(dir, "sitemap.xml"), '<?xml version="1.0"?><urlset><url><loc>https://example.test/bolsa.html</loc></url></urlset>');
+});
+record("sitemap inconsistente", sitemapInconsistent.status !== 0);
+
+const brokenHref = runValidator((dir) => {
+  const file = path.join(dir, "index.html");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(
+    "</body>",
+    '<a href="pagina-inexistente-chz07.html">roto</a></body>',
+  ));
+});
+record("enlaces inexistentes", brokenHref.status !== 0);
 
 const executed = cases.filter((c) => c.detected).length;
 const required = [
@@ -121,11 +172,18 @@ const required = [
   "meta description faltante",
   "h1 inconsistente",
   "activación prematura indexación",
-  "referencia editorial inexistente",
+  "json-ld malformado",
+  "oferta no autorizada json-ld",
+  "placeholder como imagen social",
+  "robots.txt permisivo en desarrollo",
+  "sitemap inconsistente",
+  "enlaces inexistentes",
 ];
 const missing = required.filter((label) => !cases.find((c) => c.label === label && c.detected));
 const status = missing.length === 0 ? "PASS" : "FAIL";
-const out = path.join(root, "evidence", "chz-06");
+const out = process.env.CHIEZUE_EVIDENCE_DIR
+  ? path.resolve(process.env.CHIEZUE_EVIDENCE_DIR)
+  : path.join(root, "evidence", "chz-07");
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, "seo-negative-results.json"), JSON.stringify({ status, executed, cases, missing }, null, 2));
 try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* ignore */ }

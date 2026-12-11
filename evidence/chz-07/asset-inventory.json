@@ -1,0 +1,188 @@
+{
+  "generated": "2026-12-11T20:39:37.549Z",
+  "referenciasDirectory": false,
+  "ORIGINAL_SOURCE_VERIFICATION": "NOT_VERIFIABLE",
+  "VISUAL_REFERENCE_FIDELITY": "NOT_VERIFIABLE",
+  "VISUAL_APPROVAL": "PENDING_HUMAN_REVIEW",
+  "ASSET_COMPLETENESS_STATUS": "INCOMPLETE",
+  "expected": [
+    {
+      "id": "AST-01",
+      "rel": "referencias/catalogo-amanecer.pdf",
+      "format": "pdf",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-01"
+    },
+    {
+      "id": "AST-02",
+      "rel": "referencias/diseno-aprobado.png",
+      "format": "png",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-02"
+    },
+    {
+      "id": "AST-03a",
+      "rel": "referencias/video-referencia-01.mp4",
+      "format": "mp4",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-03"
+    },
+    {
+      "id": "AST-03b",
+      "rel": "referencias/video-referencia-02.mp4",
+      "format": "mp4",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-03"
+    },
+    {
+      "id": "AST-04",
+      "rel": "assets/icons/logo-chiezue.svg",
+      "format": "svg",
+      "rights": "oficial pendiente",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-04"
+    },
+    {
+      "id": "AST-04p",
+      "rel": "assets/icons/logo-chiezue.placeholder.svg",
+      "format": "svg",
+      "rights": "marcador NO PUBLICABLE",
+      "approval": "NOT_FOR_PRODUCTION",
+      "provenance": "placeholder de prototipo"
+    }
+  ],
+  "assets": [
+    {
+      "id": "AST-01",
+      "rel": "referencias/catalogo-amanecer.pdf",
+      "format": "pdf",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-01",
+      "exists": false,
+      "path": "referencias/catalogo-amanecer.pdf",
+      "bytes": 0,
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    {
+      "id": "AST-02",
+      "rel": "referencias/diseno-aprobado.png",
+      "format": "png",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-02",
+      "exists": false,
+      "path": "referencias/diseno-aprobado.png",
+      "bytes": 0,
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    {
+      "id": "AST-03a",
+      "rel": "referencias/video-referencia-01.mp4",
+      "format": "mp4",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-03",
+      "exists": false,
+      "path": "referencias/video-referencia-01.mp4",
+      "bytes": 0,
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    {
+      "id": "AST-03b",
+      "rel": "referencias/video-referencia-02.mp4",
+      "format": "mp4",
+      "rights": "no documentados en workspace",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-03",
+      "exists": false,
+      "path": "referencias/video-referencia-02.mp4",
+      "bytes": 0,
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    {
+      "id": "AST-04",
+      "rel": "assets/icons/logo-chiezue.svg",
+      "format": "svg",
+      "rights": "oficial pendiente",
+      "approval": "PENDING",
+      "provenance": "ASSET-MANIFEST AST-04",
+      "exists": false,
+      "path": "assets/icons/logo-chiezue.svg",
+      "bytes": 0,
+      "sha256": null,
+      "status": "ABSENT"
+    },
+    {
+      "id": "AST-04p",
+      "rel": "assets/icons/logo-chiezue.placeholder.svg",
+      "format": "svg",
+      "rights": "marcador NO PUBLICABLE",
+      "approval": "NOT_FOR_PRODUCTION",
+      "provenance": "placeholder de prototipo",
+      "exists": true,
+      "path": "assets/icons/logo-chiezue.placeholder.svg",
+      "bytes": 277,
+      "sha256": "f4a4aaee210a5e877f61ba240b405ec6798787ee6b250e69d74a5415f42f1901",
+      "status": "PLACEHOLDER_PRESENT"
+    }
+  ],
+  "placeholderImages": [
+    {
+      "path": "assets/icons/logo-chiezue.placeholder.svg",
+      "bytes": 277,
+      "sha256": "f4a4aaee210a5e877f61ba240b405ec6798787ee6b250e69d74a5415f42f1901",
+      "placeholder": true
+    },
+    {
+      "path": "assets/images/hero/anillo-espejo-de-laguna.placeholder.svg",
+      "bytes": 815,
+      "sha256": "05ece2d764e5cb11a7671bc51e87197b7e512f5adfbb1e7e02251b1a58cc75b6",
+      "placeholder": true
+    },
+    {
+      "path": "assets/images/hero/anillo-flor-de-frailejon.placeholder.svg",
+      "bytes": 1070,
+      "sha256": "aafee6eaca1da6e7c8a7c7b1621e584b907df4cac416797a0f4c21e5c332fb9a",
+      "placeholder": true
+    },
+    {
+      "path": "assets/images/hero/anillo-luna-llena.placeholder.svg",
+      "bytes": 726,
+      "sha256": "d83bf639f5c2e9413e4065c7712b73814e918f91b05d54db1c74500c8662a7d5",
+      "placeholder": true
+    },
+    {
+      "path": "assets/images/hero/dije-sol-de-sabana.placeholder.svg",
+      "bytes": 696,
+      "sha256": "4673f718c76273bf8fd04864d2cdd12d9187fa84315a2b6302e5a529397fd58e",
+      "placeholder": true
+    },
+    {
+      "path": "assets/images/hero/galeria-pieza.placeholder.svg",
+      "bytes": 289,
+      "sha256": "2c40097367b154dc0703ce619f197c6a3bad9ef8b2964cbca1a41a336379f51c",
+      "placeholder": true
+    },
+    {
+      "path": "assets/images/productos/pieza.placeholder.svg",
+      "bytes": 289,
+      "sha256": "2c40097367b154dc0703ce619f197c6a3bad9ef8b2964cbca1a41a336379f51c",
+      "placeholder": true
+    }
+  ],
+  "productImageStatus": {
+    "total": 22,
+    "placeholder": 22,
+    "official": 0
+  },
+  "limitation": "No se encontraron PDF, videos ni fotografías oficiales en ubicaciones autorizadas del workspace. No se descargaron archivos externos."
+}

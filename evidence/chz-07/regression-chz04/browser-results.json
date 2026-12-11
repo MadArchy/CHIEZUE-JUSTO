@@ -1,0 +1,132 @@
+{
+  "catalog": {
+    "cards": 22,
+    "visible": 22,
+    "families": 8,
+    "count": "22 piezas"
+  },
+  "search": {
+    "visible": [
+      "Anillo flor de frailejón"
+    ],
+    "count": "1 pieza"
+  },
+  "filtered": [
+    "Anillo flor de frailejón",
+    "Anillo flor de niebla",
+    "Anillo pétalo de alba"
+  ],
+  "empty": {
+    "emptyHidden": false,
+    "visible": 0
+  },
+  "reset": 22,
+  "sorted": [
+    181736,
+    181736,
+    182307
+  ],
+  "sortedDesc": [
+    619097,
+    439337,
+    429785
+  ],
+  "sortedName": [
+    "Anillo corteza y brillo",
+    "Anillo espejo de laguna",
+    "Anillo flor de frailejón"
+  ],
+  "range": [
+    {
+      "name": "Anillo espejo de laguna",
+      "launch": 406219
+    },
+    {
+      "name": "Anillo flor de frailejón",
+      "launch": 417568
+    },
+    {
+      "name": "Argolla sendero de piedra",
+      "launch": 429785
+    },
+    {
+      "name": "Argolla sendero dorada",
+      "launch": 429785
+    },
+    {
+      "name": "Dije ágata de niebla",
+      "launch": 439337
+    },
+    {
+      "name": "Dije sol de páramo",
+      "launch": 421132
+    },
+    {
+      "name": "Dije sol de sabana",
+      "launch": 421132
+    }
+  ],
+  "xss": {
+    "visible": 0,
+    "injected": false
+  },
+  "resetUrl": {
+    "href": "http://127.0.0.1:4173/joyeria.html?utm_source=audit",
+    "family": null,
+    "utm": "audit"
+  },
+  "product": {
+    "h1": "Anillo flor de frailejón",
+    "launch": true,
+    "regular": true,
+    "galleryDisabled": true,
+    "related": 3,
+    "viewport": 1440
+  },
+  "missingPages": [],
+  "familiesPage": 8,
+  "hero": {
+    "href": "productos/anillo-flor-de-frailejon.html",
+    "name": "Anillo flor de frailejón",
+    "status": "ready",
+    "jsMotion": true
+  },
+  "overflow": [
+    {
+      "w": 360,
+      "overflowX": false
+    },
+    {
+      "w": 390,
+      "overflowX": false
+    },
+    {
+      "w": 430,
+      "overflowX": false
+    },
+    {
+      "w": 768,
+      "overflowX": false
+    },
+    {
+      "w": 1024,
+      "overflowX": false
+    },
+    {
+      "w": 1440,
+      "overflowX": false
+    },
+    {
+      "w": 1920,
+      "overflowX": false
+    }
+  ],
+  "menu": {
+    "opened": true,
+    "closed": true,
+    "focus": true
+  },
+  "consoleErrors": [],
+  "failed": 0,
+  "status": "PASS"
+}

@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "http": {
+    "index.html": 200,
+    "joyeria.html": 200,
+    "colecciones.html": 200,
+    "bolsa.html": 200,
+    "404.html": 200,
+    "productos/anillo-flor-de-frailejon.html": 200,
+    "productos/anillo-flor-de-niebla.html": 200,
+    "productos/anillo-petalo-de-alba.html": 200,
+    "productos/aretes-topitos-flor-de-alba.html": 200,
+    "productos/aretes-espiral-de-agua.html": 200,
+    "productos/candongas-espiral-de-agua-grande.html": 200,
+    "productos/peces-corriente-de-montana.html": 200,
+    "productos/peces-corriente-de-montana-dorados.html": 200,
+    "productos/dije-brisa-del-bosque.html": 200,
+    "productos/hojas-monstera-dorada.html": 200,
+    "productos/brazalete-jardin-de-plata.html": 200,
+    "productos/dije-sol-de-paramo.html": 200,
+    "productos/dije-sol-de-sabana.html": 200,
+    "productos/dije-agata-de-niebla.html": 200,
+    "productos/anillo-luna-llena.html": 200,
+    "productos/anillo-espejo-de-laguna.html": 200,
+    "productos/argolla-corteza-serena.html": 200,
+    "productos/argolla-horizonte.html": 200,
+    "productos/anillo-corteza-y-brillo.html": 200,
+    "productos/argolla-sendero-de-piedra.html": 200,
+    "productos/argolla-surco-de-agua.html": 200,
+    "productos/argolla-sendero-dorada.html": 200,
+    "missing": 404
+  },
+  "motion": {
+    "jsMotion": true,
+    "status": "ready",
+    "attached": "true",
+    "scenes": 1,
+    "waapi": true,
+    "visibility": "visible",
+    "productOpacity": "1"
+  },
+  "sceneAfter": [
+    {
+      "scene": "frailejon",
+      "name": "Anillo flor de frailejón",
+      "opacity": "1"
+    },
+    {
+      "scene": "laguna",
+      "name": "Anillo espejo de laguna",
+      "opacity": "1"
+    },
+    {
+      "scene": "luna",
+      "name": "Anillo luna llena",
+      "opacity": "1"
+    },
+    {
+      "scene": "sol",
+      "name": "Dije sol de sabana",
+      "opacity": "1"
+    }
+  ],
+  "drawer": {
+    "open": true,
+    "count": "1"
+  },
+  "search": {
+    "visible": 6,
+    "emptyHidden": true
+  },
+  "emptySearch": true,
+  "caseA": {
+    "sub": "Subtotal documental estimado (base lanzamiento): $ 807.210",
+    "regular": "Subtotal regular documental de referencia: $ 906.977. No es una oferta vigente.",
+    "wa": null,
+    "disabled": "true",
+    "quote": "Hola, CHIEZUE.\n\nMe gustaría solicitar una cotización de las siguientes piezas de la colección Amanecer:\n\n1. Anillo flor de frailejón\n   Cantidad: 1\n   Talla: por confirmar\n   Importe documental (lanzamiento, vigencia no confirmada): $ 417.568 COP\n   Importe regular documental (referencia, no es oferta vigente): $ 469.177 COP\n\n2. Anillo luna llena\n   Cantidad: 1\n   Talla: por confirmar\n   Importe documental (lanzamiento, vigencia no confirmada): $ 389.642 COP\n   Importe regular documental (referencia, no es oferta vigente): $ 437.800 COP\n\nSubtotal documental estimado (base lanzamiento): $ 807.210 COP.\nSubtotal regular documental de referencia: $ 906.977 COP.\nLa diferencia no se presenta como descuento vigente. promotionStatus permanece unconfirmed.\n\nPor favor, confirmar precios vigentes, tallas, disponibilidad y condiciones de entrega.\n\nEsta solicitud no equivale a una compra ni garantiza stock."
+  },
+  "caseB": "Subtotal documental estimado (base lanzamiento): $ 1.224.778",
+  "caseC": "Subtotal documental estimado (base lanzamiento): $ 389.642",
+  "caseD": "Sin subtotal. La selección está vacía.",
+  "overflow": [
+    {
+      "w": 360,
+      "h": 800,
+      "doc": {
+        "cw": 360,
+        "sw": 360
+      },
+      "hits": [],
+      "overflowX": false
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "doc": {
+        "cw": 390,
+        "sw": 390
+      },
+      "hits": [],
+      "overflowX": false
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "doc": {
+        "cw": 430,
+        "sw": 430
+      },
+      "hits": [],
+      "overflowX": false
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "doc": {
+        "cw": 753,
+        "sw": 753
+      },
+      "hits": [],
+      "overflowX": false
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "doc": {
+        "cw": 1009,
+        "sw": 1009
+      },
+      "hits": [],
+      "overflowX": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "doc": {
+        "cw": 1425,
+        "sw": 1425
+      },
+      "hits": [],
+      "overflowX": false
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "doc": {
+        "cw": 1905,
+        "sw": 1905
+      },
+      "hits": [],
+      "overflowX": false
+    }
+  ],
+  "reduced": true,
+  "navOpen": true,
+  "navClosed": true,
+  "a11y": {
+    "skip": true,
+    "h1": 1,
+    "searchLabel": false,
+    "altLogo": "CHIEZUE"
+  },
+  "visibilityCdp": {
+    "attempted": true,
+    "changed": true,
+    "method": "Page.setWebLifecycleState",
+    "error": null,
+    "hiddenState": "hidden"
+  },
+  "visibilitySynthetic": {
+    "before": "hidden",
+    "dispatched": true,
+    "after": "hidden",
+    "note": "Evento sintético no cambia document.visibilityState"
+  },
+  "fetchFailBag": {
+    "sub": "Sin subtotal. El catálogo no está disponible.",
+    "quote": "No hay solicitud para copiar. Agregue piezas desde el catálogo.",
+    "wa": null,
+    "note": "No fue posible cargar el catálogo. No se confirman importes ni se habilita cotización."
+  },
+  "fetchFailScenes": {
+    "motion": "ready",
+    "h1": "Amanecer",
+    "nav": true
+  },
+  "PHYSICAL_DEVICE_QA": "PENDING_HUMAN_TESTING",
+  "inputEmulation": "viewport + keyboard CDP, not a physical device"
+}

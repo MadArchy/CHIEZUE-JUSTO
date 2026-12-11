@@ -3,7 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = process.env.CHIEZUE_ROOT
+  ? path.resolve(process.env.CHIEZUE_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rootPrefix = root.endsWith(path.sep) ? root : `${root}${path.sep}`;
 const port = Number(process.env.PORT || 4173);
 
@@ -55,7 +57,15 @@ const server = http.createServer((req, res) => {
         send(res, 500, "Error");
         return;
       }
-      send(res, 200, data, { "Content-Type": types[ext] || "application/octet-stream" });
+      const headers = { "Content-Type": types[ext] || "application/octet-stream" };
+      if (process.env.CHIEZUE_SECURITY_HEADERS === "1") {
+        headers["X-Content-Type-Options"] = "nosniff";
+        headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+        headers["X-Frame-Options"] = "DENY";
+        headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+        headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+      }
+      send(res, 200, data, headers);
     });
   });
 });

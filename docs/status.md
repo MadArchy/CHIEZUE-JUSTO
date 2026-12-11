@@ -1,29 +1,39 @@
 # Estado del Proyecto — CHIEZUE
 
 **Última actualización:** 2026-12-11  
-**Fase actual:** `CHZ-06` — SEO técnico y search readiness  
-**Estado `CHZ-05`:** `TECHNICALLY_ACCEPTED`  
-**Estado `CHZ-05-R1`:** `RATIFIED_PASS`  
-**Estado `CHZ-06`:** `IMPLEMENTED_AWAITING_AUDIT`  
-**SEO_TECHNICAL:** `IMPLEMENTED`  
-**SEO_VALIDATION:** `PASS`  
-**SEARCH_READINESS:** `PREPARED`  
+**Fase actual:** `CHZ-07` — QA integral, seguridad, rendimiento y empaquetado  
+**Estado `CHZ-06`:** `TECHNICALLY_ACCEPTED`  
+**Estado `CHZ-07`:** `IMPLEMENTED_AWAITING_AUDIT`  
+**TECHNICAL_QA:** `PASS`  
+**SECURITY_VALIDATION:** `PASS`  
+**PUBLIC_PACKAGE_QA:** `PASS`  
+**PUBLICATION_GUARD:** `HARDENED`  
+**PERFORMANCE_VALIDATION:** `MEASURED`  
+**MOTION_FPS_VALIDATION:** `PASS` *(laboratorio Chrome headless)*  
+**VISIBILITYCHANGE_VALIDATION:** `PASS_WITH_LIMITATION`  
+**ACCESSIBILITY_VALIDATION:** `PARTIAL` *(auto + notas; sin claim WCAG completo)*  
+**PHYSICAL_DEVICE_QA:** `PENDING_HUMAN_TESTING`  
+**ASSET_COMPLETENESS:** `INCOMPLETE`  
+**CATALOG_REGRESSION:** `PASS`  
+**SHOPPING_BAG_REGRESSION:** `PASS`  
+**MOTION_ENGINE_REGRESSION:** `PASS`  
+**SEO_REGRESSION:** `PASS`  
 **INDEXING_STATUS:** `DISABLED`  
 **CANONICAL_STATUS:** `PENDING_OFFICIAL_DOMAIN`  
 **SITEMAP_STATUS:** `PENDING_OFFICIAL_DOMAIN`  
 **SEARCH_CONSOLE:** `NOT_CONFIGURED`  
-**PUBLICATION_READINESS:** `BLOCKED`  
-**SHOPPING_BAG:** `RUNTIME_VERIFIED_AND_RATIFIED`  
+**OFFICIAL_DOMAIN:** `PENDING`  
 **WHATSAPP_LIVE_CHANNEL:** `DISABLED_PENDING_CONFIGURATION`  
 **VISUAL_APPROVAL:** `PENDING_HUMAN_REVIEW`  
 **VISUAL_REFERENCE_FIDELITY:** `NOT_VERIFIABLE`  
 **ORIGINAL_SOURCE_VERIFICATION:** `NOT_VERIFIABLE`  
+**PUBLICATION_READINESS:** `BLOCKED`  
 **PRODUCTION_STATUS:** `NO_PUBLICABLE`  
-**CHZ-07:** `BLOCKED_PENDING_AUTHORIZATION`  
+**CHZ-08:** `BLOCKED_PENDING_AUDIT_AND_AUTHORIZATION`  
 **Arquitectura vigente:** [`docs/ADR-002.md`](ADR-002.md)  
-**Rama Git:** `feat/chz-06-seo-search-readiness`  
-**SHA CHZ-05-R1 ratificado:** `1d371f9af6db3c56c7d8ac2037f5860906d822cb`  
-**SHA documental ratificación CHZ-05-R1:** `49488f67a01d833ad994f14fdcc4f5d918f2fe84`
+**Rama Git:** `feat/chz-07-integral-qa-security-performance`  
+**SHA CHZ-06 ratificado:** `cd882c1c34f553d7daeb347b7631e677fd8f88c2`  
+**SHA documental CHZ-06:** `4abba8f16e0039dc9f3d4a6713203da0439fd19e`
 
 ---
 
@@ -32,20 +42,23 @@
 | Fase | Estado |
 |---|---|
 | `CHZ-05-R1` | `RATIFIED_PASS` |
-| `CHZ-06` | `IMPLEMENTED_AWAITING_AUDIT` |
-| `CHZ-07` | `BLOCKED_PENDING_AUTHORIZATION` |
+| `CHZ-06` | `TECHNICALLY_ACCEPTED` |
+| `CHZ-07` | `IMPLEMENTED_AWAITING_AUDIT` |
+| `CHZ-08` | `BLOCKED_PENDING_AUDIT_AND_AUTHORIZATION` |
 
 ---
 
 ## 2. Informes
 
-- [`CHZ-05-R1-FINAL-RATIFICATION.md`](CHZ-05-R1-FINAL-RATIFICATION.md)
-- [`SEO-TECHNICAL-SPEC.md`](SEO-TECHNICAL-SPEC.md)
-- [`SEARCH-CONSOLE-SETUP.md`](SEARCH-CONSOLE-SETUP.md)
-- [`PUBLICATION-READINESS.md`](PUBLICATION-READINESS.md)
-- [`CHZ-06-IMPLEMENTATION-REPORT.md`](CHZ-06-IMPLEMENTATION-REPORT.md)
-- [`CHZ-06-ACCEPTANCE-MATRIX.md`](CHZ-06-ACCEPTANCE-MATRIX.md)
-- Evidencia: `evidence/chz-06/` (históricos `chz-05` y `chz-05-r1` conservados)
+- [`CHZ-07-IMPLEMENTATION-REPORT.md`](CHZ-07-IMPLEMENTATION-REPORT.md)
+- [`CHZ-07-ACCEPTANCE-MATRIX.md`](CHZ-07-ACCEPTANCE-MATRIX.md)
+- [`CHZ-07-SECURITY-REPORT.md`](CHZ-07-SECURITY-REPORT.md)
+- [`CHZ-07-PERFORMANCE-REPORT.md`](CHZ-07-PERFORMANCE-REPORT.md)
+- [`CHZ-07-REGRESSION-REPORT.md`](CHZ-07-REGRESSION-REPORT.md)
+- [`PUBLIC-PACKAGE-SPEC.md`](PUBLIC-PACKAGE-SPEC.md)
+- [`VISUAL-REVIEW-CHECKLIST.md`](VISUAL-REVIEW-CHECKLIST.md)
+- [`PHYSICAL-DEVICE-QA.md`](PHYSICAL-DEVICE-QA.md)
+- Evidencia: `evidence/chz-07/` (históricos conservados)
 
 ---
 
@@ -53,15 +66,17 @@
 
 | ID | Estado | Bloquea producción |
 |---|---|---|
-| `DAT-02` dominio oficial | OPEN | Sí (canonical/sitemap) |
+| `DAT-02` dominio oficial | OPEN | Sí |
 | `F00-01` / `AST-01` PDF | OPEN | Sí |
 | `AST-04`–`AST-06` logo y fotos | OPEN | Sí |
 | `DAT-01` WhatsApp | OPEN | Sí |
 | `DAT-04` legales | OPEN | Sí |
-| `F05-05` Fetch.failRequest | OPEN | No (CHZ-07) |
+| `DAT-05` vigencia promocional | OPEN | Sí |
+| Aprobación visual humana | OPEN | Sí |
+| QA dispositivos físicos | OPEN | No para QA técnico de laboratorio |
 
 ---
 
 ## 4. Siguiente acción
 
-Auditoría Antigravity de `feat(chz-06): implement native SEO and search readiness controls`. No merge, no push, no indexación, no CHZ-07.
+Auditoría Antigravity de CHZ-07. No merge, no push, no indexación, no CHZ-08, no `AUTHORIZE_CHZ_PRODUCTION_DEPLOY`.

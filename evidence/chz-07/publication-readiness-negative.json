@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "label": "estado real BLOCKED",
+      "detected": true
+    },
+    {
+      "label": "dominio válido sin autorización",
+      "detected": true
+    },
+    {
+      "label": "autorización sin dominio",
+      "detected": true
+    },
+    {
+      "label": "whatsapp inconsistente",
+      "detected": true
+    },
+    {
+      "label": "promoción no confirmada como vigente",
+      "detected": true
+    },
+    {
+      "label": "logo inexistente",
+      "detected": true
+    },
+    {
+      "label": "activo declarado aprobado inexistente",
+      "detected": true
+    },
+    {
+      "label": "QA pendiente",
+      "detected": true
+    },
+    {
+      "label": "aprobación visual ausente",
+      "detected": true
+    },
+    {
+      "label": "indexación prematura",
+      "detected": true
+    },
+    {
+      "label": "evidencia de otra versión",
+      "detected": true
+    },
+    {
+      "label": "placeholder presentado como fotografía oficial",
+      "detected": true
+    },
+    {
+      "label": "configuración legal incompleta",
+      "detected": true
+    },
+    {
+      "label": "configuración sintética READY aislada",
+      "detected": true
+    },
+    {
+      "label": "publish rechaza proyecto real BLOCKED",
+      "detected": true
+    },
+    {
+      "label": "proyecto real permanece BLOCKED",
+      "detected": true
+    }
+  ],
+  "missing": [],
+  "liveBlocks": [
+    "OFFICIAL_DOMAIN",
+    "HUMAN_PUBLICATION_APPROVAL",
+    "VISUAL_APPROVAL",
+    "CHZ-07_INCOMPLETE",
+    "QA_INCOMPLETE",
+    "WHATSAPP",
+    "OFFICIAL_PHOTOGRAPHY",
+    "OFFICIAL_LOGO",
+    "ORIGINAL_REFERENCES",
+    "LEGAL_POLICIES",
+    "PLACEHOLDER_ASSETS"
+  ],
+  "syntheticStatus": "READY",
+  "syntheticIsolated": true
+}

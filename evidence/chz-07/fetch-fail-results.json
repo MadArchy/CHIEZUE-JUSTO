@@ -1,0 +1,14 @@
+{
+  "bag": {
+    "sub": "Sin subtotal. El catálogo no está disponible.",
+    "quote": "No hay solicitud para copiar. Agregue piezas desde el catálogo.",
+    "wa": null,
+    "note": "No fue posible cargar el catálogo. No se confirman importes ni se habilita cotización."
+  },
+  "scenes": {
+    "motion": "ready",
+    "h1": "Amanecer",
+    "nav": true
+  },
+  "induced": true
+}

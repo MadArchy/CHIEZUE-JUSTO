@@ -16,8 +16,8 @@
 | `CHZ-03` | Motion Engine 1.0 | Cursor | `feat/chz-03-native-motion-engine` | `js/motion/*`, transiciones, parallax, gestos, reveal | `AUTHORIZE_CHZ_03_NATIVE_MOTION_ENGINE_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` (`CHZ-03-R1` `RATIFIED_PASS`) |
 | `CHZ-04` | Catálogo y fichas | Cursor | `feat/chz-04-commercial-catalog` | 22 HTML + `products.json` | `AUTHORIZE_CHZ_04_COMMERCIAL_CATALOG_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` |
 | `CHZ-05` | Bolsa y WhatsApp | Cursor | `feat/chz-05-shopping-bag-whatsapp` | Bolsa local, wa.me deshabilitado | `AUTHORIZE_CHZ_05_SHOPPING_BAG_AND_WHATSAPP_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` (`CHZ-05-R1` `RATIFIED_PASS`) |
-| `CHZ-06` | SEO y search readiness | Cursor | `feat/chz-06-seo-search-readiness` | metadatos, noindex, sitemap condicionado | `AUTHORIZE_CHZ_06_SEO_AND_SEARCH_READINESS_IMPLEMENTATION` | `IMPLEMENTED_AWAITING_AUDIT` |
-| `CHZ-07` | Pruebas integrales y seguridad | Antigravity + Cursor | `feat/chz-07-qa` | QA A01–A12, WCAG | Pendiente | `PLANNED` |
+| `CHZ-06` | SEO y search readiness | Cursor | `feat/chz-06-seo-search-readiness` | metadatos, noindex, sitemap condicionado | `AUTHORIZE_CHZ_06_SEO_AND_SEARCH_READINESS_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` |
+| `CHZ-07` | Pruebas integrales y seguridad | Antigravity + Cursor | `feat/chz-07-integral-qa-security-performance` | QA integral, guard, paquete público | `AUTHORIZE_CHZ_07_INTEGRAL_QA_SECURITY_AND_PERFORMANCE` | `IMPLEMENTED_AWAITING_AUDIT` |
 | `CHZ-08` | Publicación | Humano + Cursor | `feat/chz-08-release` | HTTPS, GO/NO-GO | `AUTHORIZE_CHZ_PRODUCTION_DEPLOY` | `PLANNED` |
 | `CHZ-09` | Google y redes | Humano + Antigravity | — | Search Console, perfiles | Autorización humana | `PLANNED` |
 | `CHZ-10` | Administración y ampliaciones | Humano | — | Opcional post-MVP | ADR independiente | `PLANNED` |

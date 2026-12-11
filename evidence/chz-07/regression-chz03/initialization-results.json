@@ -1,0 +1,31 @@
+{
+  "runtime": {
+    "init": {
+      "jsMotion": true,
+      "status": "ready",
+      "attachedAttr": "true",
+      "attachedState": "true"
+    },
+    "animationSample": {
+      "mid": {
+        "transitioning": true,
+        "animations": [
+          {
+            "playState": "running"
+          }
+        ],
+        "opacity": "0.0318152",
+        "layerAnims": 1
+      },
+      "end": {
+        "transitioning": false,
+        "leftover": 0,
+        "opacity": "1",
+        "transform": "none",
+        "name": "Anillo espejo de laguna"
+      }
+    },
+    "animOk": true,
+    "initOk": true
+  }
+}

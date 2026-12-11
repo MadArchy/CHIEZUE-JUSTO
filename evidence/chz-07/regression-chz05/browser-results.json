@@ -1,0 +1,141 @@
+{
+  "empty": {
+    "count": true,
+    "copyDisabled": true,
+    "wa": "true",
+    "viewport": 1440
+  },
+  "afterCatalogAdd": {
+    "count": "1",
+    "open": true,
+    "sub": "Subtotal documental: $ 417.568"
+  },
+  "afterEsc": {
+    "open": false,
+    "focus": false
+  },
+  "menuVsBag": {
+    "navOpen": true,
+    "bagOpen": false
+  },
+  "pageState": {
+    "lines": 2,
+    "sub": "Subtotal documental estimado (base lanzamiento): $ 807.210",
+    "quote": true,
+    "waDisabled": "true"
+  },
+  "productViewport": 1440,
+  "inc": "3",
+  "copy": true,
+  "copyResult": "No fue posible copiar. Seleccione el texto de la solicitud.",
+  "copyStatus": "NOT VERIFIABLE",
+  "tabSync": {
+    "before": "2",
+    "after": "3",
+    "changed": true
+  },
+  "cleared": 0,
+  "persistedEmpty": 0,
+  "overflow": [
+    {
+      "w": 360,
+      "h": 800,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflowX": false,
+      "lines": 4,
+      "lineOverflow": false
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "lines": 4,
+      "lineOverflow": false
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "overflowX": false,
+      "lines": 4,
+      "lineOverflow": false
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "overflowX": false,
+      "lines": 4,
+      "lineOverflow": false
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "scrollWidth": 1009,
+      "clientWidth": 1009,
+      "overflowX": false,
+      "lines": 4,
+      "lineOverflow": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "overflowX": false,
+      "lines": 4,
+      "lineOverflow": false
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "scrollWidth": 1905,
+      "clientWidth": 1905,
+      "overflowX": false,
+      "lines": 4,
+      "lineOverflow": false
+    }
+  ],
+  "drawerMobile": {
+    "open": true,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "overflowX": false,
+    "lineOverflow": false,
+    "innerWidth": 360
+  },
+  "drawerDesktop": {
+    "open": true,
+    "scrollWidth": 433,
+    "clientWidth": 433,
+    "overflowX": false,
+    "lineOverflow": false,
+    "innerWidth": 1440
+  },
+  "motion": {
+    "jsMotion": true,
+    "status": "ready",
+    "attached": "true",
+    "scenes": 1
+  },
+  "reduced": {
+    "status": "ready",
+    "reduced": true
+  },
+  "consoleErrors": [],
+  "failed": 0,
+  "status": "PASS",
+  "viewports": {
+    "bag-empty-desktop.png": "1440x900",
+    "bag-drawer-desktop.png": "1440x900",
+    "bag-drawer-mobile.png": "390x844",
+    "bag-page-desktop.png": "1440x900",
+    "bag-page-mobile.png": "390x844",
+    "product-desktop-corrected.png": "1440x900"
+  }
+}

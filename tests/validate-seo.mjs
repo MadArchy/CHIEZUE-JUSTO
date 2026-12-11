@@ -12,7 +12,9 @@ const root = process.env.CHIEZUE_ROOT
   ? path.resolve(process.env.CHIEZUE_ROOT)
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
-const evidenceDir = path.join(root, "evidence", "chz-06");
+const evidenceDir = process.env.CHIEZUE_EVIDENCE_DIR
+  ? path.resolve(process.env.CHIEZUE_EVIDENCE_DIR)
+  : path.join(root, "evidence", "chz-06");
 fs.mkdirSync(evidenceDir, { recursive: true });
 
 function check(label, cond) {
@@ -55,8 +57,27 @@ for (const file of htmlFiles) {
   check(`${file} no canonical`, !canonical);
   check(`${file} og`, og);
   check(`${file} no og:image`, !ogImage);
+  check(`${file} no placeholder og:image`, !/og:image"[^>]*placeholder/i.test(html));
   check(`${file} no json-ld live`, !jsonLd);
   check(`${file} no localhost`, !localhost);
+  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      JSON.parse(match[1]);
+    } catch {
+      check(`${file} json-ld malformado`, false);
+    }
+    check(`${file} json-ld no Offer`, !/"Offer"/i.test(match[1]));
+  }
+  const hrefs = [...html.matchAll(/href="([^"#?]+)"/g)].map((m) => m[1]);
+  for (const href of hrefs) {
+    if (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("#")) continue;
+    if (!href.endsWith(".html")) continue;
+    const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pending = new RegExp(`href="${escaped}"[^>]*(aria-disabled="true"|data-pending-page=)`);
+    if (pending.test(html)) continue;
+    const target = path.normalize(path.join(root, path.dirname(file), href));
+    if (!fs.existsSync(target)) check(`${file} broken ${href}`, false);
+  }
   titles.push(title);
   const expected = inventory.find((p) => p.file === file);
   if (expected?.h1) check(`${file} h1 match`, h1 === expected.h1);
@@ -73,6 +94,7 @@ check("no Offer in product html", !/Offer|InStock|AggregateRating/.test(product)
 const robotsTxt = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
 check("robots disallow all", /Disallow:\s*\//.test(robotsTxt));
 check("robots not production allow", !/Allow:\s*\//.test(robotsTxt.split("Disallow")[0]));
+check("robots not permissive dev", config.environment !== "development" || !/Allow:\s*\//.test(robotsTxt));
 
 check("no sitemap.xml published", !fs.existsSync(path.join(root, "sitemap.xml")));
 const sitemapLive = buildSitemapXml(config, inventory);

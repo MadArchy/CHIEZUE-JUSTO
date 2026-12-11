@@ -1,0 +1,12 @@
+{
+  "automated": {
+    "skip": true,
+    "h1": 1,
+    "searchLabel": false,
+    "altLogo": "CHIEZUE"
+  },
+  "manualRequired": true,
+  "WCAG_CLAIM": "NOT CLAIMED via automation",
+  "keyboardEscapeNav": true,
+  "reducedMotionEmulated": true
+}

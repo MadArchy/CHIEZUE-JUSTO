@@ -152,15 +152,22 @@ export async function initBag({ controller } = {}) {
     const wa = document.querySelector("[data-whatsapp-link]");
     const emptyActions = document.querySelector("[data-bag-empty-actions]");
     const quote = data.lines.length && !catalogFailed ? buildQuoteText(data) : "";
-    if (sub) sub.textContent = data.lines.length ? `Subtotal documental estimado (base lanzamiento): ${formatCop(data.subtotal)}` : "Sin subtotal. La selección está vacía.";
+    if (sub) {
+      if (catalogFailed) sub.textContent = "Sin subtotal. El catálogo no está disponible.";
+      else sub.textContent = data.lines.length ? `Subtotal documental estimado (base lanzamiento): ${formatCop(data.subtotal)}` : "Sin subtotal. La selección está vacía.";
+    }
     const regular = document.querySelector("[data-bag-page-regular]");
     if (regular) {
-      regular.textContent = data.lines.length
-        ? `Subtotal regular documental de referencia: ${formatCop(data.regularSubtotal)}. No es una oferta vigente.`
-        : "";
+      regular.textContent = catalogFailed || !data.lines.length
+        ? ""
+        : `Subtotal regular documental de referencia: ${formatCop(data.regularSubtotal)}. No es una oferta vigente.`;
     }
     const pageNote = document.querySelector("[data-bag-page-note]");
-    if (pageNote) pageNote.textContent = config.priceDisclaimer || "";
+    if (pageNote) {
+      pageNote.textContent = catalogFailed
+        ? "No fue posible cargar el catálogo. No se confirman importes ni se habilita cotización."
+        : (config.priceDisclaimer || "");
+    }
     if (preview) preview.textContent = quote || "No hay solicitud para copiar. Agregue piezas desde el catálogo.";
     if (copyBtn) copyBtn.disabled = !quote;
     if (emptyActions) emptyActions.hidden = data.lines.length > 0;

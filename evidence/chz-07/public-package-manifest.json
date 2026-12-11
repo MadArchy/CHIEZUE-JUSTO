@@ -1,0 +1,378 @@
+{
+  "mode": "qa",
+  "generated": "local-only",
+  "fileCount": 74,
+  "files": [
+    {
+      "file": "404.html",
+      "bytes": 4567,
+      "sha256": "5239cc541ac4f4480dc0d4b4c3ea71f48ed647481e8485e6821d462da90bb19b"
+    },
+    {
+      "file": "assets/fonts/LICENSES.txt",
+      "bytes": 507,
+      "sha256": "511a05f4ea4e811453b2a471dba74e63a9c24e6002a04b3e37d4966a03f9a38b"
+    },
+    {
+      "file": "assets/fonts/cormorant-garamond-latin-400-italic.woff2",
+      "bytes": 21612,
+      "sha256": "effe3ef07d4e0d249d837344e70bdf50fc94ccc44870b02103dad9a75d4e003f"
+    },
+    {
+      "file": "assets/fonts/cormorant-garamond-latin-400.woff2",
+      "bytes": 20648,
+      "sha256": "a9ff7df676353c21f7159a220f19b7d60b53910351ae822322b5280f30664acf"
+    },
+    {
+      "file": "assets/fonts/cormorant-garamond-latin-500.woff2",
+      "bytes": 20940,
+      "sha256": "991c8aba7707066e8d0f351d53a4eedee3b5f00d1db335d9a2ee39903b4b0c8c"
+    },
+    {
+      "file": "assets/fonts/cormorant-garamond-latin-600.woff2",
+      "bytes": 21012,
+      "sha256": "066ec1ac2852906b7e7253ee3c129e0efd2343d8671712db064502f03228ccb0"
+    },
+    {
+      "file": "assets/fonts/manrope-latin-400.woff2",
+      "bytes": 14136,
+      "sha256": "87b933c1d28d9192885d290d1bbef9958dbc346cf05658d5468776c6d1c99e7f"
+    },
+    {
+      "file": "assets/fonts/manrope-latin-500.woff2",
+      "bytes": 14068,
+      "sha256": "43974f76e756e6e5c6bb6e260c493c87eee0be51fc860be66c7b61da5a14046d"
+    },
+    {
+      "file": "assets/fonts/manrope-latin-600.woff2",
+      "bytes": 14152,
+      "sha256": "4b52f2bf3d110469312cbedd409316b145c19be8cb792a17fa6ba91a91ebb23e"
+    },
+    {
+      "file": "assets/icons/logo-chiezue.placeholder.svg",
+      "bytes": 277,
+      "sha256": "f4a4aaee210a5e877f61ba240b405ec6798787ee6b250e69d74a5415f42f1901"
+    },
+    {
+      "file": "assets/images/hero/anillo-espejo-de-laguna.placeholder.svg",
+      "bytes": 815,
+      "sha256": "05ece2d764e5cb11a7671bc51e87197b7e512f5adfbb1e7e02251b1a58cc75b6"
+    },
+    {
+      "file": "assets/images/hero/anillo-flor-de-frailejon.placeholder.svg",
+      "bytes": 1070,
+      "sha256": "aafee6eaca1da6e7c8a7c7b1621e584b907df4cac416797a0f4c21e5c332fb9a"
+    },
+    {
+      "file": "assets/images/hero/anillo-luna-llena.placeholder.svg",
+      "bytes": 726,
+      "sha256": "d83bf639f5c2e9413e4065c7712b73814e918f91b05d54db1c74500c8662a7d5"
+    },
+    {
+      "file": "assets/images/hero/dije-sol-de-sabana.placeholder.svg",
+      "bytes": 696,
+      "sha256": "4673f718c76273bf8fd04864d2cdd12d9187fa84315a2b6302e5a529397fd58e"
+    },
+    {
+      "file": "assets/images/hero/galeria-pieza.placeholder.svg",
+      "bytes": 289,
+      "sha256": "2c40097367b154dc0703ce619f197c6a3bad9ef8b2964cbca1a41a336379f51c"
+    },
+    {
+      "file": "assets/images/productos/pieza.placeholder.svg",
+      "bytes": 289,
+      "sha256": "2c40097367b154dc0703ce619f197c6a3bad9ef8b2964cbca1a41a336379f51c"
+    },
+    {
+      "file": "bolsa.html",
+      "bytes": 5754,
+      "sha256": "1dde92b6f0b1c3c8d5ad3ea305b7a651b7eeae73b63aac5f045bca1b607a6dbf"
+    },
+    {
+      "file": "colecciones.html",
+      "bytes": 35375,
+      "sha256": "526ab8c39cf78d99df998534831ca8f977005dcc3aedb84cc063d8e09b9750e5"
+    },
+    {
+      "file": "css/base.css",
+      "bytes": 3906,
+      "sha256": "36d899f9247915a3039fb1942e1b75d8f1f1eed65d4ed3cb3a49e5b94f288a74"
+    },
+    {
+      "file": "css/layout.css",
+      "bytes": 4661,
+      "sha256": "2cca28505fe08fadfe90b959d933f9c08d69c5c46690cb124d9af5d786d246d3"
+    },
+    {
+      "file": "css/motion.css",
+      "bytes": 1949,
+      "sha256": "883bf9cff76cf4155492d5256ba65e5d0d9177bfa3a2055a038575ffe154d3c0"
+    },
+    {
+      "file": "css/pages/bag.css",
+      "bytes": 2691,
+      "sha256": "e8e9bff341a58c9f0384dc93c4d05b19b84ea542d44af630c7021fcc9da3c02c"
+    },
+    {
+      "file": "css/pages/catalog.css",
+      "bytes": 4043,
+      "sha256": "299791914e395dc9df671ed6b8a9b3a157955fb5ee678b0c4190e334de9dcdcb"
+    },
+    {
+      "file": "css/pages/home.css",
+      "bytes": 9921,
+      "sha256": "41039f25893cdc7c1f974e4e3f1aac4e52d36ba0dbc4420b29e8330e2723c8ed"
+    },
+    {
+      "file": "css/reset.css",
+      "bytes": 1052,
+      "sha256": "99f6dfc95a07e8c0b4eba4c6b5bdffb72359fcf458ef96a189f8d59af6dd98bd"
+    },
+    {
+      "file": "css/tokens.css",
+      "bytes": 2251,
+      "sha256": "22ca3791f16d272ed8c616e1d9e82b84074fad904f1c4b93d43d9470538e8698"
+    },
+    {
+      "file": "data/collections.json",
+      "bytes": 2058,
+      "sha256": "a722bc00658faae75fe021119a1b848fa0bd778b67b128fb5516af5cd518dfb9"
+    },
+    {
+      "file": "data/commerce-config.json",
+      "bytes": 423,
+      "sha256": "43ae170bc17631a523d79adf72110ceb6f3745b7037b0ea2a298354ecf68bbb2"
+    },
+    {
+      "file": "data/products.json",
+      "bytes": 37018,
+      "sha256": "1e51d88b6702e56e0f137fca7890c663ff4ec303b3f69018fcc03b9a089ae244"
+    },
+    {
+      "file": "data/scenes.json",
+      "bytes": 4559,
+      "sha256": "9b30b62ab7bf3914f4db698cf511a53e2f578d95d814926c3e4b6a3fec2be84b"
+    },
+    {
+      "file": "data/site-config.json",
+      "bytes": 544,
+      "sha256": "b73505dbca04e534fc21e7ce562259d6ea1b82c150c2abdc35484c103b2050c5"
+    },
+    {
+      "file": "index.html",
+      "bytes": 15029,
+      "sha256": "54345c591a7359d30ac32a01fce5d73b812a9def260cd8c5037299d7930c411e"
+    },
+    {
+      "file": "joyeria.html",
+      "bytes": 36118,
+      "sha256": "141c1012aa94b27aaf79795d3a2e7a1d03e63a61c1f582548887e1a9ba87b6e9"
+    },
+    {
+      "file": "js/bag/calculator.js",
+      "bytes": 1060,
+      "sha256": "6d62ca2945d421cd95322a6ff48413f19fe0055f8fde3443288c4bf1b17353be"
+    },
+    {
+      "file": "js/bag/init.js",
+      "bytes": 12042,
+      "sha256": "de7eac5d8fb7bfc70e5a95095102a46e9fe231d11d31863a8383c4a6ba43e7f4"
+    },
+    {
+      "file": "js/bag/store.js",
+      "bytes": 4651,
+      "sha256": "d3f93fad7f35f4f791108e7f150c10bc2c5c5ed648c1c89fcac4cb95be516eb3"
+    },
+    {
+      "file": "js/catalog/catalog-page.js",
+      "bytes": 3683,
+      "sha256": "a45e95e8db87dd40e2e7e118d945ade11b2c3c298a31c4c9a17d627494dbabff"
+    },
+    {
+      "file": "js/catalog/hydrate-scene.js",
+      "bytes": 1005,
+      "sha256": "0ebe979037b9c5b858a0ccaa505c22653f13d2944d3cc593d9acfca03cc3b5fd"
+    },
+    {
+      "file": "js/catalog/normalize.js",
+      "bytes": 483,
+      "sha256": "33443596dbf1616700afd704e55378ece399e910fa9fcf385c7f1d0c9cdf0c29"
+    },
+    {
+      "file": "js/catalog/product-page.js",
+      "bytes": 531,
+      "sha256": "5e0292bc6c23ce506ffdaa4c1037e0ea13ca704fe1d738c508217a51a53cbdea"
+    },
+    {
+      "file": "js/commerce/quote-builder.js",
+      "bytes": 2554,
+      "sha256": "5432e5a9b66e0966e2ddc26e539b526558a3982135894a9a4cacbe7f4a52a0b8"
+    },
+    {
+      "file": "js/commerce/whatsapp.js",
+      "bytes": 655,
+      "sha256": "a054a753120a0858fd93eebf4e903f18e6500beb5063f119962beabec9251e12"
+    },
+    {
+      "file": "js/main.js",
+      "bytes": 4804,
+      "sha256": "9571c24037e4fde0b1d707441ed3ade5179bb207915519f804c9d354e876d523"
+    },
+    {
+      "file": "js/motion/engine.js",
+      "bytes": 4417,
+      "sha256": "ba3b97ee807959e294239923ceace42fbf20928f7074efd567e9b379fb2afdc6"
+    },
+    {
+      "file": "js/motion/gestures.js",
+      "bytes": 1893,
+      "sha256": "0426ab378cfbc73a74bb4fb31ffcec9bc926f7560081406395a54aae437126ea"
+    },
+    {
+      "file": "js/motion/parallax.js",
+      "bytes": 3666,
+      "sha256": "36289b90cf758e2f11a8da13ce15b15b3e71462322e20326221dcfda6c6a8321"
+    },
+    {
+      "file": "js/motion/preferences.js",
+      "bytes": 1023,
+      "sha256": "4df320c16d63adc964f5be4c44ef3b1159d64a72c65824a973da7220b818479f"
+    },
+    {
+      "file": "js/motion/scroll-reveal.js",
+      "bytes": 1672,
+      "sha256": "d43f55873743ce276386002cf29ae76db50cac54c12c269bdd337309f24f09ae"
+    },
+    {
+      "file": "js/motion/timeline.js",
+      "bytes": 804,
+      "sha256": "24b6e20c666bc1629b8f90bd42c946be75f8338b0fb08cbe2c24799003c1b3cd"
+    },
+    {
+      "file": "js/motion/transitions.js",
+      "bytes": 4020,
+      "sha256": "a514ec875e8390ca19f493fdb241f00a11c5a74826d36eea1dcbf4961f9d5cf8"
+    },
+    {
+      "file": "js/scenes/controller.js",
+      "bytes": 10741,
+      "sha256": "36f6b9afdc794eb4c5d2e3bb04c2b184b47e743a72d78e42d05e5692e462c415"
+    },
+    {
+      "file": "productos/anillo-corteza-y-brillo.html",
+      "bytes": 11026,
+      "sha256": "345b5a9996bf61ba48c114478ea54a5c057adf7f9e7110e40632c07a65ba042d"
+    },
+    {
+      "file": "productos/anillo-espejo-de-laguna.html",
+      "bytes": 11140,
+      "sha256": "5892205e979069e038c144ab54e4a888d47f9a762d6d77f8af6f8ceab0048974"
+    },
+    {
+      "file": "productos/anillo-flor-de-frailejon.html",
+      "bytes": 11044,
+      "sha256": "dc56600b3ae5d4b3e9108fea03b3bf1437f83fee7af5500748a5d869f30ac16e"
+    },
+    {
+      "file": "productos/anillo-flor-de-niebla.html",
+      "bytes": 11037,
+      "sha256": "cb442f7f19a462502657517886a532a83928d3bfcf160728ee8f59325b8023de"
+    },
+    {
+      "file": "productos/anillo-luna-llena.html",
+      "bytes": 11114,
+      "sha256": "8d40e81614936cd0dd8c84e035ffaaddd158551b739c02f8f5ef2eaa611c7cc0"
+    },
+    {
+      "file": "productos/anillo-petalo-de-alba.html",
+      "bytes": 11041,
+      "sha256": "c98014ea6413913591127b20f090191013c1ec8bbc21e1b672e209a17e06ccb1"
+    },
+    {
+      "file": "productos/aretes-espiral-de-agua.html",
+      "bytes": 9883,
+      "sha256": "d120252280f5775a5083cb6c55da3a7b909316054ae5b04377b38f7675de8862"
+    },
+    {
+      "file": "productos/aretes-topitos-flor-de-alba.html",
+      "bytes": 9893,
+      "sha256": "dbd35ee83143591666a6fa155e3254413003b4f787a779a0d15b84359c25d606"
+    },
+    {
+      "file": "productos/argolla-corteza-serena.html",
+      "bytes": 10976,
+      "sha256": "a980b7ab2319c82bcf0f5bc06b156dd3c40f096019683956df310a93fae5e481"
+    },
+    {
+      "file": "productos/argolla-horizonte.html",
+      "bytes": 10966,
+      "sha256": "f4dff57e5620cef8c1b7d3a441ab5b72071e6addc4caf66a4f35d772a084518b"
+    },
+    {
+      "file": "productos/argolla-sendero-de-piedra.html",
+      "bytes": 11016,
+      "sha256": "144f238e52af98f23f102a6d3f824b53f5e744abcd5663b4f7f0f4627615d6e8"
+    },
+    {
+      "file": "productos/argolla-sendero-dorada.html",
+      "bytes": 11010,
+      "sha256": "35eaf3f23fe9abb64b0371ee0c8b23a881a2a08ead8ccb7149de991fd01742aa"
+    },
+    {
+      "file": "productos/argolla-surco-de-agua.html",
+      "bytes": 11008,
+      "sha256": "df6c84e6894b269e17c45f65b4d0b6cf7010bd2d7b96410dc59fc3ff85c03ab9"
+    },
+    {
+      "file": "productos/brazalete-jardin-de-plata.html",
+      "bytes": 9818,
+      "sha256": "3e65cb3ab83a255915ceeca18b91b8dd4ec93e0b30f4d2124f3a574067a6605e"
+    },
+    {
+      "file": "productos/candongas-espiral-de-agua-grande.html",
+      "bytes": 9903,
+      "sha256": "5a4060a939149fb320d49bc6c19d39199ff6d4a0392f60b3d412ddbbea3cd2b0"
+    },
+    {
+      "file": "productos/dije-agata-de-niebla.html",
+      "bytes": 11057,
+      "sha256": "0a237552ae66e1477b3c17ad8f6ad28d72bf66ccd79f672034a2a7db1888c9bd"
+    },
+    {
+      "file": "productos/dije-brisa-del-bosque.html",
+      "bytes": 10969,
+      "sha256": "50474efb8f719e75c56e06343441300b6f46ffadad771890e6167067c0bbf0cc"
+    },
+    {
+      "file": "productos/dije-sol-de-paramo.html",
+      "bytes": 10982,
+      "sha256": "5aaea87d226151f5a68f4ac6fb31ac13dce6f016a340be2d844df86c82d45fc8"
+    },
+    {
+      "file": "productos/dije-sol-de-sabana.html",
+      "bytes": 10993,
+      "sha256": "c146fdd668f7aef8d160043976ef3ce52a55a3482207e4a0c210a0de3b5820b7"
+    },
+    {
+      "file": "productos/hojas-monstera-dorada.html",
+      "bytes": 9823,
+      "sha256": "66fa504f98a24400a66953e1b597641e14b72408d7578dcd44a20e2d0b7ee8e6"
+    },
+    {
+      "file": "productos/peces-corriente-de-montana-dorados.html",
+      "bytes": 8760,
+      "sha256": "0806ca76252842ee82cfcaaa52d48d37fe84d1cb5c1496a8e8aa539067fb3c0e"
+    },
+    {
+      "file": "productos/peces-corriente-de-montana.html",
+      "bytes": 8744,
+      "sha256": "2bf4c54b7ca3b2012b6f9b23003028890e042886dfed4ac87e4c62799071573e"
+    },
+    {
+      "file": "robots.txt",
+      "bytes": 193,
+      "sha256": "1b40313106c4a4c3ff464d7f8356c682207925277c2ecaec05b4c621b323d239"
+    }
+  ],
+  "fingerprint": "57e3bac56397f3bc6a06fefc651bb0cdcc037b6dbfd8eed4bf70bf0993d63e1e"
+}

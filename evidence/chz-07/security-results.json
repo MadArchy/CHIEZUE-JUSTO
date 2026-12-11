@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "whatsappLive": {
+    "enabled": false,
+    "confirmed": false,
+    "number": null
+  },
+  "notes": [
+    "LocalStorage persiste solo productId/quantity/version.",
+    "Los precios no son fuente de verdad en almacenamiento.",
+    "El caso WhatsApp sintético no se copió a data/commerce-config.json."
+  ]
+}

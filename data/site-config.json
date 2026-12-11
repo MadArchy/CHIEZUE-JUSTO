@@ -13,5 +13,9 @@
   "logoUrl": null,
   "defaultSocialImage": null,
   "socialProfiles": [],
-  "searchConsole": "NOT_CONFIGURED"
+  "searchConsole": "NOT_CONFIGURED",
+  "visualApproval": false,
+  "chz07Complete": false,
+  "qaComplete": false,
+  "approvedFingerprint": null
 }

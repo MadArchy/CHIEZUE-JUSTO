@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "executed": 20,
+  "cases": [
+    {
+      "label": "canonical inválido",
+      "detected": true
+    },
+    {
+      "label": "canonical localhost",
+      "detected": true
+    },
+    {
+      "label": "canonical 127.0.0.1",
+      "detected": true
+    },
+    {
+      "label": "indexación sin dominio",
+      "detected": true
+    },
+    {
+      "label": "url duplicada sitemap",
+      "detected": true
+    },
+    {
+      "label": "bolsa en sitemap",
+      "detected": true
+    },
+    {
+      "label": "404 en sitemap",
+      "detected": true
+    },
+    {
+      "label": "json-ld offer inventada",
+      "detected": true
+    },
+    {
+      "label": "title faltante",
+      "detected": true
+    },
+    {
+      "label": "title duplicado",
+      "detected": true
+    },
+    {
+      "label": "meta description faltante",
+      "detected": true
+    },
+    {
+      "label": "h1 inconsistente",
+      "detected": true
+    },
+    {
+      "label": "activación prematura indexación",
+      "detected": true
+    },
+    {
+      "label": "canonical inválido en html",
+      "detected": true
+    },
+    {
+      "label": "json-ld malformado",
+      "detected": true
+    },
+    {
+      "label": "oferta no autorizada json-ld",
+      "detected": true
+    },
+    {
+      "label": "placeholder como imagen social",
+      "detected": true
+    },
+    {
+      "label": "robots.txt permisivo en desarrollo",
+      "detected": true
+    },
+    {
+      "label": "sitemap inconsistente",
+      "detected": true
+    },
+    {
+      "label": "enlaces inexistentes",
+      "detected": true
+    }
+  ],
+  "missing": []
+}

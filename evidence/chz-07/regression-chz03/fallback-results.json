@@ -1,0 +1,18 @@
+{
+  "jsonFallback": {
+    "status": "ready",
+    "jsMotion": true,
+    "name": "Anillo flor de frailejón",
+    "failedJson": true
+  },
+  "noObserver": {
+    "status": "ready",
+    "revealed": true,
+    "jsMotion": true
+  },
+  "page404": {
+    "status": "idle",
+    "jsMotion": false,
+    "h1": "Esta página aún no existe"
+  }
+}

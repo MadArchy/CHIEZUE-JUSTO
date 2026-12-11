@@ -1,6 +1,6 @@
 # Manifiesto de Activos y Datos Pendientes — CHIEZUE
 
-**Versión:** 1.0 (`CHZ-00-R1`)  
+**Versión:** 1.1 (`CHZ-07` inventario de laboratorio)  
 **Fecha:** 2026-12-11  
 **Regla de veracidad:** Ningún activo listado como `PENDIENTE` ha sido revisado ni existe actualmente en el workspace. Prohibido inventar fotografías, datos comerciales o características físicas de las joyas.
 
@@ -37,4 +37,22 @@
 
 1. Todo placeholder usado durante `CHZ-01` o `CHZ-02` deberá llevar la etiqueta explícita `NO PUBLICABLE` tanto en su nombre/metadato como en su atributo `data-placeholder="true"`.
 2. Ningún archivo dentro de `referencias/` podrá copiarse jamás a `assets/` ni exponerse en el despliegue.
-3. En la auditoría `CHZ-05` y puerta GO/NO-GO de `CHZ-06`, la existencia de cualquier atributo `data-placeholder="true"` o activo no autorizado produce dictamen **FAIL Crítico** automático.
+3. En la auditoría `CHZ-05` y puerta GO/NO-GO de `CHZ-06`/`CHZ-07`, la existencia de cualquier atributo `data-placeholder="true"` o activo no autorizado produce dictamen **FAIL Crítico** automático para publicación.
+
+---
+
+## 4. Revisión CHZ-07 (laboratorio)
+
+Ejecución: `node tests/inventory-assets.mjs` → `evidence/chz-07/asset-inventory.json`.
+
+| Referencia autorizada | Existencia |
+|---|---|
+| `referencias/catalogo-amanecer.pdf` | Ausente |
+| `referencias/diseno-aprobado.png` | Ausente |
+| `referencias/video-referencia-01.mp4` | Ausente |
+| `referencias/video-referencia-02.mp4` | Ausente |
+| `assets/icons/logo-chiezue.svg` | Ausente (sí existe placeholder) |
+
+`ORIGINAL_SOURCE_VERIFICATION: NOT_VERIFIABLE`  
+`VISUAL_REFERENCE_FIDELITY: NOT_VERIFIABLE`  
+No se descargaron archivos externos. No se inventaron fotografías.

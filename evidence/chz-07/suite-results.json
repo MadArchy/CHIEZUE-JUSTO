@@ -1,0 +1,23 @@
+{
+  "CHIEZUE_EVIDENCE_DIR": "evidence/chz-07",
+  "results": {
+    "check-stack.mjs": 0,
+    "check-markup.mjs": 0,
+    "validate-catalog.mjs": 0,
+    "validate-catalog.negative.mjs": 0,
+    "validate-bag.mjs": 0,
+    "validate-seo.mjs": 0,
+    "validate-seo.negative.mjs": 0,
+    "check-publication-readiness.mjs": 0,
+    "inventory-assets.mjs": 0,
+    "validate-security.mjs": 0,
+    "validate-publication-readiness.negative.mjs": 0,
+    "validate-public-package.mjs": 0,
+    "browser-qa-chz03.mjs": 0,
+    "browser-qa-chz04.mjs": 0,
+    "browser-qa-chz05.mjs": 0,
+    "browser-qa-chz06.mjs": 0,
+    "browser-qa-chz07.mjs": 0,
+    "performance-chz07.mjs": 0
+  }
+}

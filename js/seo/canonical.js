@@ -1,6 +1,7 @@
 import { normalizeSiteUrl } from "./config.js";
 
 const FILTER_PARAMS = new Set(["q", "family", "category", "material", "min", "max", "sort"]);
+const TRACKING_PARAMS = /^(utm_|fbclid$|gclid$|msclkid$)/i;
 
 export function pagePath(file) {
   if (file === "index.html" || file === "/" || file === "") return "/";
@@ -8,8 +9,11 @@ export function pagePath(file) {
 }
 
 export function stripFilterParams(searchParams) {
-  const next = new URLSearchParams(searchParams);
-  FILTER_PARAMS.forEach((key) => next.delete(key));
+  const next = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(searchParams)) {
+    if (FILTER_PARAMS.has(key) || TRACKING_PARAMS.test(key)) continue;
+    next.append(key, value);
+  }
   return next;
 }
 
@@ -17,9 +21,7 @@ export function buildCanonical(siteUrl, file, search = "") {
   const origin = normalizeSiteUrl(siteUrl);
   if (!origin) return null;
   const url = new URL(pagePath(file), `${origin}/`);
-  const params = stripFilterParams(new URLSearchParams(search.startsWith("?") ? search.slice(1) : search));
-  const kept = params.toString();
-  url.search = kept;
+  url.search = "";
   return url.toString();
 }
 
