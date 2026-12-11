@@ -1,7 +1,7 @@
 # Hoja de Ruta (Roadmap) — CHIEZUE
 
 **Arquitectura vigente:** [`docs/ADR-002.md`](ADR-002.md) (HTML5 semántico, CSS3 nativo, JavaScript Vanilla con ES Modules y APIs nativas)  
-**Última actualización:** 2026-12-11 (`CHZ-00-R1`)
+**Última actualización:** 2026-12-11 (`CHZ-03` — numeración vigente por decisión humana)
 
 ---
 
@@ -11,13 +11,18 @@
 |---|---|---|---|---|---|---|
 | `CHZ-00` | Planificación inicial | Antigravity | N/A | Diagnóstico inicial y documentación base | — | `COMPLETED` *(sustituida arquitectura por R1)* |
 | `CHZ-00-R1` | Rectificación vinculante de arquitectura | Antigravity | `main` (local) | `ADR-002`, `MOTION-ENGINE-SPEC`, `ASSET-MANIFEST`, `ROADMAP`, `CHZ-01-TICKET` actualizado, documentación sin frameworks prohibidos | `AUTHORIZE_CHZ_00_R1_ARCHITECTURE_CORRECTION` *(emitida)* | `PASS` |
-| `CHZ-01` | Sistema visual y prototipo estático responsive | Cursor | `feat/chz-01-design` | `index.html`, `404.html`, `css/tokens.css`, `css/reset.css`, `css/base.css`, `css/layout.css`, `css/pages/home.css`, tipografía local y navegación accesible | `AUTHORIZE_CHZ_01_IMPLEMENTATION` → `APPROVE_CHZ_01_MERGE` | `AWAITING_HUMAN_AUTHORIZATION` |
-| `CHZ-02` | CHIEZUE Motion Engine 1.0 y Hero de 4 escenas | Cursor | `feat/chz-02-motion` | Módulos `js/motion/*` (WAAPI, Intersection Observer, Pointer Events), `data/scenes.json`, 4 escenas sincronizadas, `prefers-reduced-motion` y pruebas | `AUTHORIZE_CHZ_02_IMPLEMENTATION` → `APPROVE_CHZ_02_MERGE` | `PLANNED` |
-| `CHZ-03` | Catálogo Amanecer (22 fichas HTML), filtros y bolsa WhatsApp | Cursor | `feat/chz-03-catalog` | `colecciones.html`, `joyeria.html`, 22 archivos `productos/<slug>.html`, `data/products.json`, `bolsa.html`, `js/catalog/*`, `js/cart/*`, validador `tests/validate-catalog.mjs` | `AUTHORIZE_CHZ_03_IMPLEMENTATION` → `APPROVE_CHZ_03_MERGE` | `PLANNED` |
-| `CHZ-04` | Páginas editoriales, legales, SEO técnico y analítica opcional | Cursor | `feat/chz-04-seo` | `nuestro-oficio.html`, `la-marca.html`, `contacto.html`, `legal/*.html`, `sitemap.xml`, `robots.txt`, Open Graph y JSON-LD (`Organization`, `BreadcrumbList`, `Product`) | `AUTHORIZE_CHZ_04_IMPLEMENTATION` → `APPROVE_CHZ_04_MERGE` | `PLANNED` |
-| `CHZ-05` | Auditoría independiente, QA móvil y correcciones | Antigravity + Cursor | `feat/chz-05-qa` | Matriz completa `A01–A12`, verificación cero placeholders, accesibilidad WCAG AA, rendimiento y correcciones focalizadas | `AUTHORIZE_CHZ_05_IMPLEMENTATION` → `APPROVE_CHZ_05_MERGE` | `PLANNED` |
-| `CHZ-06` | Dominio, hosting estático HTTPS y publicación aprobada | Humano + Cursor | `feat/chz-06-release` | Checklist GO/NO-GO 100% PASS, HTTPS, cabeceras de seguridad, 404 real, backup y rollback probado | `AUTHORIZE_CHZ_06_IMPLEMENTATION` + `AUTHORIZE_CHZ_PRODUCTION_DEPLOY` | `PLANNED` |
-| `CHZ-07` | Search Console, perfiles sociales y seguimiento de indexación | Humano + Antigravity | — | Verificación DNS, envío de `sitemap.xml`, revisión de cobertura y redes oficiales | Autorización humana | `PLANNED` |
+| `CHZ-01` | Sistema visual | Cursor | `feat/chz-01-design` | Portada estática, tokens, 404 | `AUTHORIZE_CHZ_01_IMPLEMENTATION` | `RATIFIED_PASS` |
+| `CHZ-02` | Portada cinematográfica | Cursor | `feat/chz-02-cinematic-hero` | 4 escenas, `data/scenes.json` | `AUTHORIZE_CHZ_02_CINEMATIC_HERO_IMPLEMENTATION` | `TECHNICALLY_ACCEPTED` |
+| `CHZ-03` | Motion Engine 1.0 | Cursor | `feat/chz-03-native-motion-engine` | `js/motion/*`, transiciones, parallax, gestos, reveal | `AUTHORIZE_CHZ_03_NATIVE_MOTION_ENGINE_IMPLEMENTATION` | `IMPLEMENTED_AWAITING_AUDIT` |
+| `CHZ-04` | Catálogo y fichas | Cursor | `feat/chz-04-catalog` | 22 HTML + `products.json` | Pendiente | `BLOCKED_PENDING_AUTHORIZATION` |
+| `CHZ-05` | Bolsa y WhatsApp | Cursor | `feat/chz-05-cart` | Bolsa local, wa.me | Pendiente | `PLANNED` |
+| `CHZ-06` | SEO y optimización | Cursor | `feat/chz-06-seo` | legales, sitemap, JSON-LD | Pendiente | `PLANNED` |
+| `CHZ-07` | Pruebas integrales y seguridad | Antigravity + Cursor | `feat/chz-07-qa` | QA A01–A12, WCAG | Pendiente | `PLANNED` |
+| `CHZ-08` | Publicación | Humano + Cursor | `feat/chz-08-release` | HTTPS, GO/NO-GO | `AUTHORIZE_CHZ_PRODUCTION_DEPLOY` | `PLANNED` |
+| `CHZ-09` | Google y redes | Humano + Antigravity | — | Search Console, perfiles | Autorización humana | `PLANNED` |
+| `CHZ-10` | Administración y ampliaciones | Humano | — | Opcional post-MVP | ADR independiente | `PLANNED` |
+
+> **Trazabilidad histórica (`CHZ-00-R1`):** el ROADMAP original asignaba Motion Engine a `CHZ-02`, catálogo+bolsa a `CHZ-03`, SEO a `CHZ-04`, QA a `CHZ-05`, publicación a `CHZ-06` e indexación a `CHZ-07`. La correspondencia vigente es la tabla anterior.
 
 ---
 

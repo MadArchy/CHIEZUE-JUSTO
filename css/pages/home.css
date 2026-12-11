@@ -16,7 +16,6 @@
 .hero-layer {
   position: absolute;
   inset: 0;
-  will-change: opacity, transform;
   transition: opacity var(--duration-atmosphere) var(--ease-out);
 }
 

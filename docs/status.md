@@ -1,19 +1,21 @@
 # Estado del Proyecto — CHIEZUE
 
 **Última actualización:** 2026-12-11  
-**Fase actual:** `CHZ-02` — Hero cinematográfico de 4 escenas  
+**Fase actual:** `CHZ-03` — Motion Engine 1.0 nativo  
 **Estado `CHZ-01-R1`:** `RATIFIED_PASS`  
-**Estado `CHZ-02`:** `IMPLEMENTED_AWAITING_AUDIT`  
+**Estado `CHZ-02`:** `TECHNICALLY_ACCEPTED`  
+**Estado `CHZ-03`:** `IMPLEMENTED_AWAITING_AUDIT`  
+**MOTION_ENGINE:** `IMPLEMENTED`  
 **BROWSER_QA:** `PASS`  
 **VISUAL_APPROVAL:** `PENDING_HUMAN_REVIEW`  
 **VISUAL_REFERENCE_FIDELITY:** `NOT_VERIFIABLE`  
 **PRODUCTION_STATUS:** `NO_PUBLICABLE`  
-**CHZ-03:** `BLOCKED_PENDING_AUTHORIZATION`  
+**CHZ-04:** `BLOCKED_PENDING_AUTHORIZATION`  
 **Arquitectura vigente:** [`docs/ADR-002.md`](ADR-002.md)  
-**Rama Git:** `feat/chz-02-cinematic-hero`  
+**Rama Git:** `feat/chz-03-native-motion-engine`  
 **SHA ratificado CHZ-01:** `245be07f3b00dc945fe84a68659df9566084a8b8`  
-**SHA ratificación documental:** `56a2638`  
-**SHA CHZ-02:** el commit `feat(chz-02): implement native cinematic jewelry hero scenes` en esta rama
+**SHA CHZ-02 aceptado:** `2be3ec9f4d4c8dfd4a11d3aaf294691dd93fa0b9`  
+**SHA auditoría CHZ-02:** `88e67c7796961c5039858e86a74b3ef42580eb86`
 
 ---
 
@@ -22,21 +24,28 @@
 | Fase | Nombre | Estado | Rama |
 |---|---|---|---|
 | `CHZ-00-R1` | Arquitectura nativa | `PASS` | `main` |
-| `CHZ-01` / `CHZ-01-R1` | Sistema visual + remediación | `RATIFIED_PASS` | `feat/chz-01-design` |
-| `CHZ-02` | Hero cinematográfico (este ticket) | `IMPLEMENTED_AWAITING_AUDIT` | `feat/chz-02-cinematic-hero` |
-| Motor de motion completo (parallax, gestos, reveal) | Reservado | `BLOCKED` | ROADMAP lo llamaba CHZ-02; este mandato lo aplaza |
-| `CHZ-03` | Catálogo / bolsa (ROADMAP) | `BLOCKED_PENDING_AUTHORIZATION` | — |
+| `CHZ-01` / `CHZ-01-R1` | Sistema visual | `RATIFIED_PASS` | `feat/chz-01-design` |
+| `CHZ-02` | Portada cinematográfica | `TECHNICALLY_ACCEPTED` | `feat/chz-02-cinematic-hero` |
+| `CHZ-03` | Motion Engine 1.0 | `IMPLEMENTED_AWAITING_AUDIT` | `feat/chz-03-native-motion-engine` |
+| `CHZ-04` | Catálogo y fichas | `BLOCKED_PENDING_AUTHORIZATION` | — |
+| `CHZ-05` | Bolsa y WhatsApp | `PLANNED` | — |
+| `CHZ-06` | SEO y optimización | `PLANNED` | — |
+| `CHZ-07` | Pruebas integrales y seguridad | `PLANNED` | — |
+| `CHZ-08` | Publicación | `PLANNED` | — |
+| `CHZ-09` | Google y redes | `PLANNED` | — |
+| `CHZ-10` | Administración y ampliaciones | `PLANNED` | — |
 
-Discrepancia de numeración: ROADMAP asigna Motion Engine 1.0 completo a `CHZ-02` y catálogo a `CHZ-03`. Esta autorización implementa el **hero de 4 escenas** como CHZ-02 y pide no anticipar el motor avanzado ni el catálogo. No se cambió el alcance de ROADMAP.
+Numeración histórica (`CHZ-00-R1`): Motion Engine figuraba como CHZ-02 y el catálogo como CHZ-03. La tabla anterior es la correspondencia vigente.
 
 ---
 
 ## 2. Informes
 
-- [`CHZ-01-FINAL-RATIFICATION.md`](CHZ-01-FINAL-RATIFICATION.md)
-- [`CHZ-02-IMPLEMENTATION-REPORT.md`](CHZ-02-IMPLEMENTATION-REPORT.md)
-- [`CHZ-02-ACCEPTANCE-MATRIX.md`](CHZ-02-ACCEPTANCE-MATRIX.md)
-- Evidencia: `evidence/chz-02/`
+- [`CHZ-02-AUDIT-REPORT.md`](CHZ-02-AUDIT-REPORT.md)
+- [`CHZ-02-FINAL-ACCEPTANCE.md`](CHZ-02-FINAL-ACCEPTANCE.md)
+- [`CHZ-03-IMPLEMENTATION-REPORT.md`](CHZ-03-IMPLEMENTATION-REPORT.md)
+- [`CHZ-03-ACCEPTANCE-MATRIX.md`](CHZ-03-ACCEPTANCE-MATRIX.md)
+- Evidencia: `evidence/chz-03/`
 
 ---
 
@@ -46,9 +55,10 @@ Discrepancia de numeración: ROADMAP asigna Motion Engine 1.0 completo a `CHZ-02
 |---|---|---|
 | `F00-01` referencias | OPEN | Sí |
 | `F00-04` fotos/logo/WhatsApp | OPEN | Sí |
+| `F02-04 (f)` cotejo AST-01 | DEFERRED | Sí para copy de materiales definitivo |
 
 ---
 
 ## 4. Siguiente acción
 
-Auditoría Antigravity sobre el SHA de `feat/chz-02-cinematic-hero`. No merge, no push, no CHZ-03.
+Auditoría Antigravity sobre el SHA de `feat/chz-03-native-motion-engine`. No merge, no push, no CHZ-04.

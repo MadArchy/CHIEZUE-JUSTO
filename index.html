@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/pages/home.css" />
+    <link rel="stylesheet" href="css/motion.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido" data-nav-inert>Saltar al contenido</a>
@@ -139,17 +140,17 @@
           <button class="scene-arrow" type="button" data-scene-prev aria-label="Escena anterior">‹</button>
           <p class="scene-progress" data-scene-progress>01 / 04</p>
           <div class="scene-dots">
-            <button class="scene-dot" type="button" data-scene-index="0" aria-label="Origen, flor de frailejón" aria-current="true" aria-pressed="true"></button>
-            <button class="scene-dot" type="button" data-scene-index="1" aria-label="Reflejo, espejo de laguna" aria-pressed="false"></button>
-            <button class="scene-dot" type="button" data-scene-index="2" aria-label="Cosmos, luna llena" aria-pressed="false"></button>
-            <button class="scene-dot" type="button" data-scene-index="3" aria-label="Luz, sol de sabana" aria-pressed="false"></button>
+            <button class="scene-dot" type="button" data-scene-index="0" aria-label="Origen, flor de frailejón" aria-current="true"></button>
+            <button class="scene-dot" type="button" data-scene-index="1" aria-label="Reflejo, espejo de laguna"></button>
+            <button class="scene-dot" type="button" data-scene-index="2" aria-label="Cosmos, luna llena"></button>
+            <button class="scene-dot" type="button" data-scene-index="3" aria-label="Luz, sol de sabana"></button>
           </div>
           <button class="scene-arrow" type="button" data-scene-next aria-label="Escena siguiente">›</button>
         </div>
         <p class="visually-hidden" data-scene-live aria-live="polite">Escena 1 de 4: Origen. Anillo flor de frailejón.</p>
       </section>
 
-      <section class="band" aria-labelledby="categorias-title">
+      <section class="band" aria-labelledby="categorias-title" data-scroll-reveal>
         <div class="band-inner">
           <p class="eyebrow">Joyería</p>
           <h2 id="categorias-title" class="visually-hidden">Categorías</h2>
@@ -162,7 +163,7 @@
         </div>
       </section>
 
-      <section class="band" aria-labelledby="galeria-title">
+      <section class="band" aria-labelledby="galeria-title" data-scroll-reveal>
         <div class="band-inner">
           <div class="gallery-head">
             <div>
@@ -236,24 +237,24 @@
         </div>
       </section>
 
-      <section class="band" aria-labelledby="editorial-title">
+      <section class="band" aria-labelledby="editorial-title" data-scroll-reveal>
         <div class="band-inner editorial">
           <div class="editorial-copy">
             <p class="eyebrow">Colección</p>
             <h2 id="editorial-title">El hilo que une la Luna y el Sol</h2>
             <p>
-              Amanecer reúne veintidós piezas en ocho familias. El relato visual de esta portada permanece estático en esta fase: la joya ocupa el centro, la luz es mineral y el espacio negativo conserva el silencio.
+              Amanecer reúne veintidós piezas en ocho familias. La joya ocupa el centro, la luz es mineral y el espacio negativo conserva el silencio.
             </p>
           </div>
           <aside class="editorial-aside">
             <p>
-              Flor de frailejón, Espejo de laguna, Luna llena y Sol de sabana serán las cuatro atmósferas del hero. El motor de movimiento se conectará en una fase posterior, sin alterar esta composición.
+              Flor de frailejón, Espejo de laguna, Luna llena y Sol de sabana son las cuatro atmósferas del hero. El Motion Engine coordina la transición cinematográfica y respeta el movimiento reducido del sistema.
             </p>
           </aside>
         </div>
       </section>
 
-      <section class="band oficio" aria-labelledby="oficio-title">
+      <section class="band oficio" aria-labelledby="oficio-title" data-scroll-reveal>
         <div class="band-inner">
           <div class="oficio-copy">
             <p class="eyebrow">Oficio</p>
@@ -295,7 +296,7 @@
             La bolsa local no equivale a una compra ni garantiza stock. El canal de WhatsApp permanece cerrado hasta contar con número oficial.
           </p>
         </div>
-        <p class="footer-copy">CHIEZUE. Prototipo visual CHZ-01. Contenido provisional no publicable.</p>
+        <p class="footer-copy">CHIEZUE. Prototipo local. Contenido provisional no publicable.</p>
       </div>
     </footer>
 

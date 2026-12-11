@@ -1,0 +1,7 @@
+status=PASS
+sync=true
+overflowFails=0
+prev=Anillo flor de frailejón
+keys={"endName":"Dije sol de sabana","homeName":"Anillo flor de frailejón","right":"Anillo espejo de laguna","left":"Anillo flor de frailejón"}
+rapid10={"name":"Anillo luna llena","launch":"389642","current":"2"}
+rapid30={"name":"Anillo flor de frailejón","launch":"417568","current":"0"}

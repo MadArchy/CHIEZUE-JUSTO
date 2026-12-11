@@ -1,0 +1,69 @@
+.hero {
+  touch-action: pan-y;
+}
+
+.hero.is-transitioning [data-layer="background"],
+.hero.is-transitioning [data-layer="depth"],
+.hero.is-transitioning [data-layer="landscape"],
+.hero.is-transitioning [data-layer="lighting"],
+.hero.is-transitioning [data-layer="texture"],
+.hero.is-transitioning [data-layer="ambient"],
+.hero.is-transitioning [data-layer="product"] {
+  will-change: transform, opacity;
+}
+
+[data-layer="background"],
+[data-layer="depth"],
+[data-layer="landscape"],
+[data-layer="lighting"],
+[data-layer="texture"],
+[data-layer="ambient"],
+[data-layer="product"] {
+  will-change: auto;
+}
+
+.scene-arrow,
+.scene-dot,
+.btn,
+.category-link,
+.nav-list a,
+.bag-link {
+  transition: color var(--duration-micro, 200ms) var(--ease-out),
+    border-color var(--duration-micro, 200ms) var(--ease-out),
+    background-color var(--duration-micro, 200ms) var(--ease-out),
+    opacity var(--duration-micro, 200ms) var(--ease-out),
+    transform var(--duration-micro, 200ms) var(--ease-out);
+}
+
+.scene-arrow:hover,
+.scene-dot:hover {
+  transform: translateY(-1px);
+}
+
+.scene-dot[aria-current="true"] {
+  color: var(--color-accent);
+}
+
+.js-motion [data-scroll-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.js-motion [data-scroll-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-scroll-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scene-arrow:hover,
+  .scene-dot:hover {
+    transform: none;
+  }
+}

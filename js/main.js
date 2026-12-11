@@ -1,4 +1,5 @@
 import { createSceneController } from "./scenes/controller.js";
+import { initMotionEngine } from "./motion/engine.js";
 
 const nav = document.querySelector("[data-nav]");
 const toggle = document.querySelector("[data-nav-toggle]");
@@ -137,4 +138,14 @@ function initPendingLinks() {
 initNav();
 formatPrices();
 initPendingLinks();
+
+let motionEngine = null;
+try {
+  document.documentElement.classList.add("js-motion");
+  motionEngine = initMotionEngine({ root: document, controller: heroScenes });
+} catch {
+  document.documentElement.classList.remove("js-motion");
+}
+
 heroScenes.init();
+window.addEventListener("pagehide", () => motionEngine?.destroy(), { once: true });

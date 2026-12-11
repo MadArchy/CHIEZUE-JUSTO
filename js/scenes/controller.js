@@ -4,18 +4,6 @@ const formatter = new Intl.NumberFormat("es-CO", {
   maximumFractionDigits: 0,
 });
 
-const FALLBACK_SCENES = {
-  version: 1,
-  defaultIndex: 0,
-  priceDisclaimer:
-    "Precios en COP según inventario documental de Amanecer. La vigencia de la tarifa de lanzamiento está pendiente de confirmación.",
-  scenes: [],
-};
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function padScene(index) {
   return String(index + 1).padStart(2, "0");
 }
@@ -23,7 +11,14 @@ function padScene(index) {
 export function createSceneController(root) {
   const hero = root.querySelector("[data-scene]");
   if (!hero) {
-    return { destroy() {}, getState() { return null; }, isReducedMotion: prefersReducedMotion };
+    return {
+      async init() {},
+      destroy() {},
+      attachMotion() {},
+      setActiveScene() {},
+      getState() { return null; },
+      getNodes() { return {}; },
+    };
   }
 
   const nodes = {
@@ -41,6 +36,7 @@ export function createSceneController(root) {
     progress: root.querySelector("[data-scene-progress]"),
     live: root.querySelector("[data-scene-live]"),
     stage: root.querySelector("[data-layer='product']"),
+    frame: root.querySelector(".jewel-frame"),
     copy: root.querySelector("[data-layer='commerce']"),
     prev: root.querySelector("[data-scene-prev]"),
     next: root.querySelector("[data-scene-next]"),
@@ -49,47 +45,28 @@ export function createSceneController(root) {
   };
 
   const state = {
-    activeScene: 0,
+    confirmedScene: 0,
+    requestedScene: 0,
     previousScene: null,
     direction: "jump",
     isTransitioning: false,
+    transitionId: 0,
+    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    visible: document.visibilityState !== "hidden",
     scenes: [],
-    generation: 0,
-    animations: [],
+    ready: false,
   };
 
-  let manifest = FALLBACK_SCENES;
-  let reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let motion = null;
+  let bindController = null;
+  let started = false;
 
   function scenes() {
     return state.scenes;
   }
 
-  function current() {
-    return scenes()[state.activeScene];
-  }
-
-  function cancelAnimations() {
-    state.animations.forEach((animation) => {
-      try {
-        animation.cancel();
-      } catch {
-        /* already finished */
-      }
-    });
-    state.animations = [];
-  }
-
-  function animate(element, keyframes, duration) {
-    if (!element) return null;
-    const ms = prefersReducedMotion() ? Math.min(150, duration) : duration;
-    const animation = element.animate(keyframes, {
-      duration: ms,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-      fill: "forwards",
-    });
-    state.animations.push(animation);
-    return animation;
+  function isCurrent(id) {
+    return id === state.transitionId;
   }
 
   function applySources(scene) {
@@ -103,14 +80,14 @@ export function createSceneController(root) {
       else nodes.sourceWebp.removeAttribute("srcset");
     }
     if (nodes.product) {
-      nodes.product.src = image.src || "";
+      nodes.product.src = image.src || nodes.product.src;
       nodes.product.width = image.width || 400;
       nodes.product.height = image.height || 400;
       nodes.product.alt = image.alt || scene.name;
       nodes.product.loading = scene.index === 0 ? "eager" : "lazy";
       const isPlaceholder = image.status === "placeholder";
-      nodes.product.toggleAttribute("data-placeholder", isPlaceholder);
       if (isPlaceholder) nodes.product.setAttribute("data-placeholder", "true");
+      else nodes.product.removeAttribute("data-placeholder");
     }
   }
 
@@ -128,9 +105,7 @@ export function createSceneController(root) {
       nodes.regular.setAttribute("data-price-cop", String(scene.regularPriceCOP));
       nodes.regular.textContent = formatter.format(scene.regularPriceCOP);
     }
-    if (nodes.progress) {
-      nodes.progress.textContent = `${padScene(scene.index)} / 04`;
-    }
+    if (nodes.progress) nodes.progress.textContent = `${padScene(scene.index)} / 04`;
     if (nodes.live) {
       nodes.live.textContent = `Escena ${scene.index + 1} de 4: ${scene.concept}. ${scene.name}.`;
     }
@@ -139,16 +114,15 @@ export function createSceneController(root) {
   function applyTheme(scene) {
     nodes.hero.dataset.scene = scene.theme;
     nodes.hero.dataset.sceneId = scene.id;
-    nodes.hero.style.setProperty("--scene-glow", scene.themeColor);
+    nodes.hero.style.removeProperty("--scene-glow");
   }
 
   function applyIndicators(index) {
     nodes.dots.forEach((dot) => {
       const isActive = Number(dot.getAttribute("data-scene-index")) === index;
-      dot.toggleAttribute("aria-current", isActive);
       if (isActive) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
-      dot.setAttribute("aria-pressed", isActive ? "true" : "false");
+      dot.removeAttribute("aria-pressed");
     });
   }
 
@@ -158,61 +132,59 @@ export function createSceneController(root) {
     applySources(scene);
     applyIndicators(scene.index);
     nodes.hero.dataset.direction = direction;
+    state.confirmedScene = scene.index;
   }
 
   async function setActiveScene(index, direction = "jump") {
     const list = scenes();
     if (!list.length) return;
     const nextIndex = ((index % list.length) + list.length) % list.length;
-    if (nextIndex === state.activeScene && direction !== "init") return;
-
-    state.generation += 1;
-    const generation = state.generation;
-    cancelAnimations();
-
-    state.previousScene = state.activeScene;
-    state.direction = direction;
-    state.isTransitioning = true;
-    state.activeScene = nextIndex;
-    const scene = list[nextIndex];
-
-    const reduced = prefersReducedMotion();
-    const out = reduced
-      ? [{ opacity: 1 }, { opacity: 1 }]
-      : [
-          { opacity: 1, transform: "translateY(0) scale(1)" },
-          { opacity: 0.35, transform: direction === "prev" ? "translateY(8px) scale(0.98)" : "translateY(-8px) scale(0.98)" },
-        ];
-
-    if (!reduced) {
-      animate(nodes.stage, out, 360);
-      animate(nodes.copy, [{ opacity: 1 }, { opacity: 0.4 }], 280);
+    if (nextIndex === state.requestedScene && direction !== "init" && !state.isTransitioning) {
+      return;
     }
 
-    sync(scene, direction);
+    state.previousScene = state.confirmedScene;
+    state.requestedScene = nextIndex;
+    state.direction = direction;
+    state.transitionId += 1;
+    const id = state.transitionId;
+    state.isTransitioning = true;
+    const scene = list[nextIndex];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    state.reducedMotion = reduced;
 
-    const incoming = reduced
-      ? [{ opacity: 1 }, { opacity: 1 }]
-      : [
-          { opacity: 0.35, transform: direction === "prev" ? "translateY(-10px) scale(0.98)" : "translateY(10px) scale(0.98)" },
-          { opacity: 1, transform: "translateY(0) scale(1)" },
-        ];
-    animate(nodes.stage, incoming, reduced ? 120 : 520);
-    animate(nodes.copy, [{ opacity: 0.45 }, { opacity: 1 }], reduced ? 120 : 340);
+    const payload = {
+      id,
+      direction,
+      reduced,
+      scene,
+      isCurrent,
+      sync: () => {
+        if (!isCurrent(id)) return;
+        sync(scene, direction);
+      },
+    };
 
-    await Promise.all(state.animations.map((animation) => animation.finished.catch(() => {})));
-    if (generation !== state.generation) return;
-    state.isTransitioning = false;
+    if (motion?.play) {
+      motion.cancel?.();
+      await motion.play(payload);
+    } else {
+      payload.sync();
+    }
+
+    if (isCurrent(id)) state.isTransitioning = false;
   }
 
   function onControlKey(event) {
-    if (!nodes.controls?.contains(event.target) && event.target !== nodes.controls) return;
+    const tag = event.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || event.target?.isContentEditable) return;
+    if (!nodes.controls?.contains(event.target)) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      setActiveScene(state.activeScene + 1, "next");
+      setActiveScene(state.requestedScene + 1, "next");
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      setActiveScene(state.activeScene - 1, "prev");
+      setActiveScene(state.requestedScene - 1, "prev");
     } else if (event.key === "Home") {
       event.preventDefault();
       setActiveScene(0, "jump");
@@ -222,93 +194,123 @@ export function createSceneController(root) {
     }
   }
 
-  function onReducedChange() {
-    if (prefersReducedMotion()) cancelAnimations();
-  }
-
   function bind() {
-    nodes.prev?.removeAttribute("disabled");
-    nodes.next?.removeAttribute("disabled");
-    nodes.prev?.removeAttribute("aria-disabled");
-    nodes.next?.removeAttribute("aria-disabled");
-    nodes.dots.forEach((dot) => {
-      dot.removeAttribute("disabled");
-      dot.removeAttribute("aria-disabled");
+    bindController?.abort();
+    bindController = new AbortController();
+    const { signal } = bindController;
+    const many = scenes().length > 1;
+
+    [nodes.prev, nodes.next, ...nodes.dots].forEach((el) => {
+      if (!el) return;
+      if (many) {
+        el.removeAttribute("disabled");
+        el.removeAttribute("aria-disabled");
+      } else {
+        el.setAttribute("disabled", "");
+        el.setAttribute("aria-disabled", "true");
+      }
     });
 
-    nodes.prev?.addEventListener("click", () => setActiveScene(state.activeScene - 1, "prev"));
-    nodes.next?.addEventListener("click", () => setActiveScene(state.activeScene + 1, "next"));
+    if (!many) return;
+
+    nodes.prev?.addEventListener("click", () => setActiveScene(state.requestedScene - 1, "prev"), { signal });
+    nodes.next?.addEventListener("click", () => setActiveScene(state.requestedScene + 1, "next"), { signal });
     nodes.dots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        setActiveScene(Number(dot.getAttribute("data-scene-index")), "jump");
-      });
+      const index = Number(dot.getAttribute("data-scene-index"));
+      if (index >= scenes().length) {
+        dot.setAttribute("disabled", "");
+        return;
+      }
+      dot.addEventListener("click", () => setActiveScene(index, "jump"), { signal });
     });
-    nodes.controls?.addEventListener("keydown", onControlKey);
-    reducedQuery.addEventListener("change", onReducedChange);
+    nodes.controls?.addEventListener("keydown", onControlKey, { signal });
+    nodes.product?.addEventListener(
+      "error",
+      () => {
+        nodes.product.setAttribute("data-placeholder", "true");
+        nodes.product.alt = `${nodes.product.alt || "Pieza"} — activo no disponible. NO PUBLICABLE.`;
+      },
+      { signal }
+    );
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        state.visible = document.visibilityState !== "hidden";
+      },
+      { signal }
+    );
   }
 
   async function loadManifest() {
     try {
       const response = await fetch("data/scenes.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("scenes.json missing");
-      manifest = await response.json();
+      const manifest = await response.json();
+      state.scenes = Array.isArray(manifest.scenes) ? manifest.scenes : [];
     } catch {
-      manifest = {
-        ...FALLBACK_SCENES,
-        scenes: [
-          {
-            id: "origen",
-            index: 0,
-            theme: "frailejon",
-            productId: "anillo-flor-de-frailejon",
-            name: nodes.name?.textContent?.trim() || "Anillo flor de frailejón",
-            concept: "Origen",
-            description: nodes.description?.textContent?.trim() || "",
-            narrative: nodes.narrative?.textContent?.trim() || "",
-            material: nodes.material?.textContent?.trim() || "",
-            launchPriceCOP: Number(nodes.launch?.getAttribute("data-price-cop")) || 417568,
-            regularPriceCOP: Number(nodes.regular?.getAttribute("data-price-cop")) || 469177,
-            themeColor: "#80647D",
-            productImage: {
-              status: "placeholder",
-              src: nodes.product?.getAttribute("src"),
-              width: 400,
-              height: 400,
-              alt: nodes.product?.getAttribute("alt"),
-            },
-            assetStatus: "placeholder",
+      state.scenes = [
+        {
+          id: "origen",
+          index: 0,
+          theme: "frailejon",
+          productId: "anillo-flor-de-frailejon",
+          name: nodes.name?.textContent?.trim() || "Anillo flor de frailejón",
+          concept: "Origen",
+          description: nodes.description?.textContent?.trim() || "",
+          narrative: nodes.narrative?.textContent?.trim() || "",
+          material: nodes.material?.textContent?.trim() || "",
+          launchPriceCOP: Number(nodes.launch?.getAttribute("data-price-cop")) || 417568,
+          regularPriceCOP: Number(nodes.regular?.getAttribute("data-price-cop")) || 469177,
+          themeColor: "#80647D",
+          productImage: {
+            status: "placeholder",
+            src: nodes.product?.getAttribute("src"),
+            width: 400,
+            height: 400,
+            alt: nodes.product?.getAttribute("alt"),
           },
-        ],
-      };
+          assetStatus: "placeholder",
+        },
+      ];
     }
-    state.scenes = Array.isArray(manifest.scenes) ? manifest.scenes : [];
   }
 
   async function init() {
+    if (started) return;
+    started = true;
     await loadManifest();
     bind();
-    const start = Number.isInteger(manifest.defaultIndex) ? manifest.defaultIndex : 0;
-    state.activeScene = start;
-    const scene = scenes()[start];
+    const scene = scenes()[0];
     if (scene) {
+      state.confirmedScene = 0;
+      state.requestedScene = 0;
       sync(scene, "init");
       state.isTransitioning = false;
     }
+    state.ready = true;
   }
 
   function destroy() {
-    cancelAnimations();
-    nodes.controls?.removeEventListener("keydown", onControlKey);
-    reducedQuery.removeEventListener("change", onReducedChange);
+    motion?.cancel?.();
+    bindController?.abort();
+    bindController = null;
+    started = false;
   }
 
   return {
     init,
     destroy,
-    setActiveScene,
-    getState() {
-      return { ...state, scene: current() };
+    attachMotion(api) {
+      motion = api;
     },
-    isReducedMotion: prefersReducedMotion,
+    setActiveScene,
+    getNodes: () => nodes,
+    getState() {
+      return {
+        ...state,
+        activeScene: state.confirmedScene,
+        scene: scenes()[state.confirmedScene],
+      };
+    },
   };
 }
