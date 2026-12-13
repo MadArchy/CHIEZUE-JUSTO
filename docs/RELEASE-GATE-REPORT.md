@@ -1,55 +1,66 @@
-# CHIEZUE — Final Visual Integration & Release Gate Report (`NO_GO`)
+# CHIEZUE — Art Direction Closure & Release Gate Report (`NO_GO`)
 
-**Autorización vigente:** `AUTHORIZE_CHZ_VISUAL_MASTER_R2_FINAL_NATIVE_IMAGE_GENERATION` *(continúa `AUTHORIZE_CHZ_FINAL_VISUAL_INTEGRATION_AND_GATE_SYNCHRONIZATION`)*  
+**Autorización vigente:** `AUTHORIZE_CHZ_VISUAL_MASTER_R2_ART_DIRECTION_CLOSURE` *(cierre de dirección artística sobre `AUTHORIZE_CHZ_FINAL_VISUAL_ACCEPTANCE_PREVIEW`)*  
 **Proyecto:** CHIEZUE — Immersive Jewelry Experience 1.0  
 **Fecha de actualización:** 2026-12-13  
 **Rama activa:** `feat/chz-visual-master-experience`  
-**SHA base de entrada:** `843235dfeb56efddb93fdd513e6d4017e4ad31ff`  
+**SHA base auditado:** `3f86539aac4b81c9811fb200d7d207032122d587`  
 **SHA de integración R2 (`5/5`):** `341fdc859fad078d4d82c7bdb9ab4fcfa990ed14`  
-**Congelación funcional:** **ACTIVA** *(ingeniería MVP congelada; sin frameworks, sin WhatsApp/indexación activos y sin `CHZ-08` hasta entrega y aprobación de insumos oficiales)*.
+**Congelación técnica y visual:** **ACTIVA** *(ingeniería MVP congelada; línea visual Visual Master R2 congelada; sin R3, sin frameworks, sin WhatsApp/indexación activos y sin `CHZ-08` hasta entrega de insumos oficiales y aprobación humana definitiva)*.
 
 ---
 
-## 1. Activos Recibidos e Integrados (`5/5` Conceptuales R2)
+## 1. Cierre de Dirección Artística (`Visual Master R2`)
 
-- **Insumos oficiales en `referencias/official-inputs/`:** **`0` entregados** *(las 6 subcarpetas `branding/`, `catalog/`, `commercial/`, `legal/`, `products/` y `scenes/` contienen únicamente `.gitkeep`)*.
-- **Activos conceptuales R2 generados nativamente e integrados (`5/5`):**
-  1. `card-espiral-agua` (`assets/visual/optimized/card-espiral-agua.webp`, `720×960`, `64,628 B`, SHA `698561ef...`) → Tarjeta 2 *La Colección*.
-  2. `card-luna-llena` (`assets/visual/optimized/card-luna-llena.webp`, `720×960`, `71,292 B`, SHA `698561ef...`) → Tarjeta 4 *La Colección*.
-  3. `oficio-atelier` (`assets/visual/optimized/oficio-atelier.webp`, `1280×720`, `104,230 B`, SHA `698561ef...`) → Fondo editorial *Nuestro Oficio*.
-  4. `origen_flor_de_frailejon_r2` (`assets/visual/optimized/hero-frailejon-r2.webp`, `1024×1024`, `94,864 B`, SHA `341fdc85...`) → Joya protagonista 3/4 sobre roca mineral en Escena 01 *Origen*.
-  5. `bg_origen_r2` (`assets/visual/optimized/bg-origen-r2.webp`, `1344×756`, `85,230 B` y `bg-origen-r2-mobile.webp`, `1080×608`, `52,266 B`, SHA `341fdc85...`) → Fondo andino con sol dorado arriba a la derecha en Escena 01 *Origen*.
-- **Clasificación:** los `5/5` recursos permanecen marcados como **`GENERATED_CONCEPT · NO PUBLICABLE`** (`data-placeholder="true"`), preservando originales en `assets/visual/generated/` *(excluidos del paquete público)*.
+Tras la revisión de [`evidence/chz-visual-master-r2-final/CHIEZUE-FINAL-VISUAL-ACCEPTANCE.pdf`](../evidence/chz-visual-master-r2-final/CHIEZUE-FINAL-VISUAL-ACCEPTANCE.pdf) (`13` páginas estáticas completas) y sus capturas comparativas frente a [`referencias/diseno-aprobado.png`](../referencias/diseno-aprobado.png), la dirección artística de **Visual Master R2 (`5/5`)** queda dictaminada como favorable como base visual definitiva del proyecto (`ART_DIRECTION_REVIEW: FAVORABLE`, `VISUAL_BASELINE: FROZEN`, `VISUAL_MASTER_R3: NOT_REQUIRED`), quedando la aprobación final reservada al Responsable Humano (`VISUAL_APPROVAL: PENDING_HUMAN_APPROVAL`).
+
+### Elementos conservados en la línea base congelada
+1. Portada cinematográfica (*Escena 01 · Origen* R2).
+2. Cuatro escenas cinematográficas (*Origen*, *Reflejo*, *Cosmos*, *Luz*).
+3. **CHIEZUE Motion Engine 1.0** (WAAPI + Intersection Observer nativos).
+4. Composición general y proporciones de primer pantallazo (`605 / 666 / 702 px`).
+5. Perspectiva tridimensional 3/4 de la joya protagonista con aro abierto sobre roca mineral (`hero-frailejon-r2.webp`).
+6. Paleta cromática aprobada (`#211B1E`, `#392D2D`, `#80647D`, `#C9A17E`, `#F4E8DD`, más acentos de escena).
+7. Tipografías locales (`Cormorant Garamond` y `Manrope`).
+8. Encabezado minimalista sin cuenta ficticia.
+9. Banda horizontal de 5 categorías reales (*Anillos*, *Aretes*, *Dijes*, *Brazaletes*, *Argollas*).
+10. Sección *La Colección* con las 4 tarjetas editoriales unificadas sobre travertino y seda champaña.
+11. Sección *Nuestro Oficio* con banco artesanal de orfebrería (`oficio-atelier.webp`).
+12. Estructura móvil sin desbordamiento horizontal (`390×844` y `360×800`).
 
 ---
 
-## 2. Recursos Oficiales Pendientes del Propietario (`19` Ítems)
+## 2. Hallazgo Visual Pendiente y Reglas de Integración Comercial Futura
 
-Ver detalle en [`docs/FINAL-ASSET-INVENTORY.md`](FINAL-ASSET-INVENTORY.md): logo SVG oficial (`AST-04`), PDF original (`AST-01`), fotografías reales de las 22 piezas (`AST-06`) y escenas/taller (`AST-05`), 18 materiales, 3 categorías pendientes, tallas, disponibilidad, vigencia promocional (`DAT-05`), WhatsApp Business (`DAT-01`), textos *La Marca*/*Nuestro Oficio* y redes (`DAT-03`), dominio HTTPS (`DAT-02`) y políticas legales Colombia Ley 1581 / Ley 1480 (`DAT-04`).
+- **Hallazgo abierto:** existe una diferencia visual entre la calidad cinematográfica conceptual de la portada R2 y la presentación provisional del catálogo ([`joyeria.html`](../joyeria.html)) y las 22 fichas individuales (`productos/*.html`), donde persisten siluetas SVG placeholder `NO PUBLICABLE`.
+- **Prohibición:** no resolver esta brecha inventando ni generando fotografías comerciales sintéticas; debe cerrarse exclusivamente mediante fotografías auténticas suministradas y aprobadas por el propietario (`CATALOG_PHOTOGRAPHY: PENDING_OFFICIAL_ASSETS`, `PRODUCT_DETAIL_PHOTOGRAPHY: PENDING_OFFICIAL_ASSETS`).
+- **Criterios obligatorios al recibir las fotografías reales de las 22 piezas (`referencias/official-inputs/`):**
+  - Asociar cada archivo con su `productId` exacto en [`data/products.json`](../data/products.json) sin alterar precios ni datos comerciales sin autorización escrita.
+  - Conservar los archivos originales entregados y generar derivados WebP/AVIF optimizados manteniendo coherencia editorial taupe, mineral y champaña cuando proceda, preservando siempre las características físicas reales de las joyas.
+  - Actualizar catálogo, 22 fichas estáticas, bolsa y productos relacionados manteniendo coherencia visual entre portada y fichas, y verificar rendimiento y accesibilidad tras la integración.
 
 ---
 
-## 3. Sincronización `CHZ-07_INCOMPLETE` y Bloqueos Reales Restantes (`9`)
+## 3. Activos R2 Integrados (`5/5`) e Insumos Oficiales Pendientes (`19`)
 
-- **Causa investigada:** [`js/seo/publication-guard.js`](../js/seo/publication-guard.js#L58) evaluaba `chz07Complete: false` en [`data/site-config.json`](../data/site-config.json#L18); se sincronizó a `"chz07Complete": true` porque `CHZ-07` está ratificado (`TECHNICALLY_ACCEPTED`, `F07-01/02/03: RESOLVED`), manteniendo `"qaComplete": false` (`QA_INCOMPLETE`) hasta completar pruebas físicas iOS/Android, accesibilidad manual y métricas productivas.
-- **Bloqueos activos en [`tests/check-publication-readiness.mjs`](../tests/check-publication-readiness.mjs) (`9`):**
+- **Activos conceptuales R2 (`5/5`, `GENERATED_CONCEPT · NO PUBLICABLE`, `data-placeholder="true"`):** `card-espiral-agua.webp`, `card-luna-llena.webp`, `oficio-atelier.webp` (SHA `698561ef6e9b3e65537fcbb86efcc63212658719`), `hero-frailejon-r2.webp`, `bg-origen-r2.webp` y `bg-origen-r2-mobile.webp` (SHA `341fdc859fad078d4d82c7bdb9ab4fcfa990ed14`).
+- **Insumos oficiales recibidos en `referencias/official-inputs/`:** **`0`** (permanecen pendientes los `19` ítems de [`docs/FINAL-ASSET-INVENTORY.md`](FINAL-ASSET-INVENTORY.md): logo oficial SVG `AST-04`, PDF original `AST-01`, fotos reales de las 22 piezas `AST-06` y escenas/taller `AST-05`, 18 materiales, 3 categorías, tallas, stock, vigencia promocional `DAT-05`, WhatsApp Business `DAT-01`, textos y redes `DAT-03`, dominio HTTPS `DAT-02` y políticas legales Colombia Ley 1581 / Ley 1480 `DAT-04`).
+
+---
+
+## 4. Bloqueos Reales de Publicación (`9`) y Evidencia Técnica Vigente
+
+- **Bloqueos activos en [`tests/check-publication-readiness.mjs`](../tests/check-publication-readiness.mjs) (sin relajar ni alterar):**
   1. `OFFICIAL_DOMAIN` (`siteUrl: null`)
   2. `HUMAN_PUBLICATION_APPROVAL` (`publicationApproved: false`)
-  3. `VISUAL_APPROVAL` (`visualApproval: false` — revisión humana pendiente de R2)
-  4. `QA_INCOMPLETE` (`qaComplete: false` — dispositivos físicos y lector de pantalla)
+  3. `VISUAL_APPROVAL` (`visualApproval: false` — aprobación humana final pendiente)
+  4. `QA_INCOMPLETE` (`qaComplete: false` — `PHYSICAL_DEVICE_QA` en iOS/Android, lector de pantalla manual y métricas productivas)
   5. `WHATSAPP` (`whatsappNumber: null`, `whatsappEnabled: false`, `whatsappConfirmed: false`)
-  6. `OFFICIAL_PHOTOGRAPHY` (22 piezas con `imageStatus: "placeholder"`)
-  7. `OFFICIAL_LOGO` (falta `assets/icons/logo-chiezue.svg`)
-  8. `LEGAL_POLICIES` (falta `legal/*.html`)
+  6. `OFFICIAL_PHOTOGRAPHY` (22 piezas en `imageStatus: "placeholder"`)
+  7. `OFFICIAL_LOGO` (ausencia de `assets/icons/logo-chiezue.svg`)
+  8. `LEGAL_POLICIES` (ausencia de `legal/*.html`)
   9. `PLACEHOLDER_ASSETS` (`27` páginas HTML con `data-placeholder="true"` / `NO PUBLICABLE`)
-
----
-
-## 4. Resultados de Validación, Rendimiento y Comparativa (`341fdc859fad078d4d82c7bdb9ab4fcfa990ed14`)
-
-- **Suites automatizadas ([`r2-final-qa.json`](../evidence/chz-visual-master-r2-final/r2-final-qa.json)):** **`16/16` en `EXIT 0`**, incluyendo `validate-public-package.mjs` (`97` archivos, fingerprint `3bdef825db855b9a0a5765da9c6828b9dea7cd76cad1b9d11d540e9566e82ada`), `check-publication-readiness.mjs` (`BLOCKED`, `blocks 9`), `validate-publication-readiness.negative.mjs` (`18`), `validate-seo.negative.mjs` (`20`) y `browser-qa-chz03` a `chz07` (`5/5` `PASS`).
-- **Rendimiento de laboratorio ([`performance-r2-final.json`](../evidence/chz-visual-master-r2-final/performance-r2-final.json)):** LCP Desktop `180 / 108 / 116 ms` (prom. `134.7 ms`), CLS máx `0.0024`, `0` long tasks, LCP Móvil (`CPU×4 + 3G`) `2,152 ms` (CLS `0.00022`), Motion Engine **`61.2 FPS`** (`16.33 ms` media, `0` frames `> 20 ms`), `heapDelta +418,964 B`.
-- **Capturas y comparativa tripartita:** ver [`docs/CHZ-VISUAL-MASTER-R2-REPORT.md`](CHZ-VISUAL-MASTER-R2-REPORT.md) y [`docs/CHZ-VISUAL-MASTER-R2-COMPARISON.md`](CHZ-VISUAL-MASTER-R2-COMPARISON.md).
+- **Validación técnica congelada (`341fdc859fad078d4d82c7bdb9ab4fcfa990ed14` / `3f86539aac4b81c9811fb200d7d207032122d587`):** `16/16` suites `EXIT 0` ([`r2-final-qa.json`](../evidence/chz-visual-master-r2-final/r2-final-qa.json)), paquete QA `97` archivos (`3bdef825db855b9a0a5765da9c6828b9dea7cd76cad1b9d11d540e9566e82ada`), LCP Desktop `180 / 108 / 116 ms` (prom. `134.7 ms`), CLS `0.0024`, Motion Engine `61.2 FPS` ([`performance-r2-final.json`](../evidence/chz-visual-master-r2-final/performance-r2-final.json)).
 
 ---
 
@@ -57,12 +68,17 @@ Ver detalle en [`docs/FINAL-ASSET-INVENTORY.md`](FINAL-ASSET-INVENTORY.md): logo
 
 ```text
 RELEASE_DECISION: NO_GO
-VISUAL_MASTER_R2: IMPLEMENTED_AWAITING_HUMAN_REVIEW
+VISUAL_MASTER_R2: COMPLETED
 CONCEPTUAL_R2_ASSETS: 5/5
-PENDING_CONCEPTUAL_VISUAL_ASSETS: 0
+ART_DIRECTION_REVIEW: FAVORABLE
+VISUAL_BASELINE: FROZEN
+VISUAL_MASTER_R3: NOT_REQUIRED
+CATALOG_PHOTOGRAPHY: PENDING_OFFICIAL_ASSETS
+PRODUCT_DETAIL_PHOTOGRAPHY: PENDING_OFFICIAL_ASSETS
+VISUAL_APPROVAL: PENDING_HUMAN_APPROVAL
+PHYSICAL_DEVICE_QA: PENDING_HUMAN_TESTING
 MVP_CORE: TECHNICALLY_RATIFIED_AND_FROZEN
 CHZ-07: TECHNICALLY_ACCEPTED
-VISUAL_APPROVAL: PENDING_HUMAN_APPROVAL
 COMMERCIAL_READINESS: PENDING_OWNER_INPUT
 SECURITY_VALIDATION: PASS
 PUBLIC_PACKAGE_QA: PASS
