@@ -1,10 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" data-placeholder="true">
-  <title>CHIEZUE wordmark proposal placeholder - NO PUBLICABLE</title>
-  <g stroke="#C9A17E" stroke-width="1.1" fill="none" stroke-linecap="round">
-    <line x1="110" y1="2" x2="110" y2="18" />
-    <line x1="102" y1="10" x2="118" y2="10" />
-    <line x1="106" y1="6" x2="114" y2="14" stroke-opacity="0.7" />
-    <line x1="114" y1="6" x2="106" y2="14" stroke-opacity="0.7" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" data-placeholder="true" role="img" aria-label="CHIEZUE">
+  <title>CHIEZUE — Logo SVG recreado (propuesta provisional · NO PUBLICABLE)</title>
+  <defs>
+    <linearGradient id="chz-star-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7EE" />
+      <stop offset="45%" stop-color="#F4E8DD" />
+      <stop offset="85%" stop-color="#C9A17E" />
+      <stop offset="100%" stop-color="#9A7250" />
+    </linearGradient>
+    <radialGradient id="chz-core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#F4E8DD" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#C9A17E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="chz-word-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0" />
+      <stop offset="65%" stop-color="#F4E8DD" />
+      <stop offset="100%" stop-color="#D9C3B0" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(110 12)">
+    <circle r="7.5" fill="url(#chz-core-glow)" />
+    <g stroke="#C9A17E" stroke-width="0.65" stroke-opacity="0.72" stroke-linecap="round">
+      <line x1="-4.6" y1="-4.6" x2="4.6" y2="4.6" />
+      <line x1="4.6" y1="-4.6" x2="-4.6" y2="4.6" />
+    </g>
+    <path d="M 0 -10.5 L 1.7 -1.7 L 10.5 0 L 1.7 1.7 L 0 10.5 L -1.7 1.7 L -10.5 0 L -1.7 -1.7 Z" fill="url(#chz-star-grad)" />
+    <circle r="1.25" fill="#FFFDF9" />
   </g>
-  <text x="110" y="42" text-anchor="middle" fill="#F4E8DD" font-size="22" font-family="'Cormorant Garamond', 'Times New Roman', serif" letter-spacing="8">CHIEZUE</text>
+  <text x="110" y="43" text-anchor="middle" fill="url(#chz-word-grad)" font-size="22" font-weight="500" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" letter-spacing="7.5">CHIEZUE</text>
 </svg>

@@ -62,12 +62,12 @@ export function initCardStagger(root = document) {
         observer.unobserve(card);
         const anim = card.animate(
           [
-            { opacity: 0, transform: "translate3d(0, 14px, 0)" },
+            { opacity: 0.82, transform: "translate3d(0, 10px, 0)" },
             { opacity: 1, transform: "translate3d(0, 0, 0)" },
           ],
           {
-            duration: 380,
-            delay: Math.min(batchIndex, 5) * 48,
+            duration: 340,
+            delay: Math.min(batchIndex, 4) * 38,
             easing: EASE,
             fill: "backwards",
           }
@@ -142,6 +142,50 @@ export function initProductZoom(root = document) {
       resetZoom();
       figure.classList.remove("has-zoom");
       controller.abort();
+    },
+  };
+}
+
+/**
+ * Floating "back to top" button shown after scrolling past 520px.
+ */
+export function initBackToTop(root = document) {
+  const body = root.body || document.body;
+  if (!body) return { destroy() {} };
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "back-to-top";
+  btn.setAttribute("aria-label", "Volver arriba");
+  btn.textContent = "↑";
+  body.append(btn);
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  let lastVisible = null;
+
+  function sync() {
+    const visible = window.scrollY > 520;
+    if (visible === lastVisible) return;
+    lastVisible = visible;
+    btn.classList.toggle("is-visible", visible);
+  }
+
+  btn.addEventListener(
+    "click",
+    () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    },
+    { signal }
+  );
+
+  sync();
+  window.addEventListener("scroll", sync, { signal, passive: true });
+
+  return {
+    destroy() {
+      controller.abort();
+      btn.remove();
     },
   };
 }

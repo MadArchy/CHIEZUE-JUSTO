@@ -894,30 +894,119 @@
 }
 
 @media (max-width: 767px) {
+  .hero {
+    padding-top: calc(var(--header-height) + 6px);
+  }
+
+  .hero-grid {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+    gap: var(--space-16);
+  }
+
   .hero-copy h1 {
-    font-size: clamp(2.4rem, 11vw, 3.6rem);
+    font-size: clamp(2.15rem, 10vw, 3rem);
     margin: var(--space-8) 0 4px;
   }
 
+  .hero-subtitle {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-copy p[data-scene-narrative] {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .hero-cta-wrap {
+    margin-top: var(--space-16);
+  }
+
+  .hero-stage {
+    min-height: clamp(14rem, 56vw, 18rem);
+  }
+
+  .jewel-frame {
+    width: min(72vw, 290px);
+  }
+
+  .hero-card {
+    background: rgba(24, 18, 21, 0.62);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(201, 161, 126, 0.22);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 4px;
+  }
+
   .hero-card h2 {
-    font-size: clamp(1.6rem, 7vw, 2rem);
+    font-size: clamp(1.45rem, 6.5vw, 1.85rem);
+  }
+
+  .hero-card-actions {
+    width: 100%;
+  }
+
+  .hero-card-actions .btn {
+    flex: 1 1 auto;
   }
 
   .hero-explore {
     width: 100%;
   }
 
+  .band--categories {
+    padding: 8px 0;
+  }
+
   .category-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    gap: 10px;
+    padding: 6px var(--gutter);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .category-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-link {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid rgba(201, 161, 126, 0.24);
+    border-radius: 999px;
+    background: rgba(33, 27, 30, 0.86);
+    white-space: nowrap;
+    font-size: 0.96rem;
+    scroll-snap-align: start;
   }
 
   .category-link:last-child {
-    grid-column: 1 / -1;
-    border-bottom: 0;
+    grid-column: auto;
+    border-bottom: 1px solid rgba(201, 161, 126, 0.24);
+  }
+
+  .category-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .band {
+    padding: var(--space-40) 0;
   }
 
   .gallery-scroller {
-    grid-auto-columns: minmax(76%, 76%);
+    grid-auto-columns: minmax(74%, 74%);
+    scroll-padding-inline: var(--gutter);
   }
 }
 

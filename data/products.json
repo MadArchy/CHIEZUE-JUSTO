@@ -35,13 +35,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/hero/anillo-flor-de-frailejon.placeholder.svg",
+          "src": "assets/visual/optimized/hero-frailejon-r2.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/hero-frailejon-r2.webp",
+          "width": 1024,
+          "height": 1024,
           "role": "primary",
-          "alt": "Marcador visual de Anillo flor de frailejón. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Anillo flor de frailejón. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -83,13 +83,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-anillo-flor-de-niebla.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-anillo-flor-de-niebla.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Anillo flor de niebla. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Anillo flor de niebla. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -131,13 +131,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-anillo-petalo-de-alba.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-anillo-petalo-de-alba.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Anillo pétalo de alba. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Anillo pétalo de alba. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -179,13 +179,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-aretes-topitos-flor-de-alba.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-aretes-topitos-flor-de-alba.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Aretes topitos flor de alba. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Aretes topitos flor de alba. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -226,13 +226,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/card-espiral-agua.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/card-espiral-agua.webp",
+          "width": 720,
+          "height": 960,
           "role": "primary",
-          "alt": "Marcador visual de Aretes espiral de agua. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Aretes espiral de agua. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -273,13 +273,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-candongas-espiral-de-agua-grande.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-candongas-espiral-de-agua-grande.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Candongas espiral de agua grande. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Candongas espiral de agua grande. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -320,13 +320,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-peces-corriente-de-montana.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-peces-corriente-de-montana.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Peces corriente de montaña. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Peces corriente de montaña. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -366,13 +366,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-peces-corriente-de-montana-dorados.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-peces-corriente-de-montana-dorados.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Peces corriente de montaña dorados. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Peces corriente de montaña dorados. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -460,13 +460,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-hojas-monstera-dorada.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-hojas-monstera-dorada.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Hojas monstera dorada. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Hojas monstera dorada. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -507,13 +507,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-brazalete-jardin-de-plata.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-brazalete-jardin-de-plata.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Brazalete jardín de plata. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Brazalete jardín de plata. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -604,13 +604,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/hero/dije-sol-de-sabana.placeholder.svg",
+          "src": "assets/visual/optimized/card-sol-sabana.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/card-sol-sabana.webp",
+          "width": 720,
+          "height": 960,
           "role": "primary",
-          "alt": "Marcador visual de Dije sol de sabana. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Dije sol de sabana. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -652,13 +652,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-dije-agata-de-niebla.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-dije-agata-de-niebla.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Dije ágata de niebla. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Dije ágata de niebla. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -702,13 +702,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/hero/anillo-luna-llena.placeholder.svg",
+          "src": "assets/visual/optimized/card-luna-llena.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/card-luna-llena.webp",
+          "width": 720,
+          "height": 960,
           "role": "primary",
-          "alt": "Marcador visual de Anillo luna llena. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Anillo luna llena. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -752,13 +752,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/hero/anillo-espejo-de-laguna.placeholder.svg",
+          "src": "assets/visual/optimized/card-espejo-laguna.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/card-espejo-laguna.webp",
+          "width": 720,
+          "height": 960,
           "role": "primary",
-          "alt": "Marcador visual de Anillo espejo de laguna. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Anillo espejo de laguna. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -896,13 +896,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-anillo-corteza-y-brillo.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-anillo-corteza-y-brillo.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Anillo corteza y brillo. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Anillo corteza y brillo. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",

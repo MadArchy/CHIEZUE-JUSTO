@@ -15,6 +15,38 @@ if (!form || !grid) {
   const count = document.querySelector("[data-catalog-count]");
   const empty = document.querySelector("[data-catalog-empty]");
   const cards = [...grid.querySelectorAll("[data-product-card]")];
+  const familyLinks = [...document.querySelectorAll(".family-nav a")];
+
+  const searchField = search?.closest(".field");
+  searchField?.classList.add("field--search");
+  const filterToggle = document.createElement("button");
+  filterToggle.type = "button";
+  filterToggle.className = "btn btn--ghost catalog-filter-toggle";
+  filterToggle.setAttribute("aria-expanded", "false");
+  filterToggle.textContent = "Filtros y orden";
+  if (searchField) {
+    searchField.insertAdjacentElement("afterend", filterToggle);
+  }
+  form.classList.add("is-mobile-collapsed");
+  filterToggle.addEventListener("click", () => {
+    const collapsed = form.classList.toggle("is-mobile-collapsed");
+    filterToggle.setAttribute("aria-expanded", String(!collapsed));
+  });
+
+  function syncFilterToggleLabel() {
+    let activeCount = 0;
+    if (family.value) activeCount += 1;
+    if (category.value) activeCount += 1;
+    if (material.value) activeCount += 1;
+    if (min.value) activeCount += 1;
+    if (max.value) activeCount += 1;
+    if (sort.value && sort.value !== "original") activeCount += 1;
+    filterToggle.textContent = activeCount > 0 ? `Filtros y orden (${activeCount})` : "Filtros y orden";
+    familyLinks.forEach((link) => {
+      const linkFamily = new URL(link.href, window.location.href).searchParams.get("family") || "";
+      link.classList.toggle("is-active", Boolean(family.value) && linkFamily === family.value);
+    });
+  }
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("family")) family.value = params.get("family");
@@ -58,6 +90,7 @@ if (!form || !grid) {
 
     if (count) count.textContent = `${visible.length} ${visible.length === 1 ? "pieza" : "piezas"}`;
     if (empty) empty.hidden = visible.length !== 0;
+    syncFilterToggleLabel();
   }
 
   function resetAll() {
