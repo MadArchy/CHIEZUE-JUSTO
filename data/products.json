@@ -554,13 +554,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-dije-sol-de-paramo.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-dije-sol-de-paramo.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Dije sol de páramo. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Dije sol de páramo. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",

@@ -1,5 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" data-placeholder="true">
-  <title>Marcador de pieza - NO PUBLICABLE</title>
-  <ellipse cx="100" cy="118" rx="46" ry="46" fill="none" stroke="#C9A17E" stroke-width="8"/>
-  <circle cx="100" cy="62" r="16" fill="#80647D"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" data-placeholder="true" role="img" aria-label="Pieza en preparación visual">
+  <title>CHIEZUE — Boceto editorial en preparación · NO PUBLICABLE</title>
+  <defs>
+    <linearGradient id="chz-ph-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6EC" />
+      <stop offset="48%" stop-color="#E6C9AE" />
+      <stop offset="100%" stop-color="#A67C58" />
+    </linearGradient>
+    <radialGradient id="chz-ph-halo" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#C9A17E" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#80647D" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#211B1E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="138" r="96" fill="url(#chz-ph-halo)" />
+  <circle cx="120" cy="138" r="68" fill="none" stroke="url(#chz-ph-gold)" stroke-width="0.9" stroke-opacity="0.42" stroke-dasharray="3 5" />
+  <ellipse cx="120" cy="144" rx="46" ry="34" fill="none" stroke="url(#chz-ph-gold)" stroke-width="2.2" />
+  <ellipse cx="120" cy="140" rx="46" ry="34" fill="none" stroke="#FFF7EE" stroke-width="0.8" stroke-opacity="0.65" />
+  <ellipse cx="120" cy="147" rx="37" ry="25" fill="none" stroke="#9B7350" stroke-width="1.1" stroke-opacity="0.7" />
+  <g transform="translate(120 96)">
+    <path d="M 0 -13 L 2.2 -2.2 L 13 0 L 2.2 2.2 L 0 13 L -2.2 2.2 L -13 0 L -2.2 -2.2 Z" fill="url(#chz-ph-gold)" />
+    <circle r="1.5" fill="#FFFDF9" />
+  </g>
+  <line x1="76" y1="226" x2="164" y2="226" stroke="#C9A17E" stroke-width="0.75" stroke-opacity="0.45" />
+  <text x="120" y="246" text-anchor="middle" fill="#E9D6C5" font-size="9.5" font-family="'Cormorant Garamond', Georgia, serif" letter-spacing="3.2">COLECCIÓN AMANECER</text>
+  <text x="120" y="263" text-anchor="middle" fill="#C9A17E" fill-opacity="0.82" font-size="7.2" font-family="Manrope, sans-serif" letter-spacing="2.2">IMAGEN EN PREPARACIÓN</text>
 </svg>
