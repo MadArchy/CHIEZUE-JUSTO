@@ -1,0 +1,41 @@
+{
+  "config": {
+    "siteName": "CHIEZUE",
+    "locale": "es-CO",
+    "language": "es",
+    "currency": "COP",
+    "siteUrl": null,
+    "environment": "development",
+    "indexingEnabled": false,
+    "publicationApproved": false,
+    "canonicalStatus": "PENDING_OFFICIAL_DOMAIN",
+    "sitemapStatus": "PENDING_OFFICIAL_DOMAIN",
+    "indexingStatus": "DISABLED",
+    "logoUrl": null,
+    "defaultSocialImage": null,
+    "socialProfiles": [],
+    "searchConsole": "NOT_CONFIGURED"
+  },
+  "blocks": [
+    "OFFICIAL_DOMAIN",
+    "HUMAN_PUBLICATION_APPROVAL",
+    "VISUAL_APPROVAL",
+    "QA_INCOMPLETE",
+    "WHATSAPP",
+    "OFFICIAL_PHOTOGRAPHY",
+    "OFFICIAL_LOGO",
+    "LEGAL_POLICIES",
+    "PLACEHOLDER_ASSETS"
+  ],
+  "PUBLICATION_READINESS_STATUS": "BLOCKED",
+  "placeholderPages": 27,
+  "visualApproval": false,
+  "chz07Complete": true,
+  "qaComplete": false,
+  "candidateFingerprint": "f5cefb658378be97c069fe1594176ef5c8da7dfab0a7d9a051e84f5c2ee9ad10",
+  "approvedFingerprint": null,
+  "SEO_IMPLEMENTATION_STATUS": "PASS",
+  "INDEXING_STATUS": "DISABLED",
+  "CANONICAL_STATUS": "PENDING_OFFICIAL_DOMAIN",
+  "SITEMAP_STATUS": "PENDING_OFFICIAL_DOMAIN"
+}

@@ -19,18 +19,18 @@
       "themeColor": "#80647D",
       "background": {
         "status": "generated-concept",
-        "src": "assets/visual/optimized/bg-origen.webp",
-        "mobileSrc": "assets/visual/optimized/bg-origen-mobile.webp"
+        "src": "assets/visual/optimized/bg-origen-r2.webp",
+        "mobileSrc": "assets/visual/optimized/bg-origen-r2-mobile.webp"
       },
       "productImage": {
         "status": "placeholder",
         "authenticity": "GENERATED_CONCEPT",
-        "src": "assets/visual/optimized/hero-frailejon.webp",
+        "src": "assets/visual/optimized/hero-frailejon-r2.webp",
         "avif": null,
-        "webp": "assets/visual/optimized/hero-frailejon.webp",
+        "webp": "assets/visual/optimized/hero-frailejon-r2.webp",
         "width": 1024,
         "height": 1024,
-        "alt": "Concepto visual generado por IA del anillo flor de frailejón sobre roca volcánica. NO PUBLICABLE. Fotografía real pendiente."
+        "alt": "Concepto visual generado por IA (R2) del anillo flor de frailejón en perspectiva tres cuartos sobre roca mineral. NO PUBLICABLE. Fotografía real pendiente."
       },
       "lighting": "dawn-amethyst",
       "environment": ["mountains", "mineral-depth", "dawn"],

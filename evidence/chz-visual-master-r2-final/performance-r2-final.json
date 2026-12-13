@@ -1,0 +1,330 @@
+{
+  "recordedAt": "2026-12-13T16:42:41.228Z",
+  "exitCode": 0,
+  "stdout": [
+    "PERFORMANCE_CHZ07 fps=61.2 lcp0=180"
+  ],
+  "performance": {
+    "conditions": {
+      "platform": "win32",
+      "release": "10.0.19045",
+      "cpus": [
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             ",
+        "AMD Ryzen 5 5600X 6-Core Processor             "
+      ],
+      "cpuCount": 12,
+      "totalMemMB": 40881,
+      "freeMemMB": 26835,
+      "placeholders": true,
+      "cache": "disabled via cache-bust query",
+      "network": "localhost",
+      "chrome": "Chrome/159.0.8154.58",
+      "viewport": "1440x900 then 390x844 throttled"
+    },
+    "runs": [
+      {
+        "label": "home-desktop-0",
+        "url": "http://127.0.0.1:4183/index.html?run=0",
+        "paint": {
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 156
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 156
+            }
+          ],
+          "nav": {
+            "ttfb": 7.9000000059604645,
+            "dcl": 135.2000000178814,
+            "load": 135.80000001192093,
+            "transferSize": 21068,
+            "encoded": 20768
+          },
+          "resources": 42,
+          "lcp": null
+        },
+        "nav": {
+          "ttfb": 7.9000000059604645,
+          "dcl": 135.2000000178814,
+          "load": 135.80000001192093,
+          "transferSize": 21068,
+          "encoded": 20768
+        },
+        "lcp": 180,
+        "cls": 0.0024018079836530897,
+        "longTasks": [],
+        "heap": 1095504,
+        "resources": 42
+      },
+      {
+        "label": "home-desktop-1",
+        "url": "http://127.0.0.1:4183/index.html?run=1",
+        "paint": {
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 84
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 84
+            }
+          ],
+          "nav": {
+            "ttfb": 1.7000000178813934,
+            "dcl": 49.099999994039536,
+            "load": 49.5,
+            "transferSize": 21068,
+            "encoded": 20768
+          },
+          "resources": 41,
+          "lcp": null
+        },
+        "nav": {
+          "ttfb": 1.7000000178813934,
+          "dcl": 49.099999994039536,
+          "load": 49.5,
+          "transferSize": 21068,
+          "encoded": 20768
+        },
+        "lcp": 108,
+        "cls": 0.0017485248196026128,
+        "longTasks": [],
+        "heap": 1029864,
+        "resources": 41
+      },
+      {
+        "label": "home-desktop-2",
+        "url": "http://127.0.0.1:4183/index.html?run=2",
+        "paint": {
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 88
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 88
+            }
+          ],
+          "nav": {
+            "ttfb": 2.2999999821186066,
+            "dcl": 63,
+            "load": 63.39999997615814,
+            "transferSize": 21068,
+            "encoded": 20768
+          },
+          "resources": 41,
+          "lcp": null
+        },
+        "nav": {
+          "ttfb": 2.2999999821186066,
+          "dcl": 63,
+          "load": 63.39999997615814,
+          "transferSize": 21068,
+          "encoded": 20768
+        },
+        "lcp": 116,
+        "cls": 0.0024018079836530897,
+        "longTasks": [],
+        "heap": 1464896,
+        "resources": 41
+      },
+      {
+        "label": "catalog",
+        "url": "http://127.0.0.1:4183/joyeria.html?run=0",
+        "paint": {
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 40
+            }
+          ],
+          "nav": {
+            "ttfb": 2.0999999940395355,
+            "dcl": 53.900000005960464,
+            "load": 56.80000001192093,
+            "transferSize": 36418,
+            "encoded": 36118
+          },
+          "resources": 31,
+          "lcp": null
+        },
+        "nav": {
+          "ttfb": 2.0999999940395355,
+          "dcl": 53.900000005960464,
+          "load": 56.80000001192093,
+          "transferSize": 36418,
+          "encoded": 36118
+        },
+        "lcp": 40,
+        "cls": 0.00021925761772853186,
+        "longTasks": [],
+        "heap": 1618044,
+        "resources": 31
+      },
+      {
+        "label": "pdp",
+        "url": "http://127.0.0.1:4183/productos/anillo-flor-de-frailejon.html?run=0",
+        "paint": {
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 32
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 32
+            }
+          ],
+          "nav": {
+            "ttfb": 2.0999999940395355,
+            "dcl": 66.7999999821186,
+            "load": 66.89999997615814,
+            "transferSize": 11344,
+            "encoded": 11044
+          },
+          "resources": 30,
+          "lcp": null
+        },
+        "nav": {
+          "ttfb": 2.0999999940395355,
+          "dcl": 66.7999999821186,
+          "load": 66.89999997615814,
+          "transferSize": 11344,
+          "encoded": 11044
+        },
+        "lcp": 32,
+        "cls": 0.00017580547860880272,
+        "longTasks": [],
+        "heap": 1986540,
+        "resources": 30
+      },
+      {
+        "label": "bag",
+        "url": "http://127.0.0.1:4183/bolsa.html?run=0",
+        "paint": {
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 24
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 24
+            }
+          ],
+          "nav": {
+            "ttfb": 1.800000011920929,
+            "dcl": 30,
+            "load": 30,
+            "transferSize": 6054,
+            "encoded": 5754
+          },
+          "resources": 27,
+          "lcp": null
+        },
+        "nav": {
+          "ttfb": 1.800000011920929,
+          "dcl": 30,
+          "load": 30,
+          "transferSize": 6054,
+          "encoded": 5754
+        },
+        "lcp": 56,
+        "cls": 0.0673153674976916,
+        "longTasks": [],
+        "heap": 2348600,
+        "resources": 27
+      }
+    ],
+    "mobileSlow": {
+      "label": "home-mobile-slow",
+      "url": "http://127.0.0.1:4183/index.html?slow=1",
+      "paint": {
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 672
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 672
+          }
+        ],
+        "nav": {
+          "ttfb": 151.5,
+          "dcl": 2604.4000000059605,
+          "load": 0,
+          "transferSize": 21068,
+          "encoded": 20768
+        },
+        "resources": 32,
+        "lcp": null
+      },
+      "nav": {
+        "ttfb": 151.5,
+        "dcl": 2604.4000000059605,
+        "load": 0,
+        "transferSize": 21068,
+        "encoded": 20768
+      },
+      "lcp": 2152,
+      "cls": 0.0002173779702923253,
+      "longTasks": [],
+      "heap": 2780872,
+      "resources": 32
+    },
+    "fps": {
+      "samples": 90,
+      "avgFrameMs": 16.334444444576903,
+      "fps": 61.22032514745268,
+      "slowFrames": 0,
+      "p95": 16.700000000000273
+    },
+    "stability": {
+      "heapStart": 3097609,
+      "heapEnd": 3516573,
+      "heapDelta": 418964,
+      "activeAnimations": 7,
+      "note": "Una medición no demuestra ausencia de fugas."
+    },
+    "INP_FIELD": "NOT MEASURED (synthetic local only)",
+    "PERFORMANCE_VALIDATION_STATUS": "MEASURED"
+  },
+  "motionFps": {
+    "fps": {
+      "samples": 90,
+      "avgFrameMs": 16.334444444576903,
+      "fps": 61.22032514745268,
+      "slowFrames": 0,
+      "p95": 16.700000000000273
+    },
+    "method": "rAF deltas during scene clicks",
+    "device": "headless Chrome desktop"
+  },
+  "stability": {
+    "heapStart": 3097609,
+    "heapEnd": 3516573,
+    "heapDelta": 418964,
+    "activeAnimations": 7,
+    "note": "Una medición no demuestra ausencia de fugas."
+  }
+}

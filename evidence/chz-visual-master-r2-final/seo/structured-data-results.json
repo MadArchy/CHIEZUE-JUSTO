@@ -1,0 +1,10 @@
+{
+  "liveJsonLd": false,
+  "syntheticGraphTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Product"
+  ],
+  "invented": []
+}
