@@ -15,7 +15,7 @@
   "socialProfiles": [],
   "searchConsole": "NOT_CONFIGURED",
   "visualApproval": false,
-  "chz07Complete": false,
+  "chz07Complete": true,
   "qaComplete": false,
   "approvedFingerprint": null
 }

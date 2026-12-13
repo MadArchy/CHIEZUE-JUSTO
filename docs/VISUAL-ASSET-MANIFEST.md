@@ -34,6 +34,9 @@
 | `GEN-ED-01` | `assets/visual/generated/editorial/card-bg-warm.jpg` | Fondo pedestal cálido neutro (`864×1152`) | `514,676` | `D711BA90CD0B24BFE3ED7EC0967F229E4BB7338AF55A8064C1F71A18E4204E58` | `GENERATED_CONCEPT` · `NO PUBLICABLE` |
 | `GEN-ED-02` | `assets/visual/generated/editorial/card-espejo-laguna.jpg` | Tarjeta editorial *Espejo de laguna* (`864×1152`) | `579,197` | `EB89AEC63530820443443421BB999ED606FA9DA0512F878B010E45A2DA107119` | `GENERATED_CONCEPT` · `NO PUBLICABLE` |
 | `GEN-ED-03` | `assets/visual/generated/editorial/card-sol-sabana.jpg` | Tarjeta editorial *Sol de sabana* (`864×1152`) | `803,640` | `8B358931BA734629D4B6D1D12A9B2601CE99EC51B4B1CAEDE6D87B3AEE9344A9` | `GENERATED_CONCEPT` · `NO PUBLICABLE` |
+| `GEN-ED-04` | `assets/visual/generated/editorial/card-espiral-agua.jpg` | Tarjeta editorial *Aretes espiral de agua* (`864×1152`, R2) | `632,727` | `8E104C7BC4A966C0317476D8B3063F389B33522EE3F80B17C43EE4BA23381F4B` | `GENERATED_CONCEPT` · `NO PUBLICABLE` |
+| `GEN-ED-05` | `assets/visual/generated/editorial/card-luna-llena.jpg` | Tarjeta editorial *Anillo luna llena* (`864×1152`, R2) | `636,317` | `B4C39A224ADB9FD0BAC5A223ECF5C1F60A04A8025D8FEA3C7D84F1B7E837ADA5` | `GENERATED_CONCEPT` · `NO PUBLICABLE` |
+| `GEN-ED-06` | `assets/visual/generated/editorial/oficio-atelier.jpg` | Banco de orfebre *Nuestro Oficio* (`1344×756`, R2) | `719,908` | `C5012BE3D7D9262E433F39CCD919CBF98C25B1072E67A77C544AC5D198A32E7B` | `GENERATED_CONCEPT` · `NO PUBLICABLE` |
 
 ---
 
@@ -49,31 +52,29 @@
 | `assets/visual/optimized/bg-cosmos-mobile.webp` | `1080×608` | `26,498` | `EFA1E420AE8852BC24B6B8128B1FD919B2FC3CE8705ACB50B542571212B9FA85` | Fondo móvil Escena 03 |
 | `assets/visual/optimized/bg-luz.webp` | `1344×756` | `83,474` | `A419C070D3F360F1CAA796A53EBB5E705C483750DF1E42C6A6A9344D77F26B98` | Fondo desktop Escena 04 |
 | `assets/visual/optimized/bg-luz-mobile.webp` | `1080×608` | `46,872` | `16F8ACFEBC8E5EA6E42F47DF842209DC81F6022EA21150222D062CDA31C136C9` | Fondo móvil Escena 04 |
-| `assets/visual/optimized/hero-frailejon.webp` | `1024×1024` | `126,526` | `BCB50E761DA437FCA6410FC7D99D71690489255957AB1230ED90C3DF55A8425C` | Protagonista Escena 01 y tarjeta colección |
+| `assets/visual/optimized/hero-frailejon.webp` | `1024×1024` | `126,526` | `BCB50E761DA437FCA6410FC7D99D71690489255957AB1230ED90C3DF55A8425C` | Protagonista Escena 01 |
 | `assets/visual/optimized/hero-laguna.webp` | `1024×1024` | `83,812` | `E11D93075353707B737B55BABF198E57C1D1331E164E93608AB67F9FE98C400C` | Protagonista Escena 02 |
-| `assets/visual/optimized/hero-luna.webp` | `1024×1024` | `62,152` | `7EEDC5FA1E26755F603F275C8E78C24E41F84C019482483AA94B80E5BADB6E17` | Protagonista Escena 03 y tarjeta Luna llena |
+| `assets/visual/optimized/hero-luna.webp` | `1024×1024` | `62,152` | `7EEDC5FA1E26755F603F275C8E78C24E41F84C019482483AA94B80E5BADB6E17` | Protagonista Escena 03 |
 | `assets/visual/optimized/hero-sol.webp` | `1024×1024` | `171,140` | `437237BE6AF80D24B5609CC653217D006542E2A32C5A666FF36528EB7453C1E1` | Protagonista Escena 04 |
 | `assets/visual/optimized/silk-amethyst.webp` | `1280×720` | `34,846` | `4617B9C9DDEC57E8C0A8D35A1B2799EFCF94CFEE15E328C0ABB64D8992E47934` | Capa `.hero-layer--silk` (`screen`) |
 | `assets/visual/optimized/frailejon-foreground.webp` | `760×760` | `43,998` | `948A001E530029AF011460FB84203D7D4C2987664F3F0FD11CF9A24A945F507F` | Esquina inferior izquierda `.band--collection` |
-| `assets/visual/optimized/card-bg-warm.webp` | `720×960` | `23,320` | `40FA3C027452AD7B8672CC7DEA11FE9793AC83E860CBACEB69355053F601EBD5` | Fondo editorial `.oficio-bg` |
+| `assets/visual/optimized/card-bg-warm.webp` | `720×960` | `23,320` | `40FA3C027452AD7B8672CC7DEA11FE9793AC83E860CBACEB69355053F601EBD5` | Fondo editorial cálido reservado |
 | `assets/visual/optimized/card-espejo-laguna.webp` | `720×960` | `56,826` | `37CAA540D47E2FB8F17396D046AD6DC89601817FB554110E298FF0FAC5DD7B20` | Tarjeta 1 *La Colección* |
+| `assets/visual/optimized/card-espiral-agua.webp` | `720×960` | `64,628` | `224E130C324E644018F95F37945446E576D09E55AAD80B3C38A81EF88DC898BC` | Tarjeta 2 *La Colección* (R2) |
 | `assets/visual/optimized/card-sol-sabana.webp` | `720×960` | `140,380` | `B5DDF2A5A44B495DEC90652AE16E763D568554761FA0FC93F38E7D11CBDDA69C` | Tarjeta 3 *La Colección* |
+| `assets/visual/optimized/card-luna-llena.webp` | `720×960` | `71,292` | `D194A39417A50D175B5885D055A42A9F690D9D4D36E52880A91BC774CA461D3E` | Tarjeta 4 *La Colección* (R2) |
+| `assets/visual/optimized/oficio-atelier.webp` | `1280×720` | `104,230` | `637552113824A8F66689266BB76141FC1D8E25B0FFF8E2D18E259EA808C468A0` | Fondo editorial `.oficio-bg` (R2) |
 
 ---
 
-## 4. Activos No Generados por Agotamiento de Cuota (`HTTP 429`)
+## 4. Activos Completados en Ronda R2 y Pendientes Externos
 
-Las siguientes 3 solicitudes fallaron con `HTTP 429 RESOURCE_EXHAUSTED` (cuota temporal agotada en el proveedor generativo) y **no existen** como archivos propios:
-
-1. `card-espiral-agua` *(substituida en tarjetas de portada por `hero-frailejon.webp`, ya generada)*
-2. `card-luna-llena` *(cubierta visualmente en tarjeta 4 mediante `hero-luna.webp`, ya generada)*
-3. `oficio-atelier` *(cubierto en bloque Nuestro Oficio mediante `card-bg-warm.webp`, ya generada)*
-
-Sus prompts completos y especificaciones de regeneración constan en [`docs/IMAGE-GENERATION-PROMPTS.md`](IMAGE-GENERATION-PROMPTS.md).
+- **Completados en `CHZ-VISUAL-MASTER-R2` (`2026-12-13`):** `card-espiral-agua`, `card-luna-llena` y `oficio-atelier` generados e integrados en `index.html` con clasificación `GENERATED_CONCEPT · NO PUBLICABLE`.
+- **Pendientes de entrega física externa (`0` recibidos):** `Flor de Frailejón R2` (3/4 sobre roca mineral amplia) y `Fondo cinematográfico Origen R2` (montañas andinas y sol visible). No existen en el repositorio a fecha `2026-12-13`; se conservan los derivados R1 (`hero-frailejon.webp`, `bg-origen.webp`, `bg-origen-mobile.webp`).
 
 ---
 
-## 5. Sonda de Cuota R1 (`CHZ-VISUAL-MASTER-R1`)
+## 5. Sonda Histórica de Cuota R1 (`CHZ-VISUAL-MASTER-R1`)
 
 - **Sonda controlada (`origen_flor_de_frailejon_r1`):** rechazada con `HTTP 429 RESOURCE_EXHAUSTED` (*cuota temporal agotada; reinicio reportado en `4h18m10s`*).
 - **Decisión de cumplimiento:** no se reintentó generación indefinida; se conservaron los 13 JPG y 17 WebP de la ronda inicial sin invención ni sustitución por activos no autenticados, aplicando en su lugar refinamiento de dirección artística CSS (`gallery-media--dark`, iluminación direccional por escena, máscara radial de seda y pedestal mineral ampliado).

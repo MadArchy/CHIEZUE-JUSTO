@@ -1,0 +1,59 @@
+{
+  "captures": [
+    {
+      "label": "home-1536x1024.png",
+      "w": 1536,
+      "h": 1024,
+      "scrollWidth": 1521,
+      "clientWidth": 1521,
+      "overflowX": false,
+      "brokenImages": []
+    },
+    {
+      "label": "home-1440x900.png",
+      "w": 1440,
+      "h": 900,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "overflowX": false,
+      "brokenImages": []
+    },
+    {
+      "label": "home-1920x1080.png",
+      "w": 1920,
+      "h": 1080,
+      "scrollWidth": 1905,
+      "clientWidth": 1905,
+      "overflowX": false,
+      "brokenImages": []
+    },
+    {
+      "label": "home-mobile-390x844.png",
+      "w": 390,
+      "h": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "brokenImages": []
+    },
+    {
+      "label": "section-la-coleccion-1440x900.png",
+      "w": 1440,
+      "h": 900,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "overflowX": false,
+      "brokenImages": []
+    },
+    {
+      "label": "section-oficio-1440x900.png",
+      "w": 1440,
+      "h": 900,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "overflowX": false,
+      "brokenImages": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,244 @@
+{
+  "recordedAt": "2026-12-13T16:28:18.070Z",
+  "totalSuites": 16,
+  "passedSuites": 16,
+  "failedSuites": 0,
+  "results": [
+    {
+      "label": "check-stack",
+      "script": "tests/check-stack.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "OK. Aplicación sin rastros de frameworks prohibidos."
+      ],
+      "stderr": []
+    },
+    {
+      "label": "check-markup",
+      "script": "tests/check-markup.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "OK. Marcado, tokens y contratos de CHZ-01 verificados."
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-catalog",
+      "script": "tests/validate-catalog.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "CATALOG_VALIDATION PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-catalog.negative",
+      "script": "tests/validate-catalog.negative.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "{",
+        "  \"status\": \"PASS\",",
+        "  \"before\": 0,",
+        "  \"after\": 0,",
+        "  \"cases\": [",
+        "    {",
+        "      \"label\": \"precio alterado\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"anillo-flor-de-frailejon: price mismatch\",",
+        "        \"productos/anillo-flor-de-frailejon.html: launch price\",",
+        "        \"joyeria price anillo-flor-de-frailejon\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"id duplicado\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"duplicate product id\",",
+        "        \"anillo-flor-de-frailejon: related anillo-flor-de-niebla\",",
+        "        \"anillo-flor-de-frailejon: price mismatch\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"producto faltante\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"products count 21 != 22\",",
+        "        \"argolla-sendero-de-piedra: related argolla-sendero-dorada\",",
+        "        \"argolla-surco-de-agua: related argolla-sendero-dorada\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"ficha faltante\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"missing page productos/anillo-flor-de-niebla.html\",",
+        "        \"product html count 21 != 22\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"slug inconsistente\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"missing page productos/slug-incorrecto.html\",",
+        "        \"orphan page anillo-petalo-de-alba.html\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"escena incorrecta\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"scene origen: invalid productId\",",
+        "        \"scene origen: unexpected product\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"colecciones incompletas\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"colecciones.html: 8 families\",",
+        "        \"colecciones missing anillo-flor-de-frailejon\",",
+        "        \"colecciones missing anillo-flor-de-niebla\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"ficha sin noindex\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"productos/anillo-flor-de-frailejon.html: robots noindex\"",
+        "      ]",
+        "    },",
+        "    {",
+        "      \"label\": \"joyeria sin data-regular\",",
+        "      \"detected\": true,",
+        "      \"output\": [",
+        "        \"CATALOG_VALIDATION FAIL\",",
+        "        \"joyeria regular anillo-flor-de-frailejon\",",
+        "        \"joyeria regular anillo-flor-de-niebla\",",
+        "        \"joyeria regular anillo-petalo-de-alba\"",
+        "      ]",
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-bag",
+      "script": "tests/validate-bag.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "BAG_VALIDATION PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-seo",
+      "script": "tests/validate-seo.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "SEO_VALIDATION PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-seo.negative",
+      "script": "tests/validate-seo.negative.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "SEO_NEGATIVE PASS (20 detections)"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-security",
+      "script": "tests/validate-security.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "SECURITY PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-publication-readiness.negative",
+      "script": "tests/validate-publication-readiness.negative.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "PUBLICATION_NEGATIVE PASS (18)"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "validate-public-package",
+      "script": "tests/validate-public-package.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "PUBLIC_PACKAGE PASS files=94 fingerprint=c0f6077e8668fe55cc6995bd2d456f11786cddb603a7b7cae43600223b1f283a"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "check-publication-readiness",
+      "script": "tests/check-publication-readiness.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "PUBLICATION_READINESS BLOCKED",
+        "blocks 9"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "browser-qa-chz03",
+      "script": "tests/browser-qa-chz03.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ03 PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "browser-qa-chz04",
+      "script": "tests/browser-qa-chz04.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ04 PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "browser-qa-chz05",
+      "script": "tests/browser-qa-chz05.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ05 PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "browser-qa-chz06",
+      "script": "tests/browser-qa-chz06.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ06 PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "label": "browser-qa-chz07",
+      "script": "tests/browser-qa-chz07.mjs",
+      "exitCode": 0,
+      "stdout": [
+        "BROWSER_QA_CHZ07 PASS"
+      ],
+      "stderr": []
+    }
+  ]
+}
