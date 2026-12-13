@@ -11,11 +11,20 @@
   transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
 }
 
+.hero-layer--bg-prev {
+  opacity: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: none;
+}
+
 .hero-layer--depth {
   transform: scale(1.04) translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
 }
 
 .hero.is-transitioning [data-layer="background"],
+.hero.is-transitioning .hero-layer--bg-prev,
 .hero.is-transitioning [data-layer="depth"],
 .hero.is-transitioning [data-layer="landscape"],
 .hero.is-transitioning [data-layer="lighting"],
@@ -57,6 +66,78 @@
   color: var(--color-accent);
 }
 
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.split-word-inner {
+  display: inline-block;
+}
+
+.odo-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.odo-digit {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15em;
+  vertical-align: bottom;
+}
+
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.odo-num {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  text-align: center;
+}
+
+.odo-static {
+  display: inline-block;
+}
+
+.bag-fly-ghost {
+  position: fixed;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid rgba(201, 161, 126, 0.72);
+  background: rgba(33, 27, 30, 0.85);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.bag-fly-ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-explore.is-magnetic-active,
+  .btn-circle.is-magnetic-active,
+  [data-add-scene-to-bag].is-magnetic-active,
+  [data-add-to-bag].is-magnetic-active {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition-duration: 90ms;
+  }
+}
+
 .js-motion [data-scroll-reveal] {
   opacity: 0;
   transform: translate3d(0, 12px, 0);
@@ -76,7 +157,11 @@
   }
 
   .scene-arrow:hover,
-  .scene-dot:hover {
+  .scene-dot:hover,
+  .hero-explore.is-magnetic-active,
+  .btn-circle.is-magnetic-active,
+  [data-add-scene-to-bag].is-magnetic-active,
+  [data-add-to-bag].is-magnetic-active {
     transform: none;
   }
 }

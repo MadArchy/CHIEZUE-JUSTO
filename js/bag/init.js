@@ -2,6 +2,7 @@ import { createBagStore, BAG_STORAGE_KEY } from "./store.js";
 import { formatCop, lineAmount, MAX_LINE_QUANTITY } from "./calculator.js";
 import { buildQuoteText, hydrateLines } from "../commerce/quote-builder.js";
 import { buildWhatsAppUrl, isWhatsAppEnabled } from "../commerce/whatsapp.js";
+import { flyToBag } from "../motion/fly-to-bag.js";
 
 function assetPrefix() {
   return document.body?.dataset.assetPrefix || "";
@@ -214,8 +215,10 @@ export async function initBag({ controller } = {}) {
     const drawer = document.querySelector("[data-bag-drawer]");
     if (!drawer) return;
     lastFocus = trigger || document.activeElement;
-    if (typeof drawer.showModal === "function") drawer.showModal();
-    else drawer.setAttribute("open", "");
+    if (!drawer.open) {
+      if (typeof drawer.showModal === "function") drawer.showModal();
+      else drawer.setAttribute("open", "");
+    }
     drawer.querySelector("[data-bag-close]")?.focus();
   }
 
@@ -251,12 +254,46 @@ export async function initBag({ controller } = {}) {
     });
   }
 
+  function resolveFlySource(productId, trigger) {
+    let imgEl = null;
+    if (trigger?.hasAttribute?.("data-add-scene-to-bag")) {
+      imgEl = document.querySelector("[data-scene-product]");
+    } else if (trigger) {
+      const scope = trigger.closest(".product-card, .pdp-grid, .product-hero, main");
+      imgEl = scope?.querySelector("img") || null;
+    }
+    const product = products.find((item) => item.id === productId);
+    const fallbackSrc = product?.image?.src ? `${assetPrefix()}${product.image.src}` : "";
+    const imageSrc = imgEl?.currentSrc || imgEl?.getAttribute("src") || fallbackSrc;
+    return {
+      sourceEl: imgEl || trigger,
+      imageSrc,
+    };
+  }
+
   function addProduct(productId, trigger) {
     if (!productId) return;
     if (catalogFailed) return;
     if (!products.some((item) => item.id === productId)) return;
     store.add(productId, 1);
-    openDrawer(trigger);
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targetEl = document.querySelector("[data-bag-link]");
+    if (reduced || !targetEl) {
+      openDrawer(trigger);
+      return;
+    }
+
+    const { sourceEl, imageSrc } = resolveFlySource(productId, trigger);
+    flyToBag({
+      sourceEl,
+      targetEl,
+      imageSrc,
+      reduced,
+      duration: 250,
+    }).then(() => {
+      openDrawer(trigger);
+    });
   }
 
   function bindAdds() {

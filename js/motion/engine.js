@@ -3,6 +3,7 @@ import { createTransitions } from "./transitions.js";
 import { createParallax } from "./parallax.js";
 import { createGestures } from "./gestures.js";
 import { createScrollReveal } from "./scroll-reveal.js";
+import { createMagnetic } from "./magnetic.js";
 
 function setStatus(html, status, attached) {
   html.dataset.motionStatus = status;
@@ -63,6 +64,9 @@ export function initMotionEngine({ root, controller }) {
     const reveal = createScrollReveal(root, preferences);
     cleanups.push(() => reveal.destroy());
 
+    const magnetic = createMagnetic({ root, preferences });
+    cleanups.push(() => magnetic.destroy());
+
     const unsub = preferences.subscribe((prefs) => {
       if (prefs.reducedMotion || !prefs.visible) {
         parallax.pause();
@@ -103,6 +107,7 @@ export function initMotionEngine({ root, controller }) {
             parallax: true,
             gestures: true,
             scrollReveal: true,
+            magnetic: true,
             preferences: true,
             transitions: true,
           },

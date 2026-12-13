@@ -1,5 +1,6 @@
 import { createSceneController } from "./scenes/controller.js";
 import { initMotionEngine } from "./motion/engine.js";
+import { createMagnetic } from "./motion/magnetic.js";
 import { initBag } from "./bag/init.js";
 
 const nav = document.querySelector("[data-nav]");
@@ -151,6 +152,7 @@ galleryNext?.addEventListener("click", () => {
 });
 
 let motionEngine = null;
+let pageMagnetic = null;
 const html = document.documentElement;
 html.dataset.motionStatus = html.dataset.motionStatus || "idle";
 
@@ -166,8 +168,12 @@ if (document.querySelector("[data-scene]")) {
 } else {
   html.dataset.motionStatus = "idle";
   html.dataset.motionAttached = "false";
+  pageMagnetic = createMagnetic({ root: document });
 }
 
 heroScenes.init();
 initBag({ controller: heroScenes });
-window.addEventListener("pagehide", () => motionEngine?.destroy(), { once: true });
+window.addEventListener("pagehide", () => {
+  motionEngine?.destroy();
+  pageMagnetic?.destroy();
+}, { once: true });

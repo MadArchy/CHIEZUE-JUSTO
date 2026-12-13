@@ -1,4 +1,6 @@
 import { CHOREOGRAPHY } from "./timeline.js";
+import { animateSplitText } from "./split-text.js";
+import { animateOdometer } from "./odometer.js";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -6,11 +8,25 @@ function canAnimate(el) {
   return Boolean(el && typeof el.animate === "function");
 }
 
+function ensureBgPrev(bgEl) {
+  if (!bgEl?.parentElement) return null;
+  let prev = bgEl.parentElement.querySelector(".hero-layer--bg-prev");
+  if (!prev) {
+    prev = document.createElement("div");
+    prev.className = "hero-layer hero-layer--bg-prev";
+    prev.setAttribute("aria-hidden", "true");
+    bgEl.insertAdjacentElement("afterend", prev);
+  }
+  return prev;
+}
+
 export function createTransitions() {
   const running = [];
+  const restorers = [];
   const waitIds = new Set();
   const waitResolvers = new Map();
   let heroEl = null;
+  let bgPrevEl = null;
 
   function wait(ms) {
     return new Promise((resolve) => {
@@ -40,6 +56,22 @@ export function createTransitions() {
     return animation;
   }
 
+  function runRestorers() {
+    restorers.splice(0).forEach((fn) => {
+      try {
+        fn();
+      } catch {
+        /* ignore restorer error */
+      }
+    });
+  }
+
+  function clearBgPrev() {
+    if (!bgPrevEl) return;
+    bgPrevEl.style.opacity = "0";
+    bgPrevEl.style.backgroundImage = "none";
+  }
+
   function cancelAnimation(animation) {
     if (!animation) return;
     try {
@@ -60,6 +92,8 @@ export function createTransitions() {
         /* already finished */
       }
     });
+    runRestorers();
+    clearBgPrev();
     heroEl?.classList.remove("is-transitioning");
   }
 
@@ -90,7 +124,6 @@ export function createTransitions() {
 
     const axis = direction === "prev" ? 10 : -10;
     const atmosphere = [
-      nodes.background,
       nodes.depth,
       nodes.landscape,
       nodes.texture,
@@ -103,7 +136,7 @@ export function createTransitions() {
     ], { duration: CHOREOGRAPHY.jewelOut.duration, fillMode: "forwards" });
 
     atmosphere.forEach((layer) => {
-      play(layer, [{ opacity: 1 }, { opacity: 0.55 }, { opacity: 1 }], CHOREOGRAPHY.atmosphere);
+      play(layer, [{ opacity: 1 }, { opacity: 0.62 }, { opacity: 1 }], CHOREOGRAPHY.atmosphere);
     });
     if (nodes.light) {
       play(nodes.light, [
@@ -119,8 +152,51 @@ export function createTransitions() {
     await wait(Math.min(280, CHOREOGRAPHY.jewelOut.duration));
     if (!isCurrent(id)) return;
 
+    const prevLaunchText = (nodes.launch?.textContent || "").trim();
+    if (nodes.background) {
+      bgPrevEl = ensureBgPrev(nodes.background);
+      if (bgPrevEl) {
+        const cs = getComputedStyle(nodes.background);
+        bgPrevEl.style.backgroundColor = cs.backgroundColor;
+        bgPrevEl.style.backgroundImage = cs.backgroundImage;
+        bgPrevEl.style.backgroundPosition = cs.backgroundPosition;
+        bgPrevEl.style.backgroundSize = cs.backgroundSize;
+        bgPrevEl.style.backgroundRepeat = cs.backgroundRepeat;
+      }
+    }
+
     cancelAnimation(jewelOut);
     sync();
+
+    if (bgPrevEl && bgPrevEl.style.backgroundImage && bgPrevEl.style.backgroundImage !== "none") {
+      bgPrevEl.style.opacity = "0";
+      const bgFade = play(bgPrevEl, [{ opacity: 1 }, { opacity: 0 }], {
+        duration: 640,
+        fillMode: "none",
+      });
+      if (bgFade) {
+        bgFade.finished.then(clearBgPrev).catch(() => {});
+      }
+    }
+
+    const split = animateSplitText(nodes.name, {
+      reduced,
+      delay: 70,
+      stagger: 36,
+      duration: 420,
+    });
+    split.animations.forEach(track);
+    restorers.push(split.restore);
+
+    const odo = animateOdometer(nodes.launch, {
+      fromText: prevLaunchText,
+      toText: (nodes.launch?.textContent || "").trim(),
+      reduced,
+      delay: 110,
+      duration: 460,
+    });
+    odo.animations.forEach(track);
+    restorers.push(odo.restore);
 
     play(jewel, [
       { opacity: 0, transform: `translate3d(0, ${-axis}px, 0) scale(0.985)` },
@@ -132,14 +208,16 @@ export function createTransitions() {
       delay: Math.max(0, CHOREOGRAPHY.typeIn.delay - elapsed),
       duration: CHOREOGRAPHY.typeIn.duration,
     });
-    play(nodes.copy, [{ opacity: 0.55 }, { opacity: 1 }], {
-      delay: Math.max(0, CHOREOGRAPHY.commerceIn.delay - elapsed),
-      duration: CHOREOGRAPHY.commerceIn.duration,
+    play(nodes.copy, [{ opacity: 0.78 }, { opacity: 1 }], {
+      delay: 30,
+      duration: 420,
     });
 
     await wait(CHOREOGRAPHY.settle - elapsed);
     if (!isCurrent(id)) return;
 
+    runRestorers();
+    clearBgPrev();
     jewel.getAnimations?.().forEach((animation) => cancelAnimation(animation));
     heroEl?.classList.remove("is-transitioning");
   }
