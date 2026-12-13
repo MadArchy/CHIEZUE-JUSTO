@@ -107,37 +107,6 @@
   display: inline-block;
 }
 
-.bag-fly-ghost {
-  position: fixed;
-  z-index: 9999;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border-radius: 50%;
-  overflow: hidden;
-  pointer-events: none;
-  border: 1px solid rgba(201, 161, 126, 0.72);
-  background: rgba(33, 27, 30, 0.85);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-}
-
-.bag-fly-ghost img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-explore.is-magnetic-active,
-  .btn-circle.is-magnetic-active,
-  [data-add-scene-to-bag].is-magnetic-active,
-  [data-add-to-bag].is-magnetic-active {
-    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
-    transition-duration: 90ms;
-  }
-}
-
 .js-motion [data-scroll-reveal] {
   opacity: 0;
   transform: translate3d(0, 12px, 0);
@@ -157,11 +126,7 @@
   }
 
   .scene-arrow:hover,
-  .scene-dot:hover,
-  .hero-explore.is-magnetic-active,
-  .btn-circle.is-magnetic-active,
-  [data-add-scene-to-bag].is-magnetic-active,
-  [data-add-to-bag].is-magnetic-active {
+  .scene-dot:hover {
     transform: none;
   }
 }

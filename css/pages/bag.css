@@ -24,10 +24,72 @@
   background: var(--color-bg);
   color: var(--color-text);
   box-shadow: -24px 0 48px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+  transition: opacity 220ms var(--ease-out),
+    transform 280ms var(--ease-out),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+
+.bag-drawer[open] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@starting-style {
+  .bag-drawer[open] {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
 }
 
 .bag-drawer::backdrop {
+  background: rgba(33, 27, 30, 0);
+  transition: background-color 240ms var(--ease-out),
+    overlay 240ms allow-discrete,
+    display 240ms allow-discrete;
+}
+
+.bag-drawer[open]::backdrop {
   background: rgba(33, 27, 30, 0.55);
+}
+
+@starting-style {
+  .bag-drawer[open]::backdrop {
+    background: rgba(33, 27, 30, 0);
+  }
+}
+
+.bag-fly-ghost {
+  position: fixed;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid rgba(201, 161, 126, 0.72);
+  background: rgba(33, 27, 30, 0.85);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.bag-fly-ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+[data-quote-copy].is-copied {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: transparent;
+}
+
+[data-quote-status].is-confirmed {
+  color: var(--color-accent);
 }
 
 .bag-drawer-head {
@@ -147,7 +209,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bag-drawer {
+  .bag-drawer,
+  .bag-drawer::backdrop {
     transition: none;
+    transform: none;
   }
 }

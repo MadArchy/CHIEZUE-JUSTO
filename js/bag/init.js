@@ -318,20 +318,46 @@ export async function initBag({ controller } = {}) {
   }
 
   function bindPage() {
+    let copyTimerId = 0;
     document.querySelector("[data-bag-clear]")?.addEventListener("click", () => store.clear());
-    document.querySelector("[data-quote-copy]")?.addEventListener("click", async () => {
+    const copyBtn = document.querySelector("[data-quote-copy]");
+    copyBtn?.addEventListener("click", async () => {
       const data = hydrate();
       const text = buildQuoteText(data);
       const status = document.querySelector("[data-quote-status]");
       if (!text) {
-        if (status) status.textContent = "No hay solicitud para copiar.";
+        if (status) {
+          status.classList.remove("is-confirmed");
+          status.textContent = "No hay solicitud para copiar.";
+        }
         return;
       }
       try {
         await navigator.clipboard.writeText(text);
-        if (status) status.textContent = "Solicitud copiada.";
+        if (status) {
+          status.textContent = "Solicitud copiada.";
+          status.classList.add("is-confirmed");
+          if (!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches && typeof status.animate === "function") {
+            status.animate(
+              [
+                { opacity: 0.4, transform: "translate3d(0, 4px, 0)" },
+                { opacity: 1, transform: "translate3d(0, 0, 0)" },
+              ],
+              { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+            ).finished.catch(() => {});
+          }
+        }
+        copyBtn.classList.add("is-copied");
+        window.clearTimeout(copyTimerId);
+        copyTimerId = window.setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          status?.classList.remove("is-confirmed");
+        }, 1800);
       } catch {
-        if (status) status.textContent = "No fue posible copiar. Seleccione el texto de la solicitud.";
+        if (status) {
+          status.classList.remove("is-confirmed");
+          status.textContent = "No fue posible copiar. Seleccione el texto de la solicitud.";
+        }
       }
     });
   }

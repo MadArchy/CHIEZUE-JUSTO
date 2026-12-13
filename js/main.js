@@ -1,6 +1,7 @@
 import { createSceneController } from "./scenes/controller.js";
 import { initMotionEngine } from "./motion/engine.js";
 import { createMagnetic } from "./motion/magnetic.js";
+import { initHeaderScroll, initCardStagger, initProductZoom } from "./motion/page-polish.js";
 import { initBag } from "./bag/init.js";
 
 const nav = document.querySelector("[data-nav]");
@@ -173,7 +174,13 @@ if (document.querySelector("[data-scene]")) {
 
 heroScenes.init();
 initBag({ controller: heroScenes });
+const headerScroll = initHeaderScroll(document);
+const cardStagger = initCardStagger(document);
+const productZoom = initProductZoom(document);
 window.addEventListener("pagehide", () => {
   motionEngine?.destroy();
   pageMagnetic?.destroy();
+  headerScroll.destroy();
+  cardStagger.destroy();
+  productZoom.destroy();
 }, { once: true });
