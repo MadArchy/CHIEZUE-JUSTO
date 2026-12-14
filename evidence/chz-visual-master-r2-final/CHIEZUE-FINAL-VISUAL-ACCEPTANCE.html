@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>CHIEZUE — Final Visual Acceptance Preview (R2)</title>
+  <style>
+    @page { size: A4 landscape; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #1a1417;
+      color: #f4e8dd;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet {
+      height: 188mm;
+      max-height: 188mm;
+      overflow: hidden;
+      padding: 4mm 3mm;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-inside: avoid;
+      background: #1a1417;
+    }
+    .sheet:last-child { page-break-after: auto; }
+    .cover {
+      padding: 10mm 11mm;
+      border: 1px solid rgba(201, 161, 126, 0.38);
+      background: linear-gradient(135deg, #211b1e 0%, #32262a 100%);
+      justify-content: space-between;
+    }
+    .eyebrow { color: #c9a17e; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 6px; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: 30px; margin: 0 0 8px; letter-spacing: 0.04em; color: #f4e8dd; }
+    .subtitle { color: #dfd0c3; font-size: 12.5px; margin: 0 0 14px; max-width: 88ch; line-height: 1.45; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .meta-card { padding: 8px 10px; border: 1px solid rgba(201, 161, 126, 0.28); background: rgba(20, 15, 18, 0.58); }
+    .meta-card strong { display: block; color: #c9a17e; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
+    .meta-card span { font-size: 11px; line-height: 1.38; color: #f4e8dd; }
+    .status-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .status-pill {
+      padding: 6px 8px; border: 1px solid rgba(201, 161, 126, 0.35); background: rgba(201, 161, 126, 0.08);
+      font-size: 10px; line-height: 1.3;
+    }
+    .status-pill b { display: block; color: #c9a17e; font-size: 8.5px; letter-spacing: 0.12em; }
+    .warn {
+      border-left: 3px solid #c9a17e; padding: 8px 11px; background: rgba(201, 161, 126, 0.1);
+      font-size: 11px; line-height: 1.42; color: #f4e8dd;
+    }
+    .head { margin-bottom: 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(201, 161, 126, 0.22); padding-bottom: 4px; }
+    .head-left { display: flex; align-items: center; gap: 8px; }
+    .badge {
+      display: inline-block; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #211b1e; background: #c9a17e; padding: 2px 7px; font-weight: 700; white-space: nowrap;
+    }
+    .head h2 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: 15.5px; color: #f4e8dd; }
+    .head p { margin: 0; font-size: 10px; color: #cdbdb0; text-align: right; }
+    .frame-full {
+      flex: 1 1 auto; min-height: 0; margin: 0;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(201, 161, 126, 0.25); background: #120e10; padding: 4px;
+    }
+    .frame-full img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .grid-2 { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2x2 { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 7px; }
+    .grid-4 { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .grid-5 { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 8px; }
+    .card-box {
+      border: 1px solid rgba(201, 161, 126, 0.26); background: #120e10; padding: 5px;
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    }
+    .card-box .img-wrap {
+      flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .card-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .card-box .cap {
+      margin-top: 4px; padding-top: 3px; border-top: 1px solid rgba(201, 161, 126, 0.16);
+      font-size: 9.5px; line-height: 1.3; color: #d8c8ba;
+    }
+    .card-box .cap strong { color: #c9a17e; display: block; font-size: 10px; }
+    .span-2 { grid-column: span 2; }
+    table { width: 100%; border-collapse: collapse; font-size: 9.2px; line-height: 1.28; }
+    th, td { border: 1px solid rgba(201, 161, 126, 0.24); padding: 3.5px 6px; text-align: left; vertical-align: top; }
+    th { background: rgba(201, 161, 126, 0.14); color: #f4e8dd; font-weight: 600; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; }
+    td b { color: #c9a17e; }
+    .signoff {
+      margin-top: 6px; display: grid; grid-template-columns: 2fr 1fr; gap: 8px;
+      border: 1px solid rgba(201, 161, 126, 0.35); background: rgba(33, 27, 30, 0.72); padding: 6px 9px; font-size: 9.5px;
+    }
+    .signoff code { color: #c9a17e; font-size: 9px; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER -->
+  <section class="sheet cover">
+    <div>
+      <p class="eyebrow">CHIEZUE — Immersive Jewelry Experience 1.0 · Final Visual Acceptance Preview</p>
+      <h1>Aprobación Visual Final — Visual Master R2 (5/5)</h1>
+      <p class="subtitle">Documento único estático (sin carruseles ni recortes) para revisión estética humana integral sobre el commit final <code>3f86539aac4b81c9811fb200d7d207032122d587</code> en la rama <code>feat/chz-visual-master-experience</code>. Presenta la comparativa directa frente a la referencia aprobada y Visual Master R1, los cinco activos conceptuales R2, las cuatro escenas hero, La Colección, Nuestro Oficio, catálogo completo, ficha individual, bolsa comercial y experiencia móvil íntegra.</p>
+      <div class="meta-grid">
+        <div class="meta-card"><strong>Rama y SHA Auditado</strong><span><code>feat/chz-visual-master-experience</code><br/>HEAD: <code>3f86539aac4b81c9811fb200d7d207032122d587</code><br/>Integración R2: <code>341fdc859fad078d4d82c7bdb9ab4fcfa990ed14</code></span></div>
+        <div class="meta-card"><strong>Calidad Técnica (Congelada)</strong><span>16/16 suites automatizadas <code>EXIT 0</code><br/>Paquete QA: 97 archivos (<code>3bdef825...</code>)<br/>Browser QA CHZ-03..07: 5/5 <code>PASS</code></span></div>
+        <div class="meta-card"><strong>Rendimiento Lab Localhost</strong><span>LCP Desktop: 180 / 108 / 116 ms (prom. 134.7 ms)<br/>CLS Desktop máx: 0.0024 · 0 long tasks<br/>Motion Engine: 61.2 FPS · 0 imágenes rotas</span></div>
+      </div>
+      <div class="status-strip">
+        <div class="status-pill"><b>VISUAL_MASTER_R2</b>COMPLETED (5/5 activos)</div>
+        <div class="status-pill"><b>MVP_CORE</b>TECHNICALLY_RATIFIED_AND_FROZEN</div>
+        <div class="status-pill"><b>VISUAL_APPROVAL</b>PENDING_HUMAN_APPROVAL</div>
+        <div class="status-pill"><b>PUBLICATION_READINESS</b>BLOCKED (9 bloqueos reales)</div>
+      </div>
+    </div>
+    <div class="warn">
+      <strong>Advertencia vinculante de producción (<code>PRODUCTION_STATUS: NO_PUBLICABLE</code>):</strong> Los cinco activos de Visual Master R2 son composiciones conceptuales generadas por IA (<code>GENERATED_CONCEPT · NO PUBLICABLE</code>). El sitio mantiene todos los marcadores <code>data-placeholder="true"</code>, WhatsApp desactivado, indexación deshabilitada (<code>noindex, nofollow</code>) y <code>0</code> insumos oficiales entregados. Siguiente mandato tras aprobación visual e insumos reales: <code>AUTHORIZE_CHZ_08_OFFICIAL_PRODUCTION_DEPLOYMENT</code>.
+    </div>
+  </section>
+
+  <!-- PAGE 2: DIRECT SIDE-BY-SIDE 1536x1024 -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Comparación Directa 1536×1024</span><h2>Referencia Original vs Portada R2 Final</h2></div>
+      <p>Proporción exacta 3:2 (1536 × 1024) · Joya 3/4 sobre roca mineral, sol superior derecho, AMANECER y La Colección.</p>
+    </header>
+    <div class="grid-2">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../../referencias/diseno-aprobado.png" alt="Referencia original diseno-aprobado.png" /></div>
+        <figcaption class="cap"><strong>A. Referencia Original — referencias/diseno-aprobado.png</strong>Lámina objetivo vinculante (anillo 3/4 con abertura visible, disco solar derecho, montañas y 4 tarjetas cálidas).</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="home-1536x1024.png" alt="Portada Visual Master R2 a 1536x1024" /></div>
+        <figcaption class="cap"><strong>C. Visual Master R2 Final — Portada Real 1536×1024</strong>Implementación viva en http://127.0.0.1:4173/ (hero 666 px, joya 568 px, 5 categorías, 4 tarjetas unificadas, NO PUBLICABLE).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 3: 3-WAY EVOLUTION A vs B vs C -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Evolución Tripartita</span><h2>Referencia Original (A) vs Visual Master R1 (B) vs Visual Master R2 (C)</h2></div>
+      <p>Comparativa a 1536 × 1024: salto de perspectiva frontal (R1) a 3/4 escultórico + sol dorado real (R2).</p>
+    </header>
+    <div class="grid-3">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../../referencias/diseno-aprobado.png" alt="A. Referencia original" /></div>
+        <figcaption class="cap"><strong>A. Referencia Original</strong>Anillo 3/4, disco solar derecho despejado y 4 tarjetas editoriales.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../chz-visual-master-r1/desktop-1536-origen.png" alt="B. Visual Master R1" /></div>
+        <figcaption class="cap"><strong>B. Visual Master R1 (SHA e8f46f2)</strong>Estructura 65%, joya 568 px, pero anillo frontal y tarjetas heterogéneas.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="home-1536x1024.png" alt="C. Visual Master R2 5/5" /></div>
+        <figcaption class="cap"><strong>C. Visual Master R2 Final (SHA 341fdc8)</strong>Anillo 3/4 con aro abierto, roca mineral amplia, sol derecho real y 4 tarjetas R2.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 4: ALL 5 CONCEPTUAL R2 ASSETS -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Activos R2 (5/5)</span><h2>Los Cinco Recursos Conceptuales Finales (GENERATED_CONCEPT · NO PUBLICABLE)</h2></div>
+      <p>Derivados WebP activos en assets/visual/optimized/ · Originales preservados en assets/visual/generated/ (excluidos de publicación).</p>
+    </header>
+    <div class="grid-5">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../../assets/visual/optimized/hero-frailejon-r2.webp" alt="hero-frailejon-r2.webp" /></div>
+        <figcaption class="cap"><strong>1. origen_flor_de_frailejon_r2</strong><code>hero-frailejon-r2.webp</code> · 1024×1024 · 94,864 B · SHA <code>6F051FE6...</code></figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../../assets/visual/optimized/bg-origen-r2.webp" alt="bg-origen-r2.webp" /></div>
+        <figcaption class="cap"><strong>2. bg_origen_r2 (+ versión móvil)</strong><code>bg-origen-r2.webp</code> · 1344×756 · 85,230 B · SHA <code>BC64CF3B...</code></figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../../assets/visual/optimized/card-espiral-agua.webp" alt="card-espiral-agua.webp" /></div>
+        <figcaption class="cap"><strong>3. card-espiral-agua</strong><code>card-espiral-agua.webp</code> · 720×960 · 64,628 B · SHA <code>224E130C...</code></figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../../assets/visual/optimized/card-luna-llena.webp" alt="card-luna-llena.webp" /></div>
+        <figcaption class="cap"><strong>4. card-luna-llena</strong><code>card-luna-llena.webp</code> · 720×960 · 71,292 B · SHA <code>D194A394...</code></figcaption>
+      </figure>
+      <figure class="card-box span-2">
+        <div class="img-wrap"><img src="../../assets/visual/optimized/oficio-atelier.webp" alt="oficio-atelier.webp" /></div>
+        <figcaption class="cap"><strong>5. oficio-atelier (Sección Nuestro Oficio)</strong><code>oficio-atelier.webp</code> · 1280×720 · 104,230 B · SHA <code>63755211...</code> · Banco de orfebre colombiano</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 5: FULL 1536x1024 -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Vista Completa</span><h2>Portada Visual Master R2 — 1536 × 1024</h2></div>
+      <p>Hero 666 px (65.0%) · Joya 568 px · AMANECER 76.8 px · Banda de 5 categorías y cabecera de La Colección en primer pantallazo.</p>
+    </header>
+    <figure class="frame-full"><img src="home-1536x1024.png" alt="Portada R2 1536x1024" /></figure>
+  </section>
+
+  <!-- PAGE 6: 1440x900 & 1920x1080 -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Resoluciones Desktop</span><h2>Portada R2 en 1440 × 900 y 1920 × 1080</h2></div>
+      <p>0 overflow horizontal · Integración de roca sin bordes rectangulares · Escala proporcional de joya (533 px / 630 px).</p>
+    </header>
+    <div class="grid-2">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="home-1440x900.png" alt="Portada R2 1440x900" /></div>
+        <figcaption class="cap"><strong>Desktop 1440 × 900</strong>Hero 605 px (67.2%) · Joya 533 px · AMANECER 72 px · La Colección visible desde y=708 px.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="home-1920x1080.png" alt="Portada R2 1920x1080" /></div>
+        <figcaption class="cap"><strong>Desktop Full HD 1920 × 1080</strong>Hero 702 px (65.0%) · Joya 630 px · AMANECER 81.6 px · Disco solar despejado a la derecha.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 7: 4 HERO SCENES -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Motion Engine 1.0</span><h2>Las Cuatro Escenas Cinematográficas (1440 × 900)</h2></div>
+      <p>Transiciones WAAPI nativas sincronizadas con scenes.json y precios COP documentales intactos.</p>
+    </header>
+    <div class="grid-2x2">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="home-1440x900.png" alt="Escena 01 Origen" /></div>
+        <figcaption class="cap"><strong>01 · Origen — Anillo flor de frailejón (R2)</strong>$ 417.568 COP · $ 469.177</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="scene-02-reflejo-1440x900.png" alt="Escena 02 Reflejo" /></div>
+        <figcaption class="cap"><strong>02 · Reflejo — Anillo espejo de laguna</strong>$ 406.219 COP · $ 456.426</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="scene-03-cosmos-1440x900.png" alt="Escena 03 Cosmos" /></div>
+        <figcaption class="cap"><strong>03 · Cosmos — Anillo luna llena</strong>$ 389.642 COP · $ 437.800</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="scene-04-luz-1440x900.png" alt="Escena 04 Luz" /></div>
+        <figcaption class="cap"><strong>04 · Luz — Dije sol de sabana</strong>$ 421.132 COP · $ 473.182</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 8: LA COLECCION & NUESTRO OFICIO -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Editorial Portada</span><h2>La Colección (4 Tarjetas Unificadas) y Nuestro Oficio (Atelier R2)</h2></div>
+      <p>Todas las tarjetas editoriales unificadas sobre piedra travertino y seda champaña + banco de orfebre en claroscuro cálido.</p>
+    </header>
+    <div class="grid-2">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="section-la-coleccion-1440x900.png" alt="Sección La Colección" /></div>
+        <figcaption class="cap"><strong>Descubre · La Colección (4 tarjetas R2)</strong>Espejo de laguna · Espiral de agua (R2) · Sol de sabana · Luna llena (R2) + frailejón lateral.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="section-oficio-1440x900.png" alt="Sección Nuestro Oficio" /></div>
+        <figcaption class="cap"><strong>Oficio · Orfebrería de autor</strong>Fondo <code>oficio-atelier.webp</code> con enlace deshabilitado y aviso NO PUBLICABLE hasta fotos reales del taller.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 9: CATALOG & COLLECTIONS -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Catálogo CHZ-04</span><h2>Catálogo Completo (22 Piezas) y Colecciones (8 Familias)</h2></div>
+      <p>Reutilización de evidencias verificadas (sin cambios funcionales sobre el MVP congelado).</p>
+    </header>
+    <div class="grid-2">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../chz-prelaunch/catalog-desktop-1440.png" alt="Catálogo completo joyeria.html" /></div>
+        <figcaption class="cap"><strong>joyeria.html — Catálogo completo (22 piezas)</strong>Filtros por categoría/familia, búsqueda con tildes y marcadores NO PUBLICABLE.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../chz-prelaunch/colecciones-desktop-1440.png" alt="Colecciones colecciones.html" /></div>
+        <figcaption class="cap"><strong>colecciones.html — Colección Amanecer (8 familias)</strong>Estructura editorial de familias pendientes de transcripción del PDF original.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 10: PRODUCT PAGE -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Ficha Individual</span><h2>Ficha Pública Estática — Anillo flor de frailejón</h2></div>
+      <p>productos/anillo-flor-de-frailejon.html · Precios COP documentales, advertencia de vigencia, añadir a bolsa y piezas relacionadas.</p>
+    </header>
+    <figure class="frame-full"><img src="../chz-prelaunch/product-frailejon-desktop-1440.png" alt="Ficha individual producto" /></figure>
+  </section>
+
+  <!-- PAGE 11: SHOPPING BAG & DRAWER -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Flujo Comercial CHZ-05</span><h2>Bolsa de Consulta y Drawer Lateral Poblados</h2></div>
+      <p>Cálculo entero en COP, LocalStorage sin PII, texto de solicitud y canal WhatsApp bloqueado hasta número oficial.</p>
+    </header>
+    <div class="grid-2">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../chz-prelaunch/bag-populated-desktop-1440.png" alt="bolsa.html poblada" /></div>
+        <figcaption class="cap"><strong>bolsa.html — Solicitud de consulta</strong>Subtotales lanzamiento/regular de referencia y aviso explícito «no equivale a una compra ni garantiza stock».</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../chz-prelaunch/drawer-populated-desktop-1440.png" alt="Drawer lateral poblado" /></div>
+        <figcaption class="cap"><strong>Drawer &lt;dialog&gt; de bolsa</strong>Sincronizado entre pestañas, accesible con foco y tecla Escape.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 12: UNCROPPED MOBILE -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Experiencia Móvil</span><h2>Vistas Móviles Completas Sin Recortes (390×844 y 360×800)</h2></div>
+      <p>Portada R2 (joya 3/4 + paisaje móvil dedicado) y flujo completo de bolsa/drawer sin desbordamiento horizontal.</p>
+    </header>
+    <div class="grid-4">
+      <figure class="card-box">
+        <div class="img-wrap"><img src="home-mobile-390x844.png" alt="Móvil 390x844" /></div>
+        <figcaption class="cap"><strong>Portada R2 · 390×844</strong>0 overflow · Joya 320 px · Encuadre móvil.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="home-mobile-360x800.png" alt="Móvil 360x800" /></div>
+        <figcaption class="cap"><strong>Portada R2 · 360×800</strong>0 overflow · Joya 295 px · Pila ordenada.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../chz-prelaunch/bag-populated-mobile-360.png" alt="Bolsa móvil 360" /></div>
+        <figcaption class="cap"><strong>Bolsa poblada · 360×800</strong>22 piezas / 60 uds · 0 overflow.</figcaption>
+      </figure>
+      <figure class="card-box">
+        <div class="img-wrap"><img src="../chz-prelaunch/drawer-populated-mobile-360.png" alt="Drawer móvil 360" /></div>
+        <figcaption class="cap"><strong>Drawer poblado · 360×800</strong>Cierre Escape / botón · 0 overflow.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE 13: 14-CRITERIA EVALUATION & SIGN-OFF -->
+  <section class="sheet">
+    <header class="head">
+      <div class="head-left"><span class="badge">Evaluación Visual &amp; Sign-Off</span><h2>Matriz de 14 Criterios Visuales y Puerta de Aprobación Humana</h2></div>
+      <p>Evaluación técnica comparativa frente a diseno-aprobado.png · Decisión estética final reservada al Responsable Humano.</p>
+    </header>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">Criterio</th>
+          <th style="width:27%">Referencia (A)</th>
+          <th style="width:20%">Visual Master R1 (B)</th>
+          <th style="width:36%">Visual Master R2 Final (C)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>1. Protagonismo joya</b></td><td>Central dominante.</td><td>Ampliada (533–630 px).</td><td>Conserva escala 533–630 px desktop y 295–320 px móvil sin invadir textos.</td></tr>
+        <tr><td><b>2. Perspectiva 3D</b></td><td>Tres cuartos, aro abierto.</td><td>Vista frontal (cuota 429).</td><td><b>Tres cuartos diagonal</b> con abertura del aro claramente visible (<code>hero-frailejon-r2.webp</code>).</td></tr>
+        <tr><td><b>3. Iluminación</b></td><td>Contraluz dorado derecho + penumbra izq.</td><td>Luz cálida con contraste menor.</td><td>Contraluz dorado coherente en borde del anillo y crestas; lado izq. oscuro legible.</td></tr>
+        <tr><td><b>4. Disco solar</b></td><td>Sol visible arriba derecha.</td><td>Sol difuso + foco radial CSS.</td><td><b>Disco solar dorado real</b> arriba derecha en <code>bg-origen-r2.webp</code>; 0 duplicación solar.</td></tr>
+        <tr><td><b>5. Montañas</b></td><td>Planos andinos en bruma.</td><td>Neblina uniforme.</td><td>Múltiples planos de páramo escalonados con profundidad atmosférica.</td></tr>
+        <tr><td><b>6. Roca</b></td><td>Pedestal volcánico amplio.</td><td>Roca estrecha bajo máscara.</td><td>Pedestal rocoso amplio y texturizado integrado sin cortes rectangulares.</td></tr>
+        <tr><td><b>7. Telas</b></td><td>Sedas malva en bordes exteriores.</td><td>Velo central a opacidad 0.46.</td><td>Sedas laterales sutiles en fondo + capa textura atenuada (<code>0.14</code>) en Origen.</td></tr>
+        <tr><td><b>8. Halo</b></td><td>Arco fino superior con destello.</td><td>Arco con máscara inferior.</td><td>Preservado limpio rodeando la gema sin interferir con el aro abierto.</td></tr>
+        <tr><td><b>9. Encabezado</b></td><td>Logo estrella + 4 enlaces + íconos.</td><td>Logo 176 px, 5 enlaces, búsqueda/bolsa.</td><td>Preservado sin cuenta ficticia, con nota <code>Prototipo visual · NO PUBLICABLE</code>.</td></tr>
+        <tr><td><b>10. Tipografía</b></td><td>Serif editorial + itálica + sans limpia.</td><td>Cormorant Garamond + Manrope local.</td><td>72–81.6 px en <code>AMANECER</code> y jerarquía fiel sin fuentes externas.</td></tr>
+        <tr><td><b>11. Altura del hero</b></td><td>~65% dejando ver categorías y tarjetas.</td><td>605 / 666 / 702 px (65–67%).</td><td>Idéntica altura; categorías y La Colección visibles en primer pantallazo.</td></tr>
+        <tr><td><b>12. Categorías</b></td><td>Banda horizontal con íconos finos.</td><td>5 categorías reales (incl. Argollas).</td><td>5 categorías alineadas con catálogo real (<code>Anillos, Aretes, Dijes, Brazaletes, Argollas</code>).</td></tr>
+        <tr><td><b>13. Tarjetas</b></td><td>4 tarjetas sobre travertino y seda cálida.</td><td>2 tarjetas heterogéneas por cuota 429.</td><td><b>4/4 tarjetas unificadas</b> (Espejo de laguna, Espiral de agua, Sol de sabana, Luna llena).</td></tr>
+        <tr><td><b>14. Móvil</b></td><td>No cubierto en lámina base.</td><td>Pila limpia en 360/390/430 px.</td><td>Pila limpia en 390×844 y 360×800 con <code>bg-origen-r2-mobile.webp</code> y 0 overflow.</td></tr>
+      </tbody>
+    </table>
+    <div class="signoff">
+      <div>
+        <strong>Bloqueos reales pendientes antes de <code>CHZ-08</code> (9 en check-publication-readiness):</strong> <code>OFFICIAL_DOMAIN</code>, <code>HUMAN_PUBLICATION_APPROVAL</code>, <code>VISUAL_APPROVAL</code>, <code>QA_INCOMPLETE</code> (dispositivos físicos/lector pantalla), <code>WHATSAPP</code>, <code>OFFICIAL_PHOTOGRAPHY</code> (22 piezas), <code>OFFICIAL_LOGO</code>, <code>LEGAL_POLICIES</code>, <code>PLACEHOLDER_ASSETS</code> (27 HTML).
+      </div>
+      <div>
+        <strong>Estado Final del Entregable:</strong><br/>
+        <code>VISUAL_MASTER_R2: COMPLETED</code> · <code>5/5</code><br/>
+        <code>VISUAL_APPROVAL: PENDING_HUMAN_APPROVAL</code><br/>
+        <code>PRODUCTION_STATUS: NO_PUBLICABLE</code><br/>
+        <code>NEXT_GATE_MANDATE: AUTHORIZE_CHZ_08_OFFICIAL_PRODUCTION_DEPLOYMENT</code>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
