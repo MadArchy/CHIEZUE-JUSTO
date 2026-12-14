@@ -412,13 +412,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-dije-brisa-del-bosque.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-dije-brisa-del-bosque.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Dije brisa del bosque. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Dije brisa del bosque. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -800,13 +800,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-argolla-corteza-serena.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-argolla-corteza-serena.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Argolla corteza serena. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Argolla corteza serena. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -848,13 +848,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-argolla-horizonte.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-argolla-horizonte.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Argolla horizonte. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Argolla horizonte. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -944,13 +944,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-argolla-sendero-de-piedra.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-argolla-sendero-de-piedra.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Argolla sendero de piedra. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Argolla sendero de piedra. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -992,13 +992,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-argolla-surco-de-agua.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-argolla-surco-de-agua.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Argolla surco de agua. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Argolla surco de agua. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
@@ -1040,13 +1040,13 @@
       "images": [
         {
           "status": "placeholder",
-          "src": "assets/images/productos/pieza.placeholder.svg",
+          "src": "assets/visual/optimized/prod-argolla-sendero-dorada.webp",
           "avif": null,
-          "webp": null,
-          "width": 400,
-          "height": 400,
+          "webp": "assets/visual/optimized/prod-argolla-sendero-dorada.webp",
+          "width": 800,
+          "height": 1000,
           "role": "primary",
-          "alt": "Marcador visual de Argolla sendero dorada. NO PUBLICABLE. Fotografía real pendiente."
+          "alt": "Concepto visual generado IA de Argolla sendero dorada. NO PUBLICABLE. Fotografía oficial pendiente."
         }
       ],
       "imageStatus": "placeholder",
